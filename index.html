@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1117" />
+  <title>Tema 5 · Guías de Ondas (Estudio Nocturno)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #181b24;
+      --surface-2: #1f2430;
+      --border: #282e3d;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.13);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.15);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.15);
+      --nav-h: 64px;
+      --audio-h: 76px;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+
+    body {
+      padding-bottom: calc(var(--nav-h) + var(--audio-h) + 28px + env(safe-area-inset-bottom));
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 17, 23, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+      background: var(--amber-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .btn-reset {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-reset:active { transform: scale(0.96); }
+
+    .progress-wrap {
+      max-width: 820px;
+      margin: 8px auto 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--amber), var(--cyan));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Main Container */
+    .main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 14px 20px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Accordions */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .card-pad {
+      padding: 16px;
+    }
+
+    .section-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .section-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .sec-num {
+      flex-shrink: 0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--amber);
+      background: var(--amber-soft);
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+
+    .sec-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .sec-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .done-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      display: none;
+    }
+    .card.is-done .done-pill {
+      display: inline-block;
+    }
+
+    .chevron {
+      color: var(--text-muted);
+      transition: transform 0.25s ease;
+      font-size: 0.9rem;
+    }
+    .card.open .chevron {
+      transform: rotate(180deg);
+    }
+
+    .section-body {
+      display: none;
+      padding: 0 16px 18px;
+      border-top: 1px solid var(--border);
+    }
+    .card.open .section-body {
+      display: block;
+    }
+
+    .section-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-amber {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: var(--amber);
+    }
+    .btn-cyan {
+      background: var(--cyan-soft);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--cyan);
+    }
+    .btn-green {
+      background: var(--green-soft);
+      border-color: rgba(34, 197, 94, 0.45);
+      color: var(--green);
+    }
+
+    /* Prose & Math */
+    h3 {
+      font-size: 0.98rem;
+      color: var(--cyan);
+      margin: 18px 0 8px;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    ul, ol {
+      margin: 0 0 12px;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+
+    .audio-para {
+      padding: 8px 10px;
+      margin: 0 -10px 10px;
+      border-radius: 10px;
+      border-left: 3px solid transparent;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .audio-para.speaking-active {
+      background: rgba(245, 158, 11, 0.11);
+      border-left-color: var(--amber);
+    }
+
+    .formula-box {
+      background: #12151e;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-left: 4px solid var(--cyan);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .formula-box.amber {
+      border-color: rgba(245, 158, 11, 0.3);
+      border-left-color: var(--amber);
+    }
+    .formula-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: block;
+    }
+    .formula-box.amber .formula-label {
+      color: var(--amber);
+    }
+
+    .katex-display {
+      margin: 0.45em 0 !important;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 2px 0;
+    }
+
+    .note-box {
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 10px;
+      padding: 11px 13px;
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: #131620;
+    }
+    th, td {
+      padding: 9px 10px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Simulator */
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .sub-tab-btn {
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .sub-tab-btn.active {
+      background: var(--cyan-soft);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .sim-pane { display: none; }
+    .sim-pane.active { display: block; }
+
+    .control-group {
+      margin-bottom: 12px;
+    }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .control-val {
+      font-weight: 700;
+      color: var(--amber);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--amber);
+      height: 26px;
+      cursor: pointer;
+    }
+
+    .mode-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .mode-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .mode-pill.active {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .status-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      margin: 12px 0;
+      font-size: 0.94rem;
+    }
+    .status-banner.propaga {
+      background: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: var(--green);
+    }
+    .status-banner.evanescente {
+      background: var(--red-soft);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: var(--red);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 560px) {
+      .metrics-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .metric-box {
+      background: #131620;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .metric-name {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    .metric-val {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--cyan);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .canvas-box {
+      background: #0b0d13;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .canvas-title {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    canvas {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 8px;
+    }
+
+    /* Problems */
+    .prob-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .prob-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .prob-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 8px;
+    }
+    .prob-drawer {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #12151e;
+      border: 1px solid var(--border);
+    }
+    .prob-drawer.open { display: block; }
+
+    /* Quiz */
+    .quiz-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .quiz-option:disabled { cursor: default; }
+    .quiz-option.correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: #dcfce7;
+    }
+    .quiz-option.wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: #fee2e2;
+    }
+    .quiz-exp {
+      display: none;
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #12151e;
+      border-left: 3px solid var(--cyan);
+      font-size: 0.89rem;
+    }
+    .quiz-exp.show { display: block; }
+
+    /* Floating Audio Bar */
+    .audio-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(var(--nav-h) + env(safe-area-inset-bottom));
+      z-index: 45;
+      background: rgba(24, 27, 36, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px;
+    }
+    .audio-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .audio-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .audio-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .audio-btn.primary {
+      background: var(--amber);
+      color: #0f1117;
+      border-color: var(--amber);
+    }
+    .audio-btn.active {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+    .audio-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 6px;
+      font-size: 0.76rem;
+      max-width: 145px;
+      font-family: inherit;
+    }
+    .audio-status {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: rgba(15, 17, 23, 0.97);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      z-index: 50;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 6px 4px;
+    }
+    .nav-btn .nav-ico {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+    .nav-btn.active {
+      color: var(--amber);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-title">
+          Tema 5 · Guías de Ondas
+          <span class="brand-badge">Bedtime Study</span>
+        </div>
+        <div class="brand-sub">Ondas Electromagnéticas · Propagación Guiada</div>
+      </div>
+      <button class="btn-reset" id="btnResetProgress" title="Reiniciar progreso">Reiniciar</button>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="globalProgressFill"></div></div>
+      <div class="progress-label" id="globalProgressText">0% completado</div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- ==================== TAB 1: TEORÍA + AUDIO ==================== -->
+    <section id="tab-teoria" class="tab-panel active">
+      <div class="note-box">
+        <strong>Notación del curso:</strong> Número de onda complejo $k = \beta - j\alpha$ (propagación $+z$ como $e^{-jkz} = e^{-\alpha z}e^{-j\beta z}$), constante de propagación $\gamma_g = \alpha_g + j\beta_g$, número de onda de corte $k_c$ y coeficiente de reflexión complejo $\hat{\rho} = |\hat{\rho}|e^{j\theta_L}$.
+      </div>
+
+      <!-- 5.1 -->
+      <article class="card open" data-section="5.1">
+        <button class="section-header" type="button">
+          <div class="section-header-left">
+            <span class="sec-num">5.1</span>
+            <span class="sec-title">Modos de Transmisión TE y TM</span>
+          </div>
+          <div class="sec-meta">
+            <span class="done-pill">Leída ✓</span>
+            <span class="chevron">▼</span>
+          </div>
+        </button>
+        <div class="section-body">
+          <div class="section-actions">
+            <button class="btn btn-amber" onclick="playSectionAudio('5.1')">🎧 Escuchar 5.1</button>
+            <button class="btn btn-green" onclick="toggleLessonDone('5.1')">✓ Marcar leída</button>
+          </div>
+
+          <p class="audio-para" data-audio-sec="5.1" data-audio-idx="0">
+            En líneas bifilares o coaxiales (dos conductores aislados) existe el modo <strong>TEM</strong> ($E_z = 0$, $H_z = 0$). Sin embargo, una <strong>guía de ondas hueca de un solo conductor</strong> no puede propagar el modo TEM. Físicamente, si $H_z = 0$, la ley de Ampère exige $\oint_C \vec{E}_t \cdot d\vec{l} = 0$, por lo que el campo transversal derivaría de un potencial escalar $\vec{E}_t = -\nabla_t \Phi$ regido por Laplace ($\nabla_t^2 \Phi = 0$). Como toda la pared metálica está al mismo potencial, el teorema de unicidad obliga a $\Phi = \text{cte}$ en todo el interior, anulando el campo ($\vec{E}_t = 0$).
+          </p>
+
+          <p class="audio-para" data-audio-sec="5.1" data-audio-idx="1">
+            Por ello, en una guía hueca necesitamos necesariamente una componente longitudinal del campo en la dirección de propagación $+z$. Surgen dos familias de modos ortogonales: los modos <strong>TE (Transversal Eléctrico)</strong>, donde $E_z = 0$ y $H_z \neq 0$, y los modos <strong>TM (Transversal Magnético)</strong>, donde $H_z = 0$ y $E_z \neq 0$.
+          </p>
+
+          <div class="formula-box">
+            <span class="formula-label">Definición de modos y constante de propagación</span>
+            $$\text{TE: } E_z = 0,\; H_z \neq 0 \qquad\qquad \text{TM: } H_z = 0,\; E_z \neq 0$$
+            $$\gamma_g = \alpha_g + j\beta_g = \sqrt{k_c^2 - k^2}$$
+          </div>
+
+          <p class="audio-para" data-audio-sec="5.1" data-audio-idx="2">
+            Cada modo queda caracterizado por su <strong>número de onda de corte</strong> $k_c$, impuesto por las condiciones de contorno metálicas, lo que define una <strong>frecuencia de corte</strong> $f_c$ y una <strong>longitud de onda de corte</strong> $\lambda_c$. Si operamos por debajo del corte ($f < f_c$, es decir, $k < k_c$), $\gamma_g = \alpha_g$ es real puro: la onda sufre una <strong>atenuación reactiva</strong> ($e^{-\alpha_g z}$) sin transporte neto de potencia activa (modo <strong>evanescente</strong>).
+          </p>
+
+          <div class="formula-box amber">
+            <span class="formula-label">Frecuencia y longitud de onda de corte</span>
+            $$f_c = \frac{k_c}{2\pi\sqrt{\mu\varepsilon}} = \frac{v\,k_c}{2\pi}, \qquad \lambda_c = \frac{2\pi}{k_c} = \frac{v}{f_c}$$
+          </div>
+
+          <p class="audio-para" data-audio-sec="5.1" data-audio-idx="3">
+            Cuando $f > f_c$ (en ausencia de pérdidas, $\alpha_g = 0$), $\gamma_g = j\beta_g$ es imaginaria pura y el modo <strong>propaga</strong> como $e^{-j\beta_g z}$. La onda avanza rebotando oblicuamente contra las paredes, lo que provoca dispersión geométrica: la longitud de onda en la guía $\lambda_g$ es mayor que $\lambda$ en el medio ilimitado, la <strong>velocidad de fase</strong> $v_p$ supera la velocidad de la luz en el medio $v$, y la <strong>velocidad de grupo</strong> $v_g$ (velocidad de la energía e información) es menor que $v$.
+          </p>
+
+          <div class="formula-box">
+            <span class="formula-label">Relaciones de dispersión ($f > f_c$, sin pérdidas)</span>
+            $$\beta_g = \sqrt{k^2 - k_c^2} = k\sqrt{1 - \left(\frac{f_c}{f}\right)^2} = \frac{2\pi}{\lambda_g}, \qquad \lambda_g = \frac{\lambda}{\sqrt{1 - \left(\frac{f_c}{f}\right)^2}}$$
+            $$v_p = \frac{\omega}{\beta_g} = \frac{v}{\sqrt{1 - \left(\frac{f_c}{f}\right)^2}} > v, \qquad v_g = \frac{d\omega}{d\beta_g} = v\sqrt{1 - \left(\frac{f_c}{f}\right)^2} < v \implies v_p \cdot v_g = v^2$$
+          </div>
+
+          <p class="audio-para" data-audio-sec="5.1" data-audio-idx="4">
+            Por último, la relación entre los campos transversales define la <strong>impedancia de onda</strong> característica de cada familia, usando $\eta = \sqrt{\mu/\varepsilon}$: en modos TE es siempre mayor que $\eta$ (y tiende a infinito en $f_c$), mientras que en modos TM es siempre menor que $\eta$ (y tiende a cero en $f_c$).
+          </p>
+
+          <div class="formula-box">
+            <span class="formula-label">Impedancias de onda TE y TM</span>
+            $$Z_{TE} = \frac{\eta}{\sqrt{1 - \left(\frac{f_c}{f}\right)^2}} = \frac{\omega\mu}{\beta_g}, \qquad Z_{TM} = \eta\sqrt{1 - \left(\frac{f_c}{f}\right)^2} = \frac{\beta_g}{\omega\varepsilon}$$
+          </div>
+        </div>
+      </article>
+
+      <!-- 5.2 -->
+      <article class="card" data-section="5.2">
+        <button class="section-header" type="button">
+          <div class="section-header-left">
+            <span class="sec-num">5.2</span>
+            <span class="sec-title">Guías de Ondas Rectangulares</span>
+          </div>
+          <div class="sec-meta">
+            <span class="done-pill">Leída ✓</span>
+            <span class="chevron">▼</span>
+          </div>
+        </button>
+        <div class="section-body">
+          <div class="section-actions">
+            <button class="btn btn-amber" onclick="playSectionAudio('5.2')">🎧 Escuchar 5.2</button>
+            <button class="btn btn-green" onclick="toggleLessonDone('5.2')">✓ Marcar leída</button>
+          </div>
+
+          <p class="audio-para" data-audio-sec="5.2" data-audio-idx="0">
+            Consideramos una guía metálica rectangular de anchura $a$ (eje $x$) y altura $b$ (eje $y$), siguiendo siempre el convenio estándar $a > b$ (típicamente $a \approx 2b$, como en la guía estándar WR-90). Al resolver la ecuación de Helmholtz transversal con las condiciones de contorno de conductor perfecto en las cuatro paredes, aparecen dos números enteros $(m, n)$ que cuentan los semiperiodos espaciales en $x$ e $y$.
+          </p>
+
+          <div class="formula-box">
+            <span class="formula-label">Número de onda y frecuencia de corte ($a > b$)</span>
+            $$k_{c,mn} = \sqrt{\left(\frac{m\pi}{a}\right)^2 + \left(\frac{n\pi}{b}\right)^2}, \qquad f_{c,mn} = \frac{v}{2}\sqrt{\left(\frac{m}{a}\right)^2 + \left(\frac{n}{b}\right)^2}$$
+          </div>
+
+          <p class="audio-para" data-audio-sec="5.2" data-audio-idx="1">
+            Las reglas de existencia de los índices son cruciales para los exámenes: en los modos <strong>TE</strong>, $H_z$ varía como $\cos(m\pi x/a)\cos(n\pi y/b)$, por lo que se permite $m=0$ o $n=0$, pero <strong>nunca ambos cero</strong> ($TE_{00}$ daría campo constante y $\vec{E}_t = 0$). En cambio, en los modos <strong>TM</strong>, $E_z$ varía como $\sin(m\pi x/a)\sin(n\pi y/b)$ para anularse en las paredes, exigiendo $m \ge 1$ y $n \ge 1$; así, el primer modo TM es el $TM_{11}$.
+          </p>
+
+          <p class="audio-para" data-audio-sec="5.2" data-audio-idx="2">
+            Como $a > b$, el modo con menor frecuencia de corte posible —el <strong>modo dominante</strong>— es siempre el <strong>$TE_{10}$</strong> ($m=1, n=0$). Su campo eléctrico tiene una única componente $E_y$ que forma medio seno a lo ancho de $a$ (máximo en el centro $x=a/2$ y nulo en las paredes laterales $x=0,a$), acompañado de $H_x$ transversal y $H_z$ longitudinal formando lazos cerrados de flujo magnético.
+          </p>
+
+          <div class="formula-box amber">
+            <span class="formula-label">Modo dominante $TE_{10}$ y sus campos</span>
+            $$f_{c,10} = \frac{v}{2a}, \qquad \lambda_{c,10} = 2a$$
+            $$E_y = E_0 \sin\left(\frac{\pi x}{a}\right)e^{-j\beta_g z}, \quad H_x = -\frac{E_0}{Z_{TE,10}}\sin\left(\frac{\pi x}{a}\right)e^{-j\beta_g z}, \quad H_z = \frac{j\pi}{\omega\mu a}E_0\cos\left(\frac{\pi x}{a}\right)e^{-j\beta_g z}$$
+          </div>
+
+          <p class="audio-para" data-audio-sec="5.2" data-audio-idx="3">
+            En la práctica queremos operar en <strong>banda monomodo</strong> (solo propaga el $TE_{10}$) para evitar dispersión multimodal. El límite inferior es $f_{c,10}$ y el superior es el menor entre el segundo modo en ancho ($TE_{20}$, con $f_{c,20} = 2f_{c,10}$) y el primero en altura ($TE_{01}$, con $f_{c,01} = \frac{v}{2b}$). Si $a \ge 2b$, se alcanza la máxima banda monomodo posible de una octava: de $f_{c,10}$ a $2f_{c,10}$.
+          </p>
+
+          <div class="formula-box">
+            <span class="formula-label">Banda de operación monomodo</span>
+            $$f_{c,10} < f < \min\big(f_{c,20},\; f_{c,01}\big) = \min\left(\frac{v}{a},\; \frac{v}{2b}\right)$$
+          </div>
+        </div>
+      </article>
+
+      <!-- 5.3 -->
+      <article class="card" data-section="5.3">
+        <button class="section-header" type="button">
+          <div class="section-header-left">
+            <span class="sec-num">5.3</span>
+            <span class="sec-title">Guías de Ondas de Sección Circular</span>
+          </div>
+          <div class="sec-meta">
+            <span class="done-pill">Leída ✓</span>
+            <span class="chevron">▼</span>
+          </div>
+        </button>
+        <div class="section-body">
+          <div class="section-actions">
+            <button class="btn btn-amber" onclick="playSectionAudio('5.3')">🎧 Escuchar 5.3</button>
+            <button class="btn btn-green" onclick="toggleLessonDone('5.3')">✓ Marcar leída</button>
+          </div>
+
+          <p class="audio-para" data-audio-sec="5.3" data-audio-idx="0">
+            En una guía cilíndrica hueca de radio $a$, trabajamos en coordenadas cilíndricas $(\rho, \phi, z)$. La dependencia radial de los campos longitudinales viene dada por las <strong>funciones de Bessel de primera especie</strong> $J_m(k_c \rho)$ (finitas en el eje $\rho = 0$), multiplicadas por $\cos(m\phi)$ o $\sin(m\phi)$ según la simetría azimutal de orden $m = 0, 1, 2, \dots$
+          </p>
+
+          <p class="audio-para" data-audio-sec="5.3" data-audio-idx="1">
+            Para los modos <strong>$TM_{mn}$</strong>, el campo eléctrico longitudinal debe anularse en la pared conductora $\rho = a$: $E_z(a) = 0 \implies J_m(k_c a) = 0$. Llamando $p_{mn}$ a la $n$-ésima raíz de $J_m(x)$, obtenemos $k_c = p_{mn}/a$. Para los modos <strong>$TE_{mn}$</strong>, la componente tangencial $E_\phi \propto \frac{\partial H_z}{\partial \rho}$ debe anularse en $\rho = a$: $J'_m(k_c a) = 0$, siendo $p'_{mn}$ la $n$-ésima raíz de la derivada $J'_m(x)$.
+          </p>
+
+          <div class="formula-box">
+            <span class="formula-label">Condiciones de contorno y frecuencias de corte circulares</span>
+            $$\text{TM}_{mn}:\; J_m(p_{mn}) = 0 \implies k_c = \frac{p_{mn}}{a},\quad f_{c,mn}^{TM} = \frac{p_{mn}\,v}{2\pi a}$$
+            $$\text{TE}_{mn}:\; J'_m(p'_{mn}) = 0 \implies k_c = \frac{p'_{mn}}{a},\quad f_{c,mn}^{TE} = \frac{p'_{mn}\,v}{2\pi a}$$
+          </div>
+
+          <p class="audio-para" data-audio-sec="5.3" data-audio-idx="2">
+            Al ordenar las raíces de menor a mayor, la más pequeña es $p'_{11} = 1{,}841$, por lo que el <strong>modo dominante</strong> de la guía circular es el <strong>$TE_{11}$</strong>. Le siguen $TM_{01}$ ($p_{01} = 2{,}405$), $TE_{21}$ ($p'_{21} = 3{,}054$), y un par de modos degenerados con exactamente la misma frecuencia de corte: $TE_{01}$ y $TM_{11}$ ($p'_{01} = p_{11} = 3{,}832$). El modo $TE_{01}$ es famoso por tener pérdidas que disminuyen con la frecuencia.
+          </p>
+
+          <div class="formula-box amber">
+            <span class="formula-label">Modo dominante $TE_{11}$ y orden creciente</span>
+            $$f_{c,11}^{TE} = \frac{1{,}841 \cdot v}{2\pi a} \qquad\qquad TE_{11} < TM_{01} < TE_{21} < TE_{01} = TM_{11}$$
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Modo</th>
+                  <th>Tipo de raíz</th>
+                  <th>Valor raíz ($p_{mn}$ o $p'_{mn}$)</th>
+                  <th>Orden</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>$TE_{11}$</strong></td><td>$J'_1(x)=0$</td><td><strong>1,841</strong></td><td>1º (Dominante)</td></tr>
+                <tr><td>$TM_{01}$</td><td>$J_0(x)=0$</td><td>2,405</td><td>2º</td></tr>
+                <tr><td>$TE_{21}$</td><td>$J'_2(x)=0$</td><td>3,054</td><td>3º</td></tr>
+                <tr><td>$TE_{01}$ / $TM_{11}$</td><td>$J'_0=J_1=0$</td><td>3,832</td><td>4º (Degenerados)</td></tr>
+                <tr><td>$TE_{31}$</td><td>$J'_3(x)=0$</td><td>4,201</td><td>5º</td></tr>
+                <tr><td>$TM_{21}$</td><td>$J_2(x)=0$</td><td>5,136</td><td>6º</td></tr>
+                <tr><td>$TE_{12}$</td><td>$J'_1(x)=0$</td><td>5,331</td><td>7º</td></tr>
+                <tr><td>$TM_{02}$</td><td>$J_0(x)=0$</td><td>5,520</td><td>8º</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5.4 -->
+      <article class="card" data-section="5.4">
+        <button class="section-header" type="button">
+          <div class="section-header-left">
+            <span class="sec-num">5.4</span>
+            <span class="sec-title">Potencia y Atenuación en Guías</span>
+          </div>
+          <div class="sec-meta">
+            <span class="done-pill">Leída ✓</span>
+            <span class="chevron">▼</span>
+          </div>
+        </button>
+        <div class="section-body">
+          <div class="section-actions">
+            <button class="btn btn-amber" onclick="playSectionAudio('5.4')">🎧 Escuchar 5.4</button>
+            <button class="btn btn-green" onclick="toggleLessonDone('5.4')">✓ Marcar leída</button>
+          </div>
+
+          <p class="audio-para" data-audio-sec="5.4" data-audio-idx="0">
+            La potencia electromagnética media que viaja por la guía hacia $+z$ se obtiene integrando la parte real del vector de Poynting complejo sobre toda la sección transversal $S$. Para el modo dominante $TE_{10}$ en guía rectangular, al integrar $\sin^2(\pi x/a)$ en el ancho $a$ aparece un factor $1/2$ adicional al de valor medio temporal, dando el clásico denominador $4 Z_{TE,10}$.
+          </p>
+
+          <div class="formula-box">
+            <span class="formula-label">Flujo de potencia media y potencia en $TE_{10}$</span>
+            $$\langle P \rangle = \frac{1}{2}\operatorname{Re}\iint_S (\vec{E} \times \vec{H}^*) \cdot \hat{z}\, dS \qquad\Longrightarrow\qquad \langle P_{10} \rangle = \frac{|E_0|^2 \, a \, b}{4 \, Z_{TE,10}}$$
+          </div>
+
+          <p class="audio-para" data-audio-sec="5.4" data-audio-idx="1">
+            En guías reales existen pérdidas pequeñas que atenúan la potencia exponencialmente como $P(z) = P_0 e^{-2\alpha_g z}$, donde $\alpha_g = \alpha_c + \alpha_d$. La atenuación por dieléctrico $\alpha_d$ depende de $\tan\delta$, mientras que la atenuación por paredes conductoras $\alpha_c$ es proporcional a la resistencia superficial $R_s = \sqrt{\frac{\omega\mu_c}{2\sigma_c}}$ y crece drásticamente al acercarnos a $f_c$ (porque la onda rebota casi perpendicularmente contra las paredes y $v_g \to 0$). Si además la guía termina en una carga desadaptada con coeficiente de reflexión $\hat{\rho}$, la potencia entregada es $P_{\text{carga}} = P_{\text{inc}}(1 - |\hat{\rho}|^2)$.
+          </p>
+
+          <div class="formula-box">
+            <span class="formula-label">Pérdidas reales y desadaptación en carga</span>
+            $$\alpha_g = \alpha_c + \alpha_d \;\;(\text{Np/m}), \qquad P(z) = P_0 e^{-2\alpha_g z}, \qquad \text{Atenuación (dB)} = 8{,}686\,\alpha_g L$$
+            $$P_{\text{carga}} = P_{\text{inc}}\big(1 - |\hat{\rho}|^2\big)$$
+          </div>
+
+          <p class="audio-para" data-audio-sec="5.4" data-audio-idx="2">
+            Finalmente, la <strong>potencia máxima admisible</strong> está limitada por la rigidez dieléctrica del relleno ($E_{\text{ruptura}}$, unos $3\text{ MV/m}$ en aire seco). Como el campo máximo del $TE_{10}$ es $|E_0|$ en el centro $x=a/2$, basta sustituir $|E_0| = E_{\text{ruptura}}$ (aplicando el factor de seguridad requerido) en la fórmula de $\langle P_{10} \rangle$.
+          </p>
+
+          <div class="formula-box amber">
+            <span class="formula-label">Potencia máxima antes de ruptura dieléctrica</span>
+            $$P_{\max} = \frac{E_{\text{ruptura}}^2 \, a \, b}{4 \, Z_{TE,10}}$$
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: SIMULADOR VISUAL ==================== -->
+    <section id="tab-simulador" class="tab-panel">
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" onclick="switchSimTab('rect')">Guía Rectangular</button>
+        <button class="sub-tab-btn" onclick="switchSimTab('circ')">Guía Circular</button>
+      </div>
+
+      <!-- PESTAÑA A: RECTANGULAR -->
+      <div id="sim-rect" class="sim-pane active">
+        <div class="card card-pad">
+          <div class="control-group">
+            <div class="control-label"><span>Frecuencia $f$</span><span class="control-val" id="rectFVal">10.0 GHz</span></div>
+            <input type="range" id="rectF" min="1" max="30" step="0.1" value="10.0" />
+          </div>
+          <div class="control-group">
+            <div class="control-label"><span>Ancho $a$</span><span class="control-val" id="rectAVal">22.9 mm</span></div>
+            <input type="range" id="rectA" min="10" max="60" step="0.1" value="22.86" />
+          </div>
+          <div class="control-group">
+            <div class="control-label"><span>Alto $b$</span><span class="control-val" id="rectBVal">10.2 mm</span></div>
+            <input type="range" id="rectB" min="4" max="30" step="0.1" value="10.16" />
+          </div>
+          <div class="control-group" style="margin-bottom:0;">
+            <div class="control-label"><span>Modo</span></div>
+            <div class="mode-pills" id="rectModePills">
+              <button class="mode-pill active" data-mode="TE10">TE₁₀</button>
+              <button class="mode-pill" data-mode="TE20">TE₂₀</button>
+              <button class="mode-pill" data-mode="TE01">TE₀₁</button>
+              <button class="mode-pill" data-mode="TE11">TE₁₁</button>
+              <button class="mode-pill" data-mode="TM11">TM₁₁</button>
+            </div>
+          </div>
+
+          <div class="status-banner propaga" id="rectStatusBanner">
+            <span id="rectStatusText">PROPAGA ($f > f_c$)</span>
+            <span id="rectFcBadge">$f_c = 6.56$ GHz</span>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-box"><div class="metric-name">$f_c$ (corte)</div><div class="metric-val" id="mRectFc">—</div></div>
+            <div class="metric-box"><div class="metric-name">$\lambda_g$ / $\alpha_g$</div><div class="metric-val" id="mRectLg">—</div></div>
+            <div class="metric-box"><div class="metric-name">$\beta_g$</div><div class="metric-val" id="mRectBg">—</div></div>
+            <div class="metric-box"><div class="metric-name">$v_p$</div><div class="metric-val" id="mRectVp">—</div></div>
+            <div class="metric-box"><div class="metric-name">$v_g$</div><div class="metric-val" id="mRectVg">—</div></div>
+            <div class="metric-box"><div class="metric-name">$Z_{\text{onda}}$</div><div class="metric-val" id="mRectZ">—</div></div>
+          </div>
+        </div>
+
+        <div class="canvas-box">
+          <div class="canvas-title">
+            <span>Sección transversal ($a \times b$) · Mapa de campo $\vec{E}$ y $\vec{H}$</span>
+            <span style="color:var(--amber);">— E &nbsp; <span style="color:var(--cyan);">-- H</span></span>
+          </div>
+          <canvas id="canvasRectCross" width="420" height="240"></canvas>
+        </div>
+
+        <div class="canvas-box">
+          <div class="canvas-title">
+            <span>Vista longitudinal ($x$-$z$) · Onda en $+z$</span>
+            <span id="rectLongLegend" style="color:var(--green);">Propagando</span>
+          </div>
+          <canvas id="canvasRectLong" width="420" height="170"></canvas>
+        </div>
+      </div>
+
+      <!-- PESTAÑA B: CIRCULAR -->
+      <div id="sim-circ" class="sim-pane">
+        <div class="card card-pad">
+          <div class="control-group">
+            <div class="control-label"><span>Frecuencia $f$</span><span class="control-val" id="circFVal">10.0 GHz</span></div>
+            <input type="range" id="circF" min="1" max="30" step="0.1" value="10.0" />
+          </div>
+          <div class="control-group">
+            <div class="control-label"><span>Radio $a$</span><span class="control-val" id="circAVal">12.0 mm</span></div>
+            <input type="range" id="circA" min="5" max="35" step="0.5" value="12.0" />
+          </div>
+          <div class="control-group" style="margin-bottom:0;">
+            <div class="control-label"><span>Modo Circular</span></div>
+            <div class="mode-pills" id="circModePills">
+              <button class="mode-pill active" data-mode="TE11">TE₁₁ (1.841)</button>
+              <button class="mode-pill" data-mode="TM01">TM₀₁ (2.405)</button>
+              <button class="mode-pill" data-mode="TE21">TE₂₁ (3.054)</button>
+              <button class="mode-pill" data-mode="TE01">TE₀₁ (3.832)</button>
+              <button class="mode-pill" data-mode="TM11">TM₁₁ (3.832)</button>
+            </div>
+          </div>
+
+          <div class="status-banner propaga" id="circStatusBanner">
+            <span id="circStatusText">PROPAGA</span>
+            <span id="circFcBadge">f_c = 7.32 GHz</span>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-box"><div class="metric-name">$f_c$ (corte)</div><div class="metric-val" id="mCircFc">—</div></div>
+            <div class="metric-box"><div class="metric-name">$\lambda_g$ / $\alpha_g$</div><div class="metric-val" id="mCircLg">—</div></div>
+            <div class="metric-box"><div class="metric-name">$\beta_g$</div><div class="metric-val" id="mCircBg">—</div></div>
+            <div class="metric-box"><div class="metric-name">$Z_{\text{onda}}$</div><div class="metric-val" id="mCircZ">—</div></div>
+          </div>
+        </div>
+
+        <div class="canvas-box">
+          <div class="canvas-title">
+            <span>Patrón modal circular $(\rho, \phi)$</span>
+            <span style="color:var(--cyan);">Bessel $J_m(k_c\rho)$</span>
+          </div>
+          <canvas id="canvasCircCross" width="340" height="340"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: EJERCICIOS ==================== -->
+    <section id="tab-ejercicios" class="tab-panel">
+      <div class="note-box">
+        Pulsa <strong>Pista</strong> o <strong>Fórmulas</strong> antes de ver la <strong>Solución</strong> para practicar estudio activo. Marca los problemas resueltos para guardar tu progreso.
+      </div>
+      <div id="problemsContainer"></div>
+    </section>
+
+    <!-- ==================== TAB 4: TEST NOCTURNO ==================== -->
+    <section id="tab-test" class="tab-panel">
+      <div class="card card-pad quiz-summary">
+        <div>
+          <div style="font-weight:700; font-size:1.05rem;">Test Rápido Nocturno</div>
+          <div style="font-size:0.85rem; color:var(--text-muted);" id="quizScoreText">Respondidas: 0/12 · Aciertos: 0</div>
+        </div>
+        <button class="btn btn-amber" onclick="resetQuiz()">Reiniciar Test</button>
+      </div>
+      <div id="quizContainer"></div>
+    </section>
+  </main>
+
+  <!-- Floating Audio Bar -->
+  <div class="audio-bar" id="audioBar">
+    <div class="audio-inner">
+      <div class="audio-row">
+        <div class="audio-controls">
+          <button class="audio-btn primary" id="btnAudioPlay">▶ Play</button>
+          <button class="audio-btn" id="btnAudioStop">■</button>
+          <button class="audio-btn" id="btnAudioSpeed">1x</button>
+          <button class="audio-btn active" id="btnAudioAuto" title="Avanzar automáticamente a la siguiente sección">Auto-sig ✓</button>
+        </div>
+        <select class="audio-select" id="voiceSelect" aria-label="Voz en español"></select>
+      </div>
+      <div class="audio-status" id="audioStatus">Listo para locutar · Elige una sección (5.1–5.4) o pulsa Play</div>
+    </div>
+  </div>
+
+  <!-- Bottom Tab Bar -->
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button class="nav-btn active" data-tab="teoria">
+      <span class="nav-ico">📖</span>
+      <span>Teoría + Audio</span>
+    </button>
+    <button class="nav-btn" data-tab="simulador">
+      <span class="nav-ico">🌊</span>
+      <span>Simulador</span>
+    </button>
+    <button class="nav-btn" data-tab="ejercicios">
+      <span class="nav-ico">✍️</span>
+      <span>Ejercicios</span>
+    </button>
+    <button class="nav-btn" data-tab="test">
+      <span class="nav-ico">⚡</span>
+      <span>Test</span>
+    </button>
+  </nav>
+
+  <script>
+    // ==================== STATE & LOCALSTORAGE ====================
+    const STORAGE_KEY = 'tema5_guias_ondas_v1';
+    const defaultState = {
+      lessonsDone: {},
+      problemsDone: {},
+      quizAnswers: {}
+    };
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          lessonsDone: parsed.lessonsDone || {},
+          problemsDone: parsed.problemsDone || {},
+          quizAnswers: parsed.quizAnswers || {}
+        };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch {}
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const lCount = Object.values(appState.lessonsDone).filter(Boolean).length;
+      const pCount = Object.values(appState.problemsDone).filter(Boolean).length;
+      const qCount = Object.keys(appState.quizAnswers).length;
+      const totalItems = 4 + 6 + 12;
+      const doneItems = lCount + pCount + qCount;
+      const pct = Math.round((doneItems / totalItems) * 100);
+      document.getElementById('globalProgressFill').style.width = pct + '%';
+      document.getElementById('globalProgressText').textContent =
+        `${lCount}/4 lecc · ${pCount}/6 prob · ${qCount}/12 test (${pct}%)`;
+
+      document.querySelectorAll('.card[data-section]').forEach(card => {
+        const sec = card.getAttribute('data-section');
+        card.classList.toggle('is-done', !!appState.lessonsDone[sec]);
+      });
+    }
+
+    document.getElementById('btnResetProgress').addEventListener('click', () => {
+      if (confirm('¿Reiniciar todo tu progreso guardado (lecciones, ejercicios y test)?')) {
+        appState = structuredClone(defaultState);
+        saveState();
+        renderProblems();
+        renderQuiz();
+        renderKaTeX();
+      }
+    });
+
+    // ==================== NAVIGATION ====================
+    const navBtns = document.querySelectorAll('.nav-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    navBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        navBtns.forEach(b => b.classList.toggle('active', b === btn));
+        tabPanels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + target));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Accordions in Theory
+    document.querySelectorAll('.card[data-section] .section-header').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.closest('.card').classList.toggle('open');
+      });
+    });
+
+    function toggleLessonDone(sec) {
+      appState.lessonsDone[sec] = !appState.lessonsDone[sec];
+      saveState();
+    }
+
+    // ==================== KATEX RENDERING ====================
+    function renderKaTeX(root = document.body) {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(root, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    // ==================== WEB SPEECH API (AUDIO PLAYER) ====================
+    const AUDIO_SCRIPTS = {
+      '5.1': [
+        'Apartado 5 punto 1: Modos de Transmisión TE y TM. En una línea bifilar o coaxial tenemos dos conductores y existe el modo TEM. Pero en una guía hueca de un solo conductor, el modo TEM es físicamente imposible: como toda la pared metálica está al mismo potencial, el teorema de unicidad de Laplace obliga a que el campo eléctrico transversal sea cero.',
+        'Por eso necesitamos que al menos un campo apunte en la dirección de propagación zeta. Si el campo eléctrico longitudinal es nulo y el magnético no, tenemos un modo Transversal Eléctrico o TE. Si es el campo magnético longitudinal el que se anula, tenemos un modo Transversal Magnético o TM.',
+        'Cada modo tiene una frecuencia de corte f sub c. Por debajo de esa frecuencia, la constante de propagación gamma sub g es real pura: la onda es evanescente, decae exponencialmente sin transportar potencia activa.',
+        'Por encima de la frecuencia de corte, el modo propaga. La longitud de onda guiada lambda sub g se estira, la velocidad de fase supera la velocidad de la luz en el medio, y la velocidad de grupo, que es la de la energía, siempre es menor, cumpliendo que su producto es v al cuadrado.',
+        'Por último, la impedancia de onda en modos TE es siempre mayor que la impedancia intrínseca eta del medio, mientras que en modos TM es siempre menor que eta.'
+      ],
+      '5.2': [
+        'Apartado 5 punto 2: Guías de Ondas Rectangulares. Consideramos una sección rectangular de ancho a y alto b, cumpliendo siempre el convenio a mayor que b. Los índices m y n cuentan los medios ciclos del campo en anchura y altura.',
+        'En los modos TE se permite que m o n valgan cero, pero nunca ambos a la vez, porque TE cero cero no existe. En cambio, en los modos TM ambos índices deben ser al menos uno, por lo que el primer modo TM es el TM uno uno.',
+        'Como a es mayor que b, la menor frecuencia de corte corresponde siempre al modo TE uno cero, que es el modo dominante. Su frecuencia de corte es v partido por dos a, con un máximo de campo eléctrico vertical en el centro de la guía.',
+        'Para evitar que viajen varios modos a distintas velocidades, trabajamos en banda monomodo: por encima de la frecuencia de corte del TE uno cero y por debajo de la menor entre TE dos cero y TE cero uno. Si a es al menos el doble de b, logramos una octava completa de ancho de banda monomodo.'
+      ],
+      '5.3': [
+        'Apartado 5 punto 3: Guías de Ondas de Sección Circular. En coordenadas cilíndricas, la variación radial de los campos viene descrita por las funciones de Bessel de primera especie J sub m.',
+        'En los modos TM, el campo eléctrico longitudinal se anula en el radio a, por lo que buscamos las raíces p sub mn de la función de Bessel. En los modos TE, lo que se anula en la pared es la derivada de la función de Bessel, usando las raíces p prima sub mn.',
+        'La raíz más pequeña de todas es p prima uno uno, igual a uno coma ochocientos cuarenta y uno. Por tanto, el modo dominante de una guía circular es el TE uno uno, seguido del TM cero uno con raíz dos coma cuatrocientos cinco, el TE dos uno con tres coma cero cincuenta y cuatro, y los modos degenerados TE cero uno y TM uno uno con tres coma ochocientos treinta y dos.'
+      ],
+      '5.4': [
+        'Apartado 5 punto 4: Potencia y Atenuación en Guías. La potencia media transportada se calcula integrando el vector de Poynting sobre la sección transversal. Para el modo dominante TE uno cero, resulta proporcional al cuadrado del campo máximo y al área a por b, dividido entre cuatro veces la impedancia TE uno cero.',
+        'En una guía real, la potencia decae exponencialmente como e elevado a menos dos alfa sub g por zeta, sumando la atenuación por dieléctrico alfa sub d y por paredes conductoras alfa sub c, que se dispara al acercarnos a la frecuencia de corte. Si la carga final tiene un coeficiente de reflexión rho sombrero, parte de la potencia vuelve reflejada.',
+        'Finalmente, la potencia máxima admisible viene fijada por la rigidez dieléctrica del medio: si el campo supera el umbral de ruptura, salta un arco eléctrico en el centro de la guía.'
+      ]
+    };
+
+    const SECTION_ORDER = ['5.1', '5.2', '5.3', '5.4'];
+    const SPEEDS = [0.85, 1, 1.25];
+    let speedIdx = 1;
+    let autoNext = true;
+    let isPlaying = false;
+    let isPaused = false;
+    let currentSec = '5.1';
+    let currentParaIdx = 0;
+    let voices = [];
+    let selectedVoiceURI = '';
+
+    const btnPlay = document.getElementById('btnAudioPlay');
+    const btnStop = document.getElementById('btnAudioStop');
+    const btnSpeed = document.getElementById('btnAudioSpeed');
+    const btnAuto = document.getElementById('btnAudioAuto');
+    const voiceSelect = document.getElementById('voiceSelect');
+    const audioStatus = document.getElementById('audioStatus');
+
+    function populateVoices() {
+      if (!('speechSynthesis' in window)) {
+        voiceSelect.innerHTML = '<option>Sin audio</option>';
+        return;
+      }
+      const all = speechSynthesis.getVoices();
+      const esES = all.filter(v => v.lang.toLowerCase().startsWith('es-es'));
+      const esAny = all.filter(v => v.lang.toLowerCase().startsWith('es'));
+      voices = esES.length ? esES : (esAny.length ? esAny : all);
+      voiceSelect.innerHTML = '';
+      voices.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.voiceURI;
+        opt.textContent = `${v.name.slice(0, 18)} (${v.lang})`;
+        voiceSelect.appendChild(opt);
+      });
+      if (voices.length && !selectedVoiceURI) {
+        selectedVoiceURI = voices[0].voiceURI;
+      } else if (selectedVoiceURI) {
+        voiceSelect.value = selectedVoiceURI;
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      populateVoices();
+      speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    voiceSelect.addEventListener('change', () => {
+      selectedVoiceURI = voiceSelect.value;
+      if (isPlaying && !isPaused) {
+        speakCurrentPara();
+      }
+    });
+
+    btnSpeed.addEventListener('click', () => {
+      speedIdx = (speedIdx + 1) % SPEEDS.length;
+      btnSpeed.textContent = SPEEDS[speedIdx] + 'x';
+      if (isPlaying && !isPaused) {
+        speakCurrentPara();
+      }
+    });
+
+    btnAuto.addEventListener('click', () => {
+      autoNext = !autoNext;
+      btnAuto.classList.toggle('active', autoNext);
+      btnAuto.textContent = autoNext ? 'Auto-sig ✓' : 'Auto-sig ✗';
+    });
+
+    function clearAudioHighlight() {
+      document.querySelectorAll('.audio-para.speaking-active').forEach(el => el.classList.remove('speaking-active'));
+    }
+
+    function highlightCurrentPara() {
+      clearAudioHighlight();
+      const el = document.querySelector(`.audio-para[data-audio-sec="${currentSec}"][data-audio-idx="${currentParaIdx}"]`);
+      if (el) {
+        el.classList.add('speaking-active');
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function playSectionAudio(sec) {
+      const card = document.querySelector(`.card[data-section="${sec}"]`);
+      if (card && !card.classList.contains('open')) card.classList.add('open');
+      currentSec = sec;
+      currentParaIdx = 0;
+      isPlaying = true;
+      isPaused = false;
+      btnPlay.textContent = '❚❚ Pausa';
+      speakCurrentPara();
+    }
+
+    function speakCurrentPara() {
+      if (!('speechSynthesis' in window)) {
+        audioStatus.textContent = 'Tu navegador no soporta síntesis de voz.';
+        return;
+      }
+      speechSynthesis.cancel();
+      const list = AUDIO_SCRIPTS[currentSec];
+      if (!list || currentParaIdx >= list.length) {
+        if (autoNext) {
+          const nextIdx = SECTION_ORDER.indexOf(currentSec) + 1;
+          if (nextIdx < SECTION_ORDER.length) {
+            playSectionAudio(SECTION_ORDER[nextIdx]);
+            return;
+          }
+        }
+        stopAudio();
+        audioStatus.textContent = 'Locución finalizada.';
+        return;
+      }
+
+      highlightCurrentPara();
+      audioStatus.textContent = `Reproduciendo ${currentSec} · Párrafo ${currentParaIdx + 1}/${list.length}`;
+
+      const utter = new SpeechSynthesisUtterance(list[currentParaIdx]);
+      utter.lang = 'es-ES';
+      utter.rate = SPEEDS[speedIdx];
+      const chosen = voices.find(v => v.voiceURI === selectedVoiceURI);
+      if (chosen) utter.voice = chosen;
+
+      const secAtStart = currentSec;
+      const idxAtStart = currentParaIdx;
+      utter.onend = () => {
+        if (isPlaying && !isPaused && currentSec === secAtStart && currentParaIdx === idxAtStart) {
+          currentParaIdx++;
+          speakCurrentPara();
+        }
+      };
+      utter.onerror = () => {
+        // Ignore cancel-induced errors
+      };
+      speechSynthesis.speak(utter);
+    }
+
+    function stopAudio() {
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      isPlaying = false;
+      isPaused = false;
+      btnPlay.textContent = '▶ Play';
+      clearAudioHighlight();
+      audioStatus.textContent = 'Audio detenido · Elige una sección (5.1–5.4)';
+    }
+
+    btnPlay.addEventListener('click', () => {
+      if (!isPlaying) {
+        playSectionAudio(currentSec);
+      } else if (!isPaused) {
+        if ('speechSynthesis' in window) speechSynthesis.pause();
+        isPaused = true;
+        btnPlay.textContent = '▶ Reanudar';
+        audioStatus.textContent = `En pausa · ${currentSec} (${currentParaIdx + 1}/${AUDIO_SCRIPTS[currentSec].length})`;
+      } else {
+        if ('speechSynthesis' in window) speechSynthesis.resume();
+        isPaused = false;
+        btnPlay.textContent = '❚❚ Pausa';
+        audioStatus.textContent = `Reproduciendo ${currentSec} · Párrafo ${currentParaIdx + 1}/${AUDIO_SCRIPTS[currentSec].length}`;
+      }
+    });
+
+    btnStop.addEventListener('click', stopAudio);
+
+    // ==================== SIMULADOR 2D (CANVAS) ====================
+    const C0 = 2.99792458e8;
+    const ETA0 = 376.730313;
+
+    function switchSimTab(which) {
+      document.querySelectorAll('.sub-tab-btn').forEach((b, i) => {
+        b.classList.toggle('active', (which === 'rect' && i === 0) || (which === 'circ' && i === 1));
+      });
+      document.getElementById('sim-rect').classList.toggle('active', which === 'rect');
+      document.getElementById('sim-circ').classList.toggle('active', which === 'circ');
+    }
+
+    // Rectangular Simulator
+    let rectMode = 'TE10';
+    const rectF = document.getElementById('rectF');
+    const rectA = document.getElementById('rectA');
+    const rectB = document.getElementById('rectB');
+
+    document.querySelectorAll('#rectModePills .mode-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#rectModePills .mode-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        rectMode = btn.getAttribute('data-mode');
+        updateRectSim();
+      });
+    });
+    [rectF, rectA, rectB].forEach(el => el.addEventListener('input', updateRectSim));
+
+    let rectParams = {};
+    function updateRectSim() {
+      const fGHz = parseFloat(rectF.value);
+      const aMm = parseFloat(rectA.value);
+      const bMm = parseFloat(rectB.value);
+      document.getElementById('rectFVal').textContent = fGHz.toFixed(1) + ' GHz';
+      document.getElementById('rectAVal').textContent = aMm.toFixed(1) + ' mm';
+      document.getElementById('rectBVal').textContent = bMm.toFixed(1) + ' mm';
+
+      const isTM = rectMode.startsWith('TM');
+      const m = parseInt(rectMode[2], 10);
+      const n = parseInt(rectMode[3], 10);
+      const a = aMm * 1e-3;
+      const b = bMm * 1e-3;
+      const f = fGHz * 1e9;
+
+      const fc = (C0 / 2) * Math.sqrt((m / a) ** 2 + (n / b) ** 2);
+      const fcGHz = fc / 1e9;
+      const prop = f > fc;
+
+      const banner = document.getElementById('rectStatusBanner');
+      banner.className = 'status-banner ' + (prop ? 'propaga' : 'evanescente');
+      document.getElementById('rectStatusText').textContent = prop ? 'PROPAGA (f > f_c)' : 'EVANESCENTE (f < f_c)';
+      document.getElementById('rectFcBadge').textContent = `f_c = ${fcGHz.toFixed(2)} GHz`;
+      document.getElementById('rectLongLegend').textContent = prop ? 'Propagando (+z)' : 'Atenuación reactiva';
+      document.getElementById('rectLongLegend').style.color = prop ? 'var(--green)' : 'var(--red)';
+
+      document.getElementById('mRectFc').textContent = fcGHz.toFixed(2) + ' GHz';
+
+      const k = (2 * Math.PI * f) / C0;
+      const kc = (2 * Math.PI * fc) / C0;
+
+      if (prop) {
+        const root = Math.sqrt(1 - (fc / f) ** 2);
+        const bg = k * root;
+        const lg = (2 * Math.PI) / bg;
+        const vp = C0 / root;
+        const vg = C0 * root;
+        const Z = isTM ? ETA0 * root : ETA0 / root;
+
+        document.getElementById('mRectLg').textContent = (lg * 1e3).toFixed(1) + ' mm';
+        document.getElementById('mRectBg').textContent = bg.toFixed(1) + ' rad/m';
+        document.getElementById('mRectVp').textContent = (vp / C0).toFixed(2) + ' c';
+        document.getElementById('mRectVg').textContent = (vg / C0).toFixed(2) + ' c';
+        document.getElementById('mRectZ').textContent = Z.toFixed(1) + ' Ω';
+        rectParams = { prop: true, m, n, isTM, aMm, bMm, bg, alpha: 0, ratio: fc / f };
+      } else {
+        const alpha = Math.sqrt(Math.max(0, kc * kc - k * k));
+        document.getElementById('mRectLg').textContent = 'α = ' + alpha.toFixed(1) + ' Np/m';
+        document.getElementById('mRectBg').textContent = '0 rad/m';
+        document.getElementById('mRectVp').textContent = '—';
+        document.getElementById('mRectVg').textContent = '0 (sin flujo)';
+        document.getElementById('mRectZ').textContent = isTM ? 'Capacitiva (j)' : 'Inductiva (j)';
+        rectParams = { prop: false, m, n, isTM, aMm, bMm, bg: 0, alpha, ratio: fc / f };
+      }
+      drawRectCross();
+    }
+
+    function drawRectCross() {
+      const canvas = document.getElementById('canvasRectCross');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const { m, n, isTM, aMm, bMm } = rectParams;
+      const pad = 26;
+      const maxW = W - 2 * pad, maxH = H - 2 * pad;
+      const aspect = aMm / bMm;
+      let drawW = maxW, drawH = drawW / aspect;
+      if (drawH > maxH) {
+        drawH = maxH;
+        drawW = drawH * aspect;
+      }
+      const x0 = (W - drawW) / 2, y0 = (H - drawH) / 2;
+
+      // Heatmap of transverse field intensity
+      const cols = 48, rows = 28;
+      const cw = drawW / cols, ch = drawH / rows;
+      for (let i = 0; i < cols; i++) {
+        const u = (i + 0.5) / cols; // 0..1 along a
+        for (let j = 0; j < rows; j++) {
+          const v = (j + 0.5) / rows; // 0..1 along b
+          let val = 0;
+          if (!isTM) {
+            const Ex = (n > 0) ? Math.cos(m * Math.PI * u) * Math.sin(n * Math.PI * v) : 0;
+            const Ey = (m > 0) ? Math.sin(m * Math.PI * u) * Math.cos(n * Math.PI * v) : 0;
+            val = Math.sqrt(Ex * Ex + Ey * Ey);
+          } else {
+            val = Math.abs(Math.sin(m * Math.PI * u) * Math.sin(n * Math.PI * v));
+          }
+          const alpha = Math.min(0.85, val * 0.78);
+          ctx.fillStyle = isTM
+            ? `rgba(56, 189, 248, ${alpha})`
+            : `rgba(245, 158, 11, ${alpha})`;
+          ctx.fillRect(x0 + i * cw, y0 + j * ch, cw + 0.6, ch + 0.6);
+        }
+      }
+
+      // Vector field arrows for E (amber) and H (cyan)
+      const gx = 9, gy = 6;
+      for (let i = 1; i < gx; i++) {
+        const u = i / gx;
+        for (let j = 1; j < gy; j++) {
+          const v = j / gy;
+          let ex = 0, ey = 0, hx = 0, hy = 0;
+          if (!isTM) {
+            ex = n * Math.cos(m * Math.PI * u) * Math.sin(n * Math.PI * v);
+            ey = -m * Math.sin(m * Math.PI * u) * Math.cos(n * Math.PI * v);
+            hx = -ey;
+            hy = ex;
+          } else {
+            ex = m * Math.cos(m * Math.PI * u) * Math.sin(n * Math.PI * v);
+            ey = n * Math.sin(m * Math.PI * u) * Math.cos(n * Math.PI * v);
+            hx = -ey;
+            hy = ex;
+          }
+          const px = x0 + u * drawW;
+          const py = y0 + (1 - v) * drawH;
+          const eMag = Math.hypot(ex, ey);
+          if (eMag > 0.08) {
+            const len = 11 * Math.min(1, eMag / Math.max(1, m, n));
+            drawArrow(ctx, px, py, px + (ex / eMag) * len, py - (ey / eMag) * len, '#fbbf24', 1.5);
+            drawArrow(ctx, px, py, px + (hx / eMag) * (len * 0.8), py - (hy / eMag) * (len * 0.8), '#38bdf8', 1.1);
+          }
+        }
+      }
+
+      // Metallic walls
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(x0, y0, drawW, drawH);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`a = ${aMm.toFixed(1)} mm`, W / 2, y0 + drawH + 17);
+    }
+
+    function drawArrow(ctx, x1, y1, x2, y2, color, lw) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - 4 * Math.cos(ang - 0.5), y2 - 4 * Math.sin(ang - 0.5));
+      ctx.lineTo(x2 - 4 * Math.cos(ang + 0.5), y2 - 4 * Math.sin(ang + 0.5));
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+
+    // Circular Simulator + Exact Bessel J0, J1, J2
+    const CIRC_MODES = {
+      TE11: { m: 1, isTM: false, root: 1.841 },
+      TM01: { m: 0, isTM: true,  root: 2.405 },
+      TE21: { m: 2, isTM: false, root: 3.054 },
+      TE01: { m: 0, isTM: false, root: 3.832 },
+      TM11: { m: 1, isTM: true,  root: 3.832 }
+    };
+    let circMode = 'TE11';
+    const circF = document.getElementById('circF');
+    const circA = document.getElementById('circA');
+
+    document.querySelectorAll('#circModePills .mode-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#circModePills .mode-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        circMode = btn.getAttribute('data-mode');
+        updateCircSim();
+      });
+    });
+    [circF, circA].forEach(el => el.addEventListener('input', updateCircSim));
+
+    function besselJ(n, x) {
+      let sum = 0;
+      let term = Math.pow(x / 2, n) / (n === 0 ? 1 : (n === 1 ? 1 : 2));
+      for (let k = 0; k < 14; k++) {
+        if (k > 0) term *= -(x * x) / (4 * k * (k + n));
+        sum += term;
+      }
+      return sum;
+    }
+
+    function updateCircSim() {
+      const fGHz = parseFloat(circF.value);
+      const aMm = parseFloat(circA.value);
+      document.getElementById('circFVal').textContent = fGHz.toFixed(1) + ' GHz';
+      document.getElementById('circAVal').textContent = aMm.toFixed(1) + ' mm';
+
+      const info = CIRC_MODES[circMode];
+      const a = aMm * 1e-3;
+      const f = fGHz * 1e9;
+      const fc = (info.root * C0) / (2 * Math.PI * a);
+      const fcGHz = fc / 1e9;
+      const prop = f > fc;
+
+      const banner = document.getElementById('circStatusBanner');
+      banner.className = 'status-banner ' + (prop ? 'propaga' : 'evanescente');
+      document.getElementById('circStatusText').textContent = prop ? 'PROPAGA (f > f_c)' : 'EVANESCENTE (f < f_c)';
+      document.getElementById('circFcBadge').textContent = `f_c = ${fcGHz.toFixed(2)} GHz`;
+      document.getElementById('mCircFc').textContent = fcGHz.toFixed(2) + ' GHz';
+
+      const k = (2 * Math.PI * f) / C0;
+      const kc = info.root / a;
+      if (prop) {
+        const root = Math.sqrt(1 - (fc / f) ** 2);
+        const bg = k * root;
+        const lg = (2 * Math.PI) / bg;
+        const Z = info.isTM ? ETA0 * root : ETA0 / root;
+        document.getElementById('mCircLg').textContent = (lg * 1e3).toFixed(1) + ' mm';
+        document.getElementById('mCircBg').textContent = bg.toFixed(1) + ' rad/m';
+        document.getElementById('mCircZ').textContent = Z.toFixed(1) + ' Ω';
+      } else {
+        const alpha = Math.sqrt(Math.max(0, kc * kc - k * k));
+        document.getElementById('mCircLg').textContent = 'α = ' + alpha.toFixed(1) + ' Np/m';
+        document.getElementById('mCircBg').textContent = '0 rad/m';
+        document.getElementById('mCircZ').textContent = info.isTM ? 'Capacitiva (j)' : 'Inductiva (j)';
+      }
+
+      drawCircCross(info);
+    }
+
+    function drawCircCross(info) {
+      const canvas = document.getElementById('canvasCircCross');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      const cx = W / 2, cy = H / 2, R = 132;
+
+      const step = 4;
+      for (let y = -R; y <= R; y += step) {
+        for (let x = -R; x <= R; x += step) {
+          const r = Math.hypot(x, y);
+          if (r > R) continue;
+          const u = (r / R) * info.root;
+          const phi = Math.atan2(y, x);
+          let val = 0;
+          if (info.isTM) {
+            val = Math.abs(besselJ(info.m, u) * Math.cos(info.m * phi));
+          } else {
+            // Transverse intensity proxy for TE
+            const jVal = besselJ(info.m, u);
+            const jDeriv = (besselJ(info.m, u + 0.05) - besselJ(info.m, Math.max(0, u - 0.05))) / 0.1;
+            const angPart = info.m === 0 ? 1 : Math.abs(Math.sin(info.m * phi));
+            val = Math.min(1, Math.hypot(jDeriv * Math.cos(info.m * phi), (info.m === 0 ? 0 : (info.m * jVal / Math.max(0.2, u)) * angPart)) * 1.4);
+          }
+          const alpha = Math.min(0.9, val * 0.85);
+          ctx.fillStyle = info.isTM ? `rgba(56, 189, 248, ${alpha})` : `rgba(245, 158, 11, ${alpha})`;
+          ctx.fillRect(cx + x - step / 2, cy + y - step / 2, step, step);
+        }
+      }
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`Modo ${circMode} · raíz = ${info.root}`, cx, H - 10);
+    }
+
+    // Longitudinal animation loop
+    let animPhase = 0;
+    function animateLongitudinal() {
+      animPhase += 0.08;
+      const canvas = document.getElementById('canvasRectLong');
+      if (canvas && document.getElementById('tab-simulador').classList.contains('active')) {
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width, H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+        const padX = 16, padY = 22;
+        const gw = W - 2 * padX, gh = H - 2 * padY;
+
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(padX, padY, gw, gh);
+
+        const cols = 72, rows = 20;
+        const cw = gw / cols, ch = gh / rows;
+        const m = Math.max(1, rectParams.m || 1);
+        for (let i = 0; i < cols; i++) {
+          const zNorm = i / cols; // 0..1
+          const env = rectParams.prop ? 1 : Math.exp(-4.2 * zNorm);
+          const wave = rectParams.prop
+            ? Math.sin(zNorm * 4 * Math.PI - animPhase)
+            : Math.cos(animPhase * 0.5) * env;
+          for (let j = 0; j < rows; j++) {
+            const xNorm = (j + 0.5) / rows;
+            const trans = Math.sin(m * Math.PI * xNorm);
+            const val = wave * trans;
+            const a = Math.min(0.85, Math.abs(val) * 0.85);
+            ctx.fillStyle = val >= 0
+              ? `rgba(245, 158, 11, ${a})`
+              : `rgba(56, 189, 248, ${a})`;
+            ctx.fillRect(padX + i * cw, padY + j * ch, cw + 0.5, ch + 0.5);
+          }
+        }
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '11px sans-serif';
+        ctx.fillText('z = 0', padX, H - 5);
+        ctx.fillText('Dirección +z →', W - padX - 82, H - 5);
+      }
+      requestAnimationFrame(animateLongitudinal);
+    }
+
+    // ==================== BANCO DE PROBLEMAS (6 NIVEL EXAMEN) ====================
+    const PROBLEMS = [
+      {
+        id: 'p1',
+        tag: '5.2 · Dieléctrico',
+        title: 'Problema 1: Guía WR-90 rellena de teflón',
+        statement: 'Una guía rectangular WR-90 ($a = 22{,}86\\text{ mm}$, $b = 10{,}16\\text{ mm}$) está rellena de teflón ($\\varepsilon_r = 2{,}1$, $\\mu_r = 1$) y opera a $f = 8\\text{ GHz}$. Calcula $f_{c,10}$, comprueba si propagan los modos $TE_{10}$ y $TE_{20}$, y obtén $\\lambda_g$, $\\beta_g$, $v_p$, $v_g$ y $Z_{TE,10}$ para el modo dominante.',
+        hint: 'Recuerda que al estar rellena de dieléctrico, la velocidad del medio baja a $v = c / \\sqrt{\\varepsilon_r}$ y la impedancia intrínseca es $\\eta = \\eta_0 / \\sqrt{\\varepsilon_r}$.',
+        formulas: '$$v = \\frac{c}{\\sqrt{\\varepsilon_r}},\\quad f_{c,mn} = \\frac{v}{2}\\sqrt{\\left(\\frac{m}{a}\\right)^2+\\left(\\frac{n}{b}\\right)^2},\\quad \\beta_g = k\\sqrt{1-\\left(\\frac{f_c}{f}\\right)^2},\\quad Z_{TE} = \\frac{\\eta}{\\sqrt{1-(f_c/f)^2}}$$',
+        solution: `
+          <p><strong>1. Parámetros del medio:</strong><br>
+          $v = \\frac{3\\times 10^8}{\\sqrt{2{,}1}} \\approx 2{,}070\\times 10^8\\text{ m/s}$, &nbsp; $\\eta = \\frac{376{,}7}{\\sqrt{2{,}1}} \\approx 259{,}95\\text{ }\\Omega$.</p>
+          <p><strong>2. Frecuencias de corte:</strong><br>
+          $f_{c,10} = \\frac{2{,}070\\times 10^8}{2 \\cdot 0{,}02286} \\approx 4{,}528\\text{ GHz} < 8\\text{ GHz} \\implies \\mathbf{TE_{10}\\text{ PROPAGA}}$.<br>
+          $f_{c,20} = 2\\,f_{c,10} \\approx 9{,}056\\text{ GHz} > 8\\text{ GHz} \\implies \\mathbf{TE_{20}\\text{ EVANESCENTE}}$.</p>
+          <p><strong>3. Dispersión y parámetros del $TE_{10}$ a $8\\text{ GHz}$:</strong><br>
+          Factor raíz: $\\sqrt{1 - (4{,}528/8)^2} = \\sqrt{1 - 0{,}3204} \\approx 0{,}8244$.<br>
+          $\\lambda = v/f = 25{,}88\\text{ mm} \\implies \\lambda_g = \\frac{25{,}88}{0{,}8244} \\approx \\mathbf{31{,}39\\text{ mm}}$.<br>
+          $\\beta_g = \\frac{2\\pi}{\\lambda_g} \\approx \\mathbf{200{,}2\\text{ rad/m}}$.<br>
+          $v_p = \\frac{v}{0{,}8244} \\approx \\mathbf{2{,}511\\times 10^8\\text{ m/s}}$, &nbsp; $v_g = v \\cdot 0{,}8244 \\approx \\mathbf{1{,}707\\times 10^8\\text{ m/s}}$.<br>
+          $Z_{TE,10} = \\frac{259{,}95}{0{,}8244} \\approx \\mathbf{315{,}3\\text{ }\\Omega}$.</p>
+        `
+      },
+      {
+        id: 'p2',
+        tag: '5.2 · Diseño Monomodo',
+        title: 'Problema 2: Diseño de banda monomodo en 10 GHz',
+        statement: 'Diseña las dimensiones $a$ y $b$ (con relación óptima $a = 2b$) de una guía rectangular hueca con aire ($\\varepsilon_r = 1$) para trabajar en banda monomodo centrada en $f_0 = 10\\text{ GHz}$, dejando un margen del $20\\%$ por encima de $f_{c,10}$ ($f_0 = 1{,}2\\,f_{c,10}$). Determina la banda monomodo resultante.',
+        hint: 'Imponiendo $f_{c,10} = f_0 / 1{,}2$, despeja $a$ de $f_{c,10} = c/(2a)$ y toma $b = a/2$.',
+        formulas: '$$f_{c,10} = \\frac{c}{2a}, \\qquad f_{c,20} = f_{c,01} = 2f_{c,10} \\quad (a=2b)$$',
+        solution: `
+          <p><strong>1. Frecuencia de corte del modo dominante:</strong><br>
+          $f_{c,10} = \\frac{10\\text{ GHz}}{1{,}2} = 8{,}333\\text{ GHz}$.</p>
+          <p><strong>2. Dimensiones físicas:</strong><br>
+          $a = \\frac{c}{2\\,f_{c,10}} = \\frac{3\\times 10^8}{2 \\cdot 8{,}333\\times 10^9} \\approx \\mathbf{18{,}0\\text{ mm}}$.<br>
+          Con relación óptima $a = 2b$: $b = \\mathbf{9{,}0\\text{ mm}}$.</p>
+          <p><strong>3. Banda de operación monomodo:</strong><br>
+          Como $a = 2b$, $f_{c,20} = f_{c,01} = 2\\,f_{c,10} = 16{,}67\\text{ GHz}$.<br>
+          Banda monomodo: $\\mathbf{8{,}33\\text{ GHz} < f < 16{,}67\\text{ GHz}}$.</p>
+        `
+      },
+      {
+        id: 'p3',
+        tag: '5.3 · Guía Circular',
+        title: 'Problema 3: Modos y propagación en guía circular',
+        statement: 'Una guía circular de aire tiene radio $a = 15\\text{ mm}$ y opera a $f = 9\\text{ GHz}$. Determina qué modos propagan entre $TE_{11}, TM_{01}, TE_{21}, TE_{01}$ y $TM_{11}$, y calcula $\\lambda_g$ y $Z_{TE,11}$ para el modo dominante.',
+        hint: 'Usa $f_c = \\frac{\\text{raíz} \\cdot c}{2\\pi a}$ con $p\'_{11}=1{,}841$, $p_{01}=2{,}405$, $p\'_{21}=3{,}054$ y $p\'_{01}=p_{11}=3{,}832$.',
+        formulas: '$$f_{c}^{TE} = \\frac{p\'_{mn}\\,c}{2\\pi a}, \\qquad f_{c}^{TM} = \\frac{p_{mn}\\,c}{2\\pi a}, \\qquad Z_{TE} = \\frac{\\eta_0}{\\sqrt{1-(f_c/f)^2}}$$',
+        solution: `
+          <p><strong>1. Factor común $\\frac{c}{2\\pi a}$:</strong><br>
+          $\\frac{3\\times 10^8}{2\\pi \\cdot 0{,}015} \\approx 3{,}183\\text{ GHz}$.</p>
+          <p><strong>2. Frecuencias de corte:</strong><br>
+          • $f_{c}(TE_{11}) = 1{,}841 \\cdot 3{,}183 = \\mathbf{5{,}86\\text{ GHz}} < 9\\text{ GHz}$ (Propaga)<br>
+          • $f_{c}(TM_{01}) = 2{,}405 \\cdot 3{,}183 = \\mathbf{7{,}65\\text{ GHz}} < 9\\text{ GHz}$ (Propaga)<br>
+          • $f_{c}(TE_{21}) = 3{,}054 \\cdot 3{,}183 = \\mathbf{9{,}72\\text{ GHz}} > 9\\text{ GHz}$ (Evanescente)<br>
+          • $f_{c}(TE_{01}) = f_c(TM_{11}) = 3{,}832 \\cdot 3{,}183 = \\mathbf{12{,}20\\text{ GHz}} > 9\\text{ GHz}$ (Evanescentes)<br>
+          Propagan únicamente <strong>$TE_{11}$ y $TM_{01}$</strong>.</p>
+          <p><strong>3. Parámetros del dominante $TE_{11}$:</strong><br>
+          $\\sqrt{1 - (5{,}86/9)^2} = \\sqrt{1 - 0{,}4240} \\approx 0{,}759$.<br>
+          $\\lambda_0 = 33{,}33\\text{ mm} \\implies \\lambda_g = \\frac{33{,}33}{0{,}759} \\approx \\mathbf{43{,}9\\text{ mm}}$.<br>
+          $Z_{TE,11} = \\frac{376{,}7}{0{,}759} \\approx \\mathbf{496{,}3\\text{ }\\Omega}$.</p>
+        `
+      },
+      {
+        id: 'p4',
+        tag: '5.4 · Potencia TE₁₀',
+        title: 'Problema 4: Potencia media transmitida',
+        statement: 'Una guía rectangular de aire ($a = 20\\text{ mm}$, $b = 10\\text{ mm}$) opera a $f = 12\\text{ GHz}$ en modo $TE_{10}$ con un campo eléctrico máximo de $|E_0| = 5\\text{ kV/m}$. Calcula $Z_{TE,10}$ y la potencia media transmitida $\\langle P_{10} \\rangle$.',
+        hint: 'Primero halla $f_{c,10} = c/(2a)$, luego $Z_{TE,10}$, y aplica $\\langle P_{10} \\rangle = \\frac{|E_0|^2 a b}{4 Z_{TE,10}}$.',
+        formulas: '$$Z_{TE,10} = \\frac{\\eta_0}{\\sqrt{1-(f_{c,10}/f)^2}}, \\qquad \\langle P_{10} \\rangle = \\frac{|E_0|^2 a b}{4 Z_{TE,10}}$$',
+        solution: `
+          <p><strong>1. Corte e impedancia:</strong><br>
+          $f_{c,10} = \\frac{3\\times 10^8}{2\\cdot 0{,}020} = 7{,}5\\text{ GHz}$.<br>
+          $\\sqrt{1 - (7{,}5/12)^2} = \\sqrt{1 - 0{,}3906} \\approx 0{,}7806$.<br>
+          $Z_{TE,10} = \\frac{376{,}7}{0{,}7806} \\approx \\mathbf{482{,}6\\text{ }\\Omega}$.</p>
+          <p><strong>2. Potencia media:</strong><br>
+          $\\langle P_{10} \\rangle = \\frac{(5000)^2 \\cdot 0{,}020 \\cdot 0{,}010}{4 \\cdot 482{,}6} = \\frac{5000}{1930{,}4} \\approx \\mathbf{2{,}59\\text{ W}}$.</p>
+        `
+      },
+      {
+        id: 'p5',
+        tag: '5.4 · Ruptura Dieléctrica',
+        title: 'Problema 5: Potencia máxima antes de arco eléctrico',
+        statement: 'Para la misma guía del Problema 4 ($a = 20\\text{ mm}$, $b = 10\\text{ mm}$, $f = 12\\text{ GHz}$, $Z_{TE,10} = 482{,}6\\text{ }\\Omega$) llena de aire con rigidez dieléctrica $E_{\\text{ruptura}} = 3\\text{ MV/m}$, calcula la potencia máxima teórica y la potencia máxima segura aplicando un factor de seguridad de $2$ en el campo eléctrico.',
+        hint: 'Ten cuidado: si divides el campo máximo permitido entre $2$, la potencia máxima se divide entre $4$ porque depende de $|E_0|^2$.',
+        formulas: '$$P_{\\max} = \\frac{E_{\\text{ruptura}}^2\\,a\\,b}{4\\,Z_{TE,10}}$$',
+        solution: `
+          <p><strong>1. Potencia máxima teórica ($|E_0| = 3\\times 10^6\\text{ V/m}$):</strong><br>
+          $P_{\\max} = \\frac{(3\\times 10^6)^2 \\cdot 0{,}020 \\cdot 0{,}010}{4 \\cdot 482{,}6} = \\frac{1{,}8\\times 10^9}{1930{,}4} \\approx \\mathbf{932{,}4\\text{ kW}}$.</p>
+          <p><strong>2. Con factor de seguridad $2$ ($|E_0| = 1{,}5\\text{ MV/m}$):</strong><br>
+          $P_{\\text{segura}} = \\frac{P_{\\max}}{2^2} = \\frac{932{,}4\\text{ kW}}{4} \\approx \\mathbf{233{,}1\\text{ kW}}$.</p>
+        `
+      },
+      {
+        id: 'p6',
+        tag: '5.4 · Pérdidas y Carga',
+        title: 'Problema 6: Atenuación en longitud L y desadaptación',
+        statement: 'Una guía de longitud $L = 15\\text{ m}$ presenta $\\alpha_c = 0{,}018\\text{ Np/m}$ y $\\alpha_d = 0{,}005\\text{ Np/m}$. Se inyectan $P_0 = 200\\text{ W}$ en la entrada y en el extremo hay una carga desadaptada con $|\\hat{\\rho}| = 0{,}2$. Calcula la atenuación total en dB, la potencia incidente en la carga y la potencia absorbida por ésta.',
+        hint: 'Suma $\\alpha_g = \\alpha_c + \\alpha_d$, recuerda el factor $2$ en $e^{-2\\alpha_g L}$ para potencias y aplica $(1-|\\hat{\\rho}|^2)$ en la carga.',
+        formulas: '$$\\alpha_g = \\alpha_c + \\alpha_d,\\quad P_{\\text{inc}} = P_0 e^{-2\\alpha_g L},\\quad \\text{dB} = 8{,}686\\,\\alpha_g L,\\quad P_{\\text{carga}} = P_{\\text{inc}}(1-|\\hat{\\rho}|^2)$$',
+        solution: `
+          <p><strong>1. Atenuación total:</strong><br>
+          $\\alpha_g = 0{,}018 + 0{,}005 = 0{,}023\\text{ Np/m}$.<br>
+          $\\text{Atenuación} = 8{,}686 \\cdot 0{,}023 \\cdot 15 \\approx \\mathbf{3{,}00\\text{ dB}}$.</p>
+          <p><strong>2. Potencia incidente en $z = 15\\text{ m}$:</strong><br>
+          $P_{\\text{inc}} = 200 \\cdot e^{-2 \\cdot 0{,}023 \\cdot 15} = 200 \\cdot e^{-0{,}69} \\approx \\mathbf{100{,}3\\text{ W}}$.</p>
+          <p><strong>3. Potencia absorbida por la carga:</strong><br>
+          $P_{\\text{carga}} = 100{,}3 \\cdot (1 - 0{,}2^2) = 100{,}3 \\cdot 0{,}96 \\approx \\mathbf{96{,}3\\text{ W}}$.</p>
+        `
+      }
+    ];
+
+    function renderProblems() {
+      const container = document.getElementById('problemsContainer');
+      container.innerHTML = PROBLEMS.map(p => {
+        const done = !!appState.problemsDone[p.id];
+        return `
+          <article class="card card-pad">
+            <div class="prob-header">
+              <div style="font-weight:700; font-size:1rem;">${p.title}</div>
+              <span class="prob-tag">${p.tag}</span>
+            </div>
+            <p>${p.statement}</p>
+            <div class="prob-toggles">
+              <button class="btn" onclick="toggleDrawer('${p.id}-hint')">💡 Pista</button>
+              <button class="btn btn-cyan" onclick="toggleDrawer('${p.id}-form')">📐 Fórmulas</button>
+              <button class="btn btn-amber" onclick="toggleDrawer('${p.id}-sol')">✅ Solución</button>
+              <button class="btn ${done ? 'btn-green' : ''}" onclick="toggleProblemDone('${p.id}')">
+                ${done ? '✓ Resuelto' : 'Marcar resuelto'}
+              </button>
+            </div>
+            <div class="prob-drawer" id="${p.id}-hint"><strong>Pista:</strong> ${p.hint}</div>
+            <div class="prob-drawer" id="${p.id}-form">${p.formulas}</div>
+            <div class="prob-drawer" id="${p.id}-sol">${p.solution}</div>
+          </article>
+        `;
+      }).join('');
+      renderKaTeX(container);
+    }
+
+    function toggleDrawer(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('open');
+    }
+
+    function toggleProblemDone(id) {
+      appState.problemsDone[id] = !appState.problemsDone[id];
+      saveState();
+      renderProblems();
+    }
+
+    // ==================== TEST NOCTURNO (12 PREGUNTAS) ====================
+    const QUIZ = [
+      {
+        q: '1. ¿Por qué una guía de ondas metálica hueca de un solo conductor NO puede propagar el modo TEM?',
+        opts: [
+          'Porque la velocidad de fase sería menor que c.',
+          'Porque al estar todo el conductor al mismo potencial, la ecuación de Laplace fuerza E_t = 0.',
+          'Porque el campo magnético longitudinal H_z sería infinito.',
+          'Porque solo existen pérdidas por dieléctrico.'
+        ],
+        ans: 1,
+        exp: 'Correcto: en TEM ($E_z=H_z=0$), $\\vec{E}_t = -\\nabla_t\\Phi$ cumple $\\nabla_t^2\\Phi=0$. Con un único contorno equipotencial cerrado, $\\Phi=\\text{cte}$ y $\\vec{E}_t=0$. Las demás opciones son falsas (en TEM $v_p=v$ y $H_z=0$).'
+      },
+      {
+        q: '2. En la convención de propagación $e^{-jkz}$ con $k = \\beta - j\\alpha$, ¿qué ocurre en una guía sin pérdidas por debajo del corte ($f < f_c$)?',
+        opts: [
+          '$\\gamma_g = j\\beta_g$ y la onda transporta potencia activa.',
+          '$\\gamma_g = \\alpha_g$ es real puro (atenuación reactiva) sin transporte de potencia activa.',
+          '$v_p$ se hace igual a $c$.',
+          'La longitud de onda guiada $\\lambda_g$ es menor que $\\lambda$.'
+        ],
+        ans: 1,
+        exp: 'Para $f < f_c$, $k < k_c$ y $\\gamma_g = \\sqrt{k_c^2 - k^2} = \\alpha_g$ real positivo: el campo decae como $e^{-\\alpha_g z}$ con $\\vec{E}$ y $\\vec{H}$ en cuadratura (potencia activa media nula).'
+      },
+      {
+        q: '3. ¿Qué relación cumplen siempre la velocidad de fase $v_p$ y la velocidad de grupo $v_g$ en una guía sin pérdidas por encima de $f_c$?',
+        opts: [
+          '$v_p + v_g = 2v$',
+          '$v_p / v_g = v^2$',
+          '$v_p \\cdot v_g = v^2$',
+          '$v_p = v_g < v$'
+        ],
+        ans: 2,
+        exp: 'Como $v_p = v/\\sqrt{1-(f_c/f)^2} > v$ y $v_g = v\\sqrt{1-(f_c/f)^2} < v$, su producto es exactamente $v_p \\cdot v_g = v^2$.'
+      },
+      {
+        q: '4. ¿Cuál de los siguientes modos NO puede existir en una guía de ondas rectangular?',
+        opts: ['$TE_{10}$', '$TE_{01}$', '$TM_{01}$', '$TM_{11}$'],
+        ans: 2,
+        exp: 'En modos TM, $E_z \\propto \\sin(m\\pi x/a)\\sin(n\\pi y/b)$, por lo que si $m=0$ o $n=0$, $E_z \\equiv 0$ y todo el campo desaparece. Exige $m \\ge 1$ y $n \\ge 1$.'
+      },
+      {
+        q: '5. En una guía rectangular con $a = 20\\text{ mm}$ y $b = 10\\text{ mm}$ llena de aire, ¿cuál es la frecuencia de corte del modo dominante $TE_{10}$?',
+        opts: ['$7{,}5\\text{ GHz}$', '$15\\text{ GHz}$', '$3{,}75\\text{ GHz}$', '$10\\text{ GHz}$'],
+        ans: 0,
+        exp: '$f_{c,10} = \\frac{c}{2a} = \\frac{3\\times 10^8}{2 \\cdot 0{,}020} = 7{,}5\\text{ GHz}$. $15\\text{ GHz}$ corresponde a $f_{c,20}$ y $f_{c,01}$.'
+      },
+      {
+        q: '6. Si en una guía rectangular $a > 2b$, ¿qué modo limita por arriba la banda de operación monomodo?',
+        opts: ['$TE_{01}$', '$TM_{11}$', '$TE_{20}$', '$TE_{11}$'],
+        ans: 2,
+        exp: 'Si $a > 2b$, entonces $\\frac{c}{a} < \\frac{c}{2b}$, es decir $f_{c,20} < f_{c,01}$. Por tanto el segundo modo en aparecer es el $TE_{20}$.'
+      },
+      {
+        q: '7. Al comparar las impedancias de onda $Z_{TE}$ y $Z_{TM}$ para $f > f_c$ en el mismo medio ($\\eta$):',
+        opts: [
+          '$Z_{TE} < \\eta < Z_{TM}$',
+          '$Z_{TE} > \\eta > Z_{TM}$',
+          '$Z_{TE} = Z_{TM} = \\eta$',
+          '$Z_{TE}$ tiende a $0$ cuando $f \\to f_c^+$'
+        ],
+        ans: 1,
+        exp: '$Z_{TE} = \\eta / \\sqrt{1-(f_c/f)^2} > \\eta$ (diverge en $f_c$) y $Z_{TM} = \\eta\\sqrt{1-(f_c/f)^2} < \\eta$ (se anula en $f_c$).'
+      },
+      {
+        q: '8. En una guía de ondas circular, ¿cuál es el orden creciente correcto de los primeros modos?',
+        opts: [
+          '$TM_{01} < TE_{11} < TE_{21} < TE_{01}$',
+          '$TE_{11} < TM_{01} < TE_{21} < TE_{01} = TM_{11}$',
+          '$TE_{01} < TE_{11} < TM_{01} < TM_{11}$',
+          '$TE_{11} < TE_{21} < TM_{01} < TM_{11}$'
+        ],
+        ans: 1,
+        exp: 'Las raíces son: $p\'_{11}=1{,}841$ ($TE_{11}$), $p_{01}=2{,}405$ ($TM_{01}$), $p\'_{21}=3{,}054$ ($TE_{21}$) y $p\'_{01}=p_{11}=3{,}832$ ($TE_{01}=TM_{11}$).'
+      },
+      {
+        q: '9. En una guía circular, la condición de contorno para los modos $TE_{mn}$ en $\\rho = a$ es:',
+        opts: [
+          '$J_m(k_c a) = 0$',
+          '$J\'_m(k_c a) = 0$',
+          '$H_z(a) = 0$',
+          '$E_z(a) \\neq 0$'
+        ],
+        ans: 1,
+        exp: 'Para modos TE, $E_\\phi \\propto \\partial H_z / \\partial \\rho$ debe anularse en la pared conductora $\\rho = a$, lo que impone $J\'_m(k_c a) = 0$. ($J_m(k_c a)=0$ es para TM).'
+      },
+      {
+        q: '10. En el modo $TE_{10}$ de una guía rectangular, si se duplica el campo eléctrico máximo $|E_0|$, la potencia media transmitida $\\langle P_{10} \\rangle$:',
+        opts: [
+          'Se duplica.',
+          'Se cuadruplica.',
+          'Se reduce a la mitad.',
+          'Permanece constante.'
+        ],
+        ans: 1,
+        exp: '$\\langle P_{10} \\rangle = \\frac{|E_0|^2 a b}{4 Z_{TE,10}}$ es proporcional al cuadrado de $|E_0|$, así que al duplicar $|E_0|$ la potencia se multiplica por $4$.'
+      },
+      {
+        q: '11. ¿Cómo se comporta la atenuación por paredes conductoras $\\alpha_c$ al acercarnos a la frecuencia de corte ($f \\to f_c^+$)?',
+        opts: [
+          'Tiende a cero.',
+          'Permanece constante.',
+          'Crece rápidamente tendiendo a infinito.',
+          'Cambia de signo.'
+        ],
+        ans: 2,
+        exp: 'Cerca de $f_c$ los rebotes contra las paredes son casi perpendiculares y $v_g \\to 0$, aumentando enormemente las corrientes superficiales y la pérdida $\\alpha_c$.'
+      },
+      {
+        q: '12. Una guía con potencia incidente $P_{\\text{inc}} = 100\\text{ W}$ termina en una carga con coeficiente de reflexión complejo $\\hat{\\rho} = 0{,}3 e^{j\\pi/4}$. ¿Qué potencia absorbe la carga?',
+        opts: ['$70\\text{ W}$', '$91\\text{ W}$', '$9\\text{ W}$', '$85\\text{ W}$'],
+        ans: 1,
+        exp: 'La potencia absorbida depende del módulo al cuadrado: $P_{\\text{carga}} = P_{\\text{inc}}(1 - |\\hat{\\rho}|^2) = 100(1 - 0{,}09) = 91\\text{ W}$.'
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      let correctCount = 0;
+      QUIZ.forEach((item, idx) => {
+        if (appState.quizAnswers[idx] === item.ans) correctCount++;
+      });
+      document.getElementById('quizScoreText').textContent =
+        `Respondidas: ${answeredCount}/${QUIZ.length} · Aciertos: ${correctCount}`;
+
+      container.innerHTML = QUIZ.map((item, qIdx) => {
+        const chosen = appState.quizAnswers[qIdx];
+        const isAnswered = chosen !== undefined;
+        const optsHtml = item.opts.map((opt, oIdx) => {
+          let cls = 'quiz-option';
+          if (isAnswered) {
+            if (oIdx === item.ans) cls += ' correct';
+            else if (oIdx === chosen) cls += ' wrong';
+          }
+          const letter = String.fromCharCode(65 + oIdx);
+          return `<button class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="answerQuiz(${qIdx}, ${oIdx})">
+            <strong>${letter})</strong> <span>${opt}</span>
+          </button>`;
+        }).join('');
+        return `
+          <article class="card card-pad">
+            <p style="font-weight:700; margin-bottom:10px;">${item.q}</p>
+            ${optsHtml}
+            <div class="quiz-exp ${isAnswered ? 'show' : ''}">
+              <strong>Explicación:</strong> ${item.exp}
+            </div>
+          </article>
+        `;
+      }).join('');
+      renderKaTeX(container);
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      appState.quizAnswers[qIdx] = oIdx;
+      saveState();
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      appState.quizAnswers = {};
+      saveState();
+      renderQuiz();
+    }
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateProgressUI();
+      renderProblems();
+      renderQuiz();
+      updateRectSim();
+      updateCircSim();
+      requestAnimationFrame(animateLongitudinal);
+    });
+
+    window.addEventListener('load', () => {
+      renderKaTeX();
+    });
+  </script>
+</body>
+</html>
