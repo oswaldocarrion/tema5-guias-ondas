@@ -770,18 +770,18 @@
     .ai-chat-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 12px;
-      max-height: 52vh;
-      overflow-y: auto;
-      padding-right: 2px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
     .ai-msg {
-      padding: 11px 13px;
+      flex-shrink: 0;
+      padding: 13px 15px;
       border-radius: 12px;
-      font-size: 0.92rem;
-      line-height: 1.55;
+      font-size: 0.94rem;
+      line-height: 1.6;
       overflow-x: auto;
+      overflow-y: visible;
+      word-wrap: break-word;
     }
     .ai-msg.user {
       background: var(--amber-soft);
@@ -794,7 +794,7 @@
       border: 1px solid var(--border);
       border-left: 3px solid var(--cyan);
       align-self: flex-start;
-      max-width: 100%;
+      width: 100%;
     }
     .ai-input-row {
       display: flex;
@@ -2357,7 +2357,7 @@
     // ==================== TUTOR IA (GEMINI API GRATUITA) ====================
     const GEMINI_KEY_STORAGE = 'tema5_gemini_api_key';
     const SYSTEM_PROMPT_TEMA5 = `Eres un profesor universitario experto en Electromagnetismo II (Propagación Guiada: Guías de Ondas).
-Responde siempre en español claro, didáctico y conciso (pensado para leer en móvil).
+Responde siempre en español claro, didáctico, RIGUROSO y BIEN DESARROLLADO (no te quedes corto ni des respuestas telegráficas: explica el porqué físico, el desarrollo matemático paso a paso y las consecuencias prácticas, salvo que el alumno pida explícitamente un resumen de dos líneas).
 Usa LaTeX con $...$ para fórmulas en línea y $$...$$ para fórmulas centradas.
 RESPETA OBLIGATORIAMENTE esta notación:
 - Número de onda complejo: $k = \\beta - j\\alpha$ (propagación $+z$ como $e^{-jkz} = e^{-\\alpha z}e^{-j\\beta z}$).
@@ -2365,12 +2365,12 @@ RESPETA OBLIGATORIAMENTE esta notación:
 - Coeficiente de reflexión complejo: $\\hat{\\rho}$.
 - Número de onda de corte: $k_c$, frecuencia de corte $f_c = k_c/(2\\pi\\sqrt{\\mu\\varepsilon})$.
 
-Basa tus respuestas en el temario oficial del Tema 5:
-- 5.1 Modos TE/TM: Imposibilidad de TEM en guía hueca (Laplace, equipotencial). Problema de autovalores $[\\nabla_t^2 + k_c^2]\\hat{e}_z=0$. Contorno: $\\partial\\hat{H}_z/\\partial n=0$ (TE), $\\hat{E}_z=0$ (TM). Dispersión: $1/\\lambda_g^2 = 1/\\lambda^2 - 1/\\lambda_c^2$, $v_p \\cdot v_g = v^2$, diagrama $\\omega-\\beta_g$, $Z_{TE}=\\eta/\\sqrt{1-(f_c/f)^2}$, $Z_{TM}=\\eta\\sqrt{1-(f_c/f)^2}$.
-- 5.2 Guía Rectangular ($a>b$): $k_{c,mn}=\\sqrt{(m\\pi/a)^2+(n\\pi/b)^2}$. TM exige $m,n\\ge 1$; TE permite $m=0$ o $n=0$ (no ambos). Degeneración $TE_{mn}/TM_{mn}$. Dominante $TE_{10}$ ($f_{c,10}=v/(2a)$), descomposición en 2 ondas TEM en zig-zag ($v_g=v\\cos\\theta$, $v_p=v/\\cos\\theta$). Banda monomodo óptima $a=2b$. Bandas S, J, X (WR-90: 2.286x1.016 cm), P, K, R.
-- 5.3 Guía Circular: Cilíndricas $(r,\\varphi,z)$, descarte de $N_n$ (singular en $r=0$), funciones de Bessel $J_n(k_c r)$. TM: $J_n(p_{nm})=0$; TE: $J'_n(p'_{nm})=0$. Dominante $TE_{11}$ ($1.841$), luego $TM_{01}$ ($2.405$), $TE_{21}$ ($3.054$), $TE_{01}=TM_{11}$ ($3.832$). Modos $TE_{0m}$: sin $H_\\varphi$, corrientes circulares, pérdidas $\\alpha_c$ decrecientes con $f$.
-- 5.4 Potencia y Atenuación: $\\langle P_{TE}\\rangle = \\frac{1}{2}Z_{TE}(\\beta_g^2/k_c^4)\\int |H_z|^2 dS$, $\\langle P_{10}\\rangle = |E_0|^2 ab/(4Z_{TE,10})$. Energías $\\langle W'_E\\rangle = \\langle W'_H\\rangle$ en propagación y $\\langle P\\rangle = \\langle W'\\rangle v_g$. Método perturbativo para $\\alpha_c$ con $\\delta=\\sqrt{2/(\\omega\\mu_0\\sigma)}$, mínimo TM en $\\omega=\\sqrt{3}\\omega_c$. Dieléctrico disipativo $\\varepsilon=\\varepsilon'-j\\varepsilon''$, $\\alpha_d = \\frac{\\beta_g^2+k_c^2}{2\\beta_g}\\tan\\delta$. Potencia $P(z)=P_0 e^{-2\\alpha_g z}$, carga $P_{inc}(1-|\\hat{\\rho}|^2)$, ruptura dieléctrica.
-Cita siempre el apartado (5.1, 5.2, 5.3 o 5.4) relacionado.`;
+Basa tus respuestas en el temario oficial completo (Electromagnetismo II, UNED):
+- 1 (5.1) Modos TE/TM: Imposibilidad de TEM en guía hueca (pared metálica equipotencial, $\\nabla_t^2\\Phi=0 \\implies \\vec{E}_t=0$). Ecuación de ondas 2D $[\\nabla_t^2+k_c^2]\\hat{e}_z=0$ y $[\\nabla_t^2+k_c^2]\\hat{h}_z=0$ (ecs. 7.1-7.5). Modos TE ($\\hat{E}_z=0$, ec. 7.6, $Z_{TE}$ ec. 7.7, contorno $\\partial\\hat{H}_z/\\partial n=0$ ec. 7.8) y TM ($\\hat{H}_z=0$, ec. 7.9, $Z_{TM}$ ec. 7.10, contorno $\\hat{E}_z=0$ ec. 7.11). Dispersión (ecs. 7.12-7.17): $\\omega_c, f_c, \\lambda_g, 1/\\lambda_g^2 = 1/\\lambda^2 - 1/\\lambda_c^2$, $v_{ph}\\cdot v_g = v_{pho}^2$, diagrama $\\omega-\\beta_g$ (asíntota TEM para $\\omega\\gg\\omega_c$, evanescente para $f<f_c$).
+- 2 (5.2) Guía Rectangular ($a>b$, ecs. 7.18-7.30): Separación de variables $\\hat{e}_z=\\hat{X}(x)\\hat{Y}(y)$, TM ($m,n\\ge 1$), TE ($m=0$ o $n=0$, no ambos), degeneración $TE_{mn}/TM_{mn}$ y guía cuadrada $a=b$, conjunto completo. Modo fundamental $TE_{10}$ ($\\omega_c = v_{pho}\\pi/a$), banda monomodo óptima $a=2b$, descomposición física del $TE_{10}$ en dos ondas planas TEM en zig-zag ($z', z''$, $v_g=v_{pho}\\cos\\theta$, $v_{ph}=v_{pho}/\\cos\\theta$). Bandas S, J, X (WR-90: 2,286x1,016 cm), P, K, R; latón/plateado.
+- 3 (5.3) Guía Circular: Cilíndricas $(r,\\varphi,z)$, $\\rho=k_c r$, Bessel de 1ª especie $J_n$ y descarte de $N_n$ (singular en $r=0$). TM: $J_n(p_{nm})=0$ (ec. 7.32); TE: $J'_n(p'_{nm})=0$ (ec. 7.33). Tablas de ceros 7.1 y 7.2. Dominante $TE_{11}$ ($p'_{11}=1{,}841$, ec. 7.34), luego $TM_{01}$ ($2{,}405$), $TE_{21}$ ($3{,}054$), $TE_{01}=TM_{11}$ ($3{,}832$). Modos $TE_{0m}$: carecen de $H_\\varphi$, corrientes circulares, filtrado con aros/hélice y pérdidas decrecientes con la frecuencia.
+- 4 (5.4) Potencia y Atenuación (ecs. 7.35-7.49): Poynting y teorema de Green (7.36) para $\\langle P_{TE}\\rangle$ (7.37) y $\\langle P_{TM}\\rangle$ (7.38). Energías almacenadas $\\langle W'_H\\rangle$ (7.39) y $\\langle W'_E\\rangle$ (7.40), $\\langle P\\rangle = \\langle W'\\rangle v_g$ (7.41), desequilibrio en evanescentes. Potencia rectangular $TE_{mn}$ y $TE_{10}$ (7.42-7.44). Atenuación por paredes conductoras $\\alpha_c$ (7.45-7.49) por método perturbativo, profundidad $\\delta=\\sqrt{2/(\\omega\\mu_o\\sigma)}$, mínimo TM en $\\omega/\\omega_c=\\sqrt{3}$, términos $C_z$ y $C_t$ en TE. Dieléctrico disipativo $\\varepsilon=\\varepsilon'-j\\varepsilon''$, $k=\\beta_g-j\\alpha_d$, $\\alpha_d = \\frac{\\beta_g^2+k_c^2}{2\\beta_g}\\tan\\delta$. Potencia $P(z)=P_0 e^{-2(\\alpha_c+\\alpha_d)z}$, carga $P_{inc}(1-|\\hat{\\rho}|^2)$, ruptura dieléctrica.
+Cita siempre los apartados y ecuaciones correspondientes.`;
 
     let aiHistory = [];
     const geminiKeyInput = document.getElementById('geminiKeyInput');
@@ -2407,10 +2407,22 @@ Cita siempre el apartado (5.1, 5.2, 5.3 o 5.4) relacionado.`;
     }
 
     function formatAiText(raw) {
-      let safe = escapeHtml(raw);
-      safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-      safe = safe.replace(/\n/g, '<br>');
-      return safe;
+      const mathTokens = [];
+      let text = raw.replace(/\$\$[\s\S]+?\$\$|\$[^$\n]+?\$/g, m => {
+        const idx = mathTokens.length;
+        mathTokens.push(escapeHtml(m));
+        return `@@MATH_${idx}@@`;
+      });
+      text = escapeHtml(text);
+      text = text.replace(/^#{1,4}\s+(.+)$/gm, '<div style="font-weight:700;color:var(--cyan);margin:10px 0 4px;font-size:0.98rem;">$1</div>');
+      text = text.replace(/^\s*[-*]\s+(.+)$/gm, '<div style="padding-left:14px;margin:3px 0;">• $1</div>');
+      text = text.replace(/^\s*(\d+\.)\s+(.+)$/gm, '<div style="padding-left:10px;margin:4px 0;"><strong>$1</strong> $2</div>');
+      text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      text = text.replace(/`([^`]+)`/g, '<code style="background:#1f2430;padding:1px 5px;border-radius:4px;color:var(--amber);">$1</code>');
+      text = text.replace(/\n/g, '<br>');
+      text = text.replace(/(<div[^>]*>[\s\S]*?<\/div>)<br>/g, '$1');
+      text = text.replace(/@@MATH_(\d+)@@/g, (_, i) => mathTokens[Number(i)]);
+      return text;
     }
 
     function appendAiMsg(role, text, isRawHtml = false) {
