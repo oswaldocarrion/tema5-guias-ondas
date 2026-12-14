@@ -775,45 +775,48 @@
           </div>
 
           <p class="audio-para" data-audio-sec="5.1" data-audio-idx="0">
-            En líneas bifilares o coaxiales (dos conductores aislados) existe el modo <strong>TEM</strong> ($E_z = 0$, $H_z = 0$). Sin embargo, una <strong>guía de ondas hueca de un solo conductor</strong> no puede propagar el modo TEM. Físicamente, si $H_z = 0$, la ley de Ampère exige $\oint_C \vec{E}_t \cdot d\vec{l} = 0$, por lo que el campo transversal derivaría de un potencial escalar $\vec{E}_t = -\nabla_t \Phi$ regido por Laplace ($\nabla_t^2 \Phi = 0$). Como toda la pared metálica está al mismo potencial, el teorema de unicidad obliga a $\Phi = \text{cte}$ en todo el interior, anulando el campo ($\vec{E}_t = 0$).
+            En líneas bifilares o coaxiales (dos conductores aislados) existe el modo <strong>TEM</strong> ($E_z = 0$, $H_z = 0$). Sin embargo, una <strong>guía de ondas hueca de un solo conductor</strong> no puede propagar el modo TEM: al estar toda la pared metálica al mismo potencial, el teorema de unicidad de Laplace ($\nabla_t^2 \Phi = 0$) obliga a $\Phi = \text{cte}$ y anula el campo ($\vec{E}_t = 0$). La propagación en una guía metálica se produce por reflexión interna en zig-zag contra las paredes.
           </p>
 
           <p class="audio-para" data-audio-sec="5.1" data-audio-idx="1">
-            Por ello, en una guía hueca necesitamos necesariamente una componente longitudinal del campo en la dirección de propagación $+z$. Surgen dos familias de modos ortogonales: los modos <strong>TE (Transversal Eléctrico)</strong>, donde $E_z = 0$ y $H_z \neq 0$, y los modos <strong>TM (Transversal Magnético)</strong>, donde $H_z = 0$ y $E_z \neq 0$.
+            Suponiendo propagación según $+z$ como $e^{-j\beta_g z}$ en un medio sin pérdidas, la ecuación de ondas se reduce a un problema bidimensional de autovalores y autofunciones para las componentes longitudinales $\hat{e}_z(x,y)$ y $\hat{h}_z(x,y)$:
+            $$[\nabla_t^2 + k_c^2]\,\hat{e}_z(x,y) = 0, \qquad [\nabla_t^2 + k_c^2]\,\hat{h}_z(x,y) = 0, \qquad k_c^2 = \omega^2\mu\varepsilon - \beta_g^2 = k^2 - \beta_g^2$$
+            Surgen dos familias: modos <strong>TE (modos H)</strong> con $\hat{E}_z = 0, \hat{H}_z \neq 0$ y modos <strong>TM (modos E)</strong> con $\hat{H}_z = 0, \hat{E}_z \neq 0$.
           </p>
 
           <div class="formula-box">
-            <span class="formula-label">Definición de modos y constante de propagación</span>
-            $$\text{TE: } E_z = 0,\; H_z \neq 0 \qquad\qquad \text{TM: } H_z = 0,\; E_z \neq 0$$
+            <span class="formula-label">Campos transversales desde longitudinales y condiciones de contorno</span>
+            $$\textbf{TE } (\hat{E}_z=0):\quad \hat{\mathbf{H}}_t = -\frac{j\beta_g}{k_c^2}\nabla_t \hat{H}_z, \qquad \hat{\mathbf{E}}_t = -\sqrt{\frac{\mu}{\varepsilon}}\frac{k}{\beta_g}\,\mathbf{u}_z \times \hat{\mathbf{H}}_t, \qquad \left.\frac{\partial \hat{H}_z}{\partial n}\right|_{\text{pared}} = 0$$
+            $$\textbf{TM } (\hat{H}_z=0):\quad \hat{\mathbf{E}}_t = -\frac{j\beta_g}{k_c^2}\nabla_t \hat{E}_z, \qquad \hat{\mathbf{H}}_t = \sqrt{\frac{\varepsilon}{\mu}}\frac{k}{\beta_g}\,\mathbf{u}_z \times \hat{\mathbf{E}}_t, \qquad \left.\hat{E}_z\right|_{\text{pared}} = 0$$
             $$\gamma_g = \alpha_g + j\beta_g = \sqrt{k_c^2 - k^2}$$
           </div>
 
           <p class="audio-para" data-audio-sec="5.1" data-audio-idx="2">
-            Cada modo queda caracterizado por su <strong>número de onda de corte</strong> $k_c$, impuesto por las condiciones de contorno metálicas, lo que define una <strong>frecuencia de corte</strong> $f_c$ y una <strong>longitud de onda de corte</strong> $\lambda_c$. Si operamos por debajo del corte ($f < f_c$, es decir, $k < k_c$), $\gamma_g = \alpha_g$ es real puro: la onda sufre una <strong>atenuación reactiva</strong> ($e^{-\alpha_g z}$) sin transporte neto de potencia activa (modo <strong>evanescente</strong>).
+            Cada autovalor $k_c$ define la <strong>frecuencia de corte</strong> $f_c$ (cuando $\beta_g = 0$) y la <strong>longitud de onda de corte</strong> $\lambda_c$. Por debajo del corte ($f < f_c \implies k < k_c$), $\gamma_g = \alpha_g$ es real puro: la onda sufre <strong>atenuación reactiva</strong> ($e^{-\alpha_g z}$) sin transporte neto de potencia activa (modo <strong>evanescente</strong>).
           </p>
 
           <div class="formula-box amber">
             <span class="formula-label">Frecuencia y longitud de onda de corte</span>
-            $$f_c = \frac{k_c}{2\pi\sqrt{\mu\varepsilon}} = \frac{v\,k_c}{2\pi}, \qquad \lambda_c = \frac{2\pi}{k_c} = \frac{v}{f_c}$$
+            $$\omega_c = \frac{k_c}{\sqrt{\mu\varepsilon}} = v\,k_c, \qquad f_c = \frac{k_c}{2\pi\sqrt{\mu\varepsilon}}, \qquad \lambda_c = \frac{2\pi}{k_c} = \frac{v}{f_c}$$
           </div>
 
           <p class="audio-para" data-audio-sec="5.1" data-audio-idx="3">
-            Cuando $f > f_c$ (en ausencia de pérdidas, $\alpha_g = 0$), $\gamma_g = j\beta_g$ es imaginaria pura y el modo <strong>propaga</strong> como $e^{-j\beta_g z}$. La onda avanza rebotando oblicuamente contra las paredes, lo que provoca dispersión geométrica: la longitud de onda en la guía $\lambda_g$ es mayor que $\lambda$ en el medio ilimitado, la <strong>velocidad de fase</strong> $v_p$ supera la velocidad de la luz en el medio $v$, y la <strong>velocidad de grupo</strong> $v_g$ (velocidad de la energía e información) es menor que $v$.
+            Para $f > f_c$ (sin pérdidas, $\alpha_g = 0$), $\gamma_g = j\beta_g$ es imaginaria pura y el modo <strong>propaga</strong> como $e^{-j\beta_g z}$. El <strong>diagrama $\omega - \beta_g$</strong> muestra que para $\omega \gg \omega_c$ la curva tiende asintóticamente a la recta del medio libre de pendiente $v = 1/\sqrt{\mu\varepsilon}$ (la señal <em>no ve</em> los contornos). En el punto de operación, $v_p = \omega/\beta_g > v$ (secante) y $v_g = d\omega/d\beta_g < v$ (tangente), cumpliendo $v_p \cdot v_g = v^2$ (lo que no viola la relatividad, pues la energía viaja a $v_g$).
           </p>
 
           <div class="formula-box">
             <span class="formula-label">Relaciones de dispersión ($f > f_c$, sin pérdidas)</span>
-            $$\beta_g = \sqrt{k^2 - k_c^2} = k\sqrt{1 - \left(\frac{f_c}{f}\right)^2} = \frac{2\pi}{\lambda_g}, \qquad \lambda_g = \frac{\lambda}{\sqrt{1 - \left(\frac{f_c}{f}\right)^2}}$$
+            $$\beta_g = k\sqrt{1 - \left(\frac{f_c}{f}\right)^2} = \frac{2\pi}{\lambda_g}, \qquad \frac{1}{\lambda_g^2} = \frac{1}{\lambda^2} - \frac{1}{\lambda_c^2} \implies \lambda_g = \frac{\lambda}{\sqrt{1 - \left(\frac{f_c}{f}\right)^2}}$$
             $$v_p = \frac{\omega}{\beta_g} = \frac{v}{\sqrt{1 - \left(\frac{f_c}{f}\right)^2}} > v, \qquad v_g = \frac{d\omega}{d\beta_g} = v\sqrt{1 - \left(\frac{f_c}{f}\right)^2} < v \implies v_p \cdot v_g = v^2$$
           </div>
 
           <p class="audio-para" data-audio-sec="5.1" data-audio-idx="4">
-            Por último, la relación entre los campos transversales define la <strong>impedancia de onda</strong> característica de cada familia, usando $\eta = \sqrt{\mu/\varepsilon}$: en modos TE es siempre mayor que $\eta$ (y tiende a infinito en $f_c$), mientras que en modos TM es siempre menor que $\eta$ (y tiende a cero en $f_c$).
+            En ambas familias los campos transversales son ortogonales entre sí y forman con $\mathbf{u}_z$ un triedro directo. Su cociente define la <strong>impedancia de onda</strong> ($\eta = \sqrt{\mu/\varepsilon}$): $Z_{TE} > \eta$ (diverge en $f_c$) y $Z_{TM} < \eta$ (se anula en $f_c$).
           </p>
 
           <div class="formula-box">
             <span class="formula-label">Impedancias de onda TE y TM</span>
-            $$Z_{TE} = \frac{\eta}{\sqrt{1 - \left(\frac{f_c}{f}\right)^2}} = \frac{\omega\mu}{\beta_g}, \qquad Z_{TM} = \eta\sqrt{1 - \left(\frac{f_c}{f}\right)^2} = \frac{\beta_g}{\omega\varepsilon}$$
+            $$Z_{TE} = \frac{\hat{E}_t}{\hat{H}_t} = \eta\,\frac{k}{\beta_g} = \frac{\eta}{\sqrt{1 - \left(\frac{f_c}{f}\right)^2}}, \qquad Z_{TM} = \frac{\hat{E}_t}{\hat{H}_t} = \eta\,\frac{\beta_g}{k} = \eta\sqrt{1 - \left(\frac{f_c}{f}\right)^2}$$
           </div>
         </div>
       </article>
@@ -837,35 +840,48 @@
           </div>
 
           <p class="audio-para" data-audio-sec="5.2" data-audio-idx="0">
-            Consideramos una guía metálica rectangular de anchura $a$ (eje $x$) y altura $b$ (eje $y$), siguiendo siempre el convenio estándar $a > b$ (típicamente $a \approx 2b$, como en la guía estándar WR-90). Al resolver la ecuación de Helmholtz transversal con las condiciones de contorno de conductor perfecto en las cuatro paredes, aparecen dos números enteros $(m, n)$ que cuentan los semiperiodos espaciales en $x$ e $y$.
+            Consideramos una sección rectangular de anchura $a$ (eje $x$) y altura $b$ (eje $y$) con el convenio $a > b$. Aplicando <strong>separación de variables</strong> $\hat{e}_z(x,y) = \hat{X}(x)\hat{Y}(y)$ con $k_x^2 + k_y^2 = k_c^2$ y las condiciones de contorno en $x=0,a$ e $y=0,b$, los modos $TE_{mn}$ y $TM_{mn}$ comparten los mismos autovalores $k_{c,mn}$ (para $m,n \ge 1$ son <strong>modos degenerados</strong>). Si fuera cuadrada ($a=b$), además $(m,n)$ y $(n,m)$ tendrían la misma $f_c$.
           </p>
 
           <div class="formula-box">
-            <span class="formula-label">Número de onda y frecuencia de corte ($a > b$)</span>
+            <span class="formula-label">Autovalores y frecuencia de corte ($a > b$)</span>
             $$k_{c,mn} = \sqrt{\left(\frac{m\pi}{a}\right)^2 + \left(\frac{n\pi}{b}\right)^2}, \qquad f_{c,mn} = \frac{v}{2}\sqrt{\left(\frac{m}{a}\right)^2 + \left(\frac{n}{b}\right)^2}$$
           </div>
 
           <p class="audio-para" data-audio-sec="5.2" data-audio-idx="1">
-            Las reglas de existencia de los índices son cruciales para los exámenes: en los modos <strong>TE</strong>, $H_z$ varía como $\cos(m\pi x/a)\cos(n\pi y/b)$, por lo que se permite $m=0$ o $n=0$, pero <strong>nunca ambos cero</strong> ($TE_{00}$ daría campo constante y $\vec{E}_t = 0$). En cambio, en los modos <strong>TM</strong>, $E_z$ varía como $\sin(m\pi x/a)\sin(n\pi y/b)$ para anularse en las paredes, exigiendo $m \ge 1$ y $n \ge 1$; así, el primer modo TM es el $TM_{11}$.
-          </p>
-
-          <p class="audio-para" data-audio-sec="5.2" data-audio-idx="2">
-            Como $a > b$, el modo con menor frecuencia de corte posible —el <strong>modo dominante</strong>— es siempre el <strong>$TE_{10}$</strong> ($m=1, n=0$). Su campo eléctrico tiene una única componente $E_y$ que forma medio seno a lo ancho de $a$ (máximo en el centro $x=a/2$ y nulo en las paredes laterales $x=0,a$), acompañado de $H_x$ transversal y $H_z$ longitudinal formando lazos cerrados de flujo magnético.
-          </p>
-
-          <div class="formula-box amber">
-            <span class="formula-label">Modo dominante $TE_{10}$ y sus campos</span>
-            $$f_{c,10} = \frac{v}{2a}, \qquad \lambda_{c,10} = 2a$$
-            $$E_y = E_0 \sin\left(\frac{\pi x}{a}\right)e^{-j\beta_g z}, \quad H_x = -\frac{E_0}{Z_{TE,10}}\sin\left(\frac{\pi x}{a}\right)e^{-j\beta_g z}, \quad H_z = \frac{j\pi}{\omega\mu a}E_0\cos\left(\frac{\pi x}{a}\right)e^{-j\beta_g z}$$
-          </div>
-
-          <p class="audio-para" data-audio-sec="5.2" data-audio-idx="3">
-            En la práctica queremos operar en <strong>banda monomodo</strong> (solo propaga el $TE_{10}$) para evitar dispersión multimodal. El límite inferior es $f_{c,10}$ y el superior es el menor entre el segundo modo en ancho ($TE_{20}$, con $f_{c,20} = 2f_{c,10}$) y el primero en altura ($TE_{01}$, con $f_{c,01} = \frac{v}{2b}$). Si $a \ge 2b$, se alcanza la máxima banda monomodo posible de una octava: de $f_{c,10}$ a $2f_{c,10}$.
+            En los modos <strong>TM</strong>, $\hat{E}_z^{mn} = E_0\sin(\frac{m\pi x}{a})\sin(\frac{n\pi y}{b})e^{-j\beta_g z}$, por lo que se exige $m \ge 1$ y $n \ge 1$ (el primero es $TM_{11}$). En los modos <strong>TE</strong>, $\hat{H}_z^{mn} = H_0\cos(\frac{m\pi x}{a})\cos(\frac{n\pi y}{b})e^{-j\beta_g z}$, permitiendo $m=0$ o $n=0$, pero nunca ambos cero ($TE_{00}$ no existe). Los modos TE y TM forman un <strong>conjunto completo</strong> capaz de representar cualquier campo en la guía.
           </p>
 
           <div class="formula-box">
-            <span class="formula-label">Banda de operación monomodo</span>
-            $$f_{c,10} < f < \min\big(f_{c,20},\; f_{c,01}\big) = \min\left(\frac{v}{a},\; \frac{v}{2b}\right)$$
+            <span class="formula-label">Componentes transversales completas ($TE_{mn}$ y $TM_{mn}$)</span>
+            $$\textbf{TE: } \hat{H}_x = j\frac{\beta_g}{k_c^2}\left(\frac{m\pi}{a}\right)H_0\sin\!\left(\frac{m\pi x}{a}\right)\cos\!\left(\frac{n\pi y}{b}\right)e^{-j\beta_g z},\quad \hat{E}_y = -j\frac{\omega\mu}{k_c^2}\left(\frac{m\pi}{a}\right)H_0\sin\!\left(\frac{m\pi x}{a}\right)\cos\!\left(\frac{n\pi y}{b}\right)e^{-j\beta_g z}$$
+            $$\hat{H}_y = j\frac{\beta_g}{k_c^2}\left(\frac{n\pi}{b}\right)H_0\cos\!\left(\frac{m\pi x}{a}\right)\sin\!\left(\frac{n\pi y}{b}\right)e^{-j\beta_g z},\quad \hat{E}_x = j\frac{\omega\mu}{k_c^2}\left(\frac{n\pi}{b}\right)H_0\cos\!\left(\frac{m\pi x}{a}\right)\sin\!\left(\frac{n\pi y}{b}\right)e^{-j\beta_g z}$$
+            $$\textbf{TM: } \hat{E}_x = -j\frac{\beta_g}{k_c^2}\left(\frac{m\pi}{a}\right)E_0\cos\!\left(\frac{m\pi x}{a}\right)\sin\!\left(\frac{n\pi y}{b}\right)e^{-j\beta_g z},\quad \hat{H}_y = -j\frac{\omega\varepsilon}{k_c^2}\left(\frac{m\pi}{a}\right)E_0\cos\!\left(\frac{m\pi x}{a}\right)\sin\!\left(\frac{n\pi y}{b}\right)e^{-j\beta_g z}$$
+          </div>
+
+          <p class="audio-para" data-audio-sec="5.2" data-audio-idx="2">
+            El <strong>modo fundamental o dominante</strong> ($a > b$) es el <strong>$TE_{10}$</strong> ($f_{c,10} = \frac{v}{2a}$). Al descomponer $\sin(\frac{\pi x}{a}) = \frac{e^{j\pi x/a}-e^{-j\pi x/a}}{2j}$, se demuestra que el $TE_{10}$ equivale a la superposición de <strong>dos ondas planas TEM</strong> que rebotan en zig-zag con ángulo $\theta$ respecto a $+z$, cumpliendo $v_g = v\cos\theta$ y $v_p = v/\cos\theta$.
+          </p>
+
+          <div class="formula-box amber">
+            <span class="formula-label">Modo dominante $TE_{10}$ y banda monomodo</span>
+            $$f_{c,10} = \frac{v}{2a}, \qquad \hat{H}_z^{10} = H_0\cos\left(\frac{\pi x}{a}\right)e^{-j\beta_g z}, \qquad \hat{H}_x^{10} = j\frac{\beta_g a}{\pi}H_0\sin\left(\frac{\pi x}{a}\right)e^{-j\beta_g z}, \qquad \hat{E}_y^{10} = -j\frac{\omega\mu a}{\pi}H_0\sin\left(\frac{\pi x}{a}\right)e^{-j\beta_g z}$$
+            $$f_{c,10} < f < \min\big(f_{c,20},\; f_{c,01}\big) \qquad (\text{óptimo } a = 2b \implies f_{c,10} < f < 2f_{c,10})$$
+          </div>
+
+          <p class="audio-para" data-audio-sec="5.2" data-audio-idx="3">
+            Si reducimos mucho $b$ aumentan las pérdidas, por lo que en la práctica se elige $a \approx 2b$. Las guías comerciales se fabrican normalmente en latón (a menudo plateadas interiormente en alta frecuencia) y están normalizadas por bandas: por ejemplo, la estándar de <strong>banda X</strong> ($8{,}20\text{–}12{,}4\text{ GHz}$) mide $a = 2{,}286\text{ cm}$ y $b = 1{,}016\text{ cm}$.
+          </p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Banda</th><th>S</th><th>J</th><th>X</th><th>P</th><th>K</th><th>R</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Rango (GHz)</strong></td><td>2,60–3,95</td><td>5,30–8,20</td><td>8,20–12,4</td><td>12,4–18,0</td><td>18,0–26,6</td><td>26,5–40,0</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </article>
@@ -889,21 +905,21 @@
           </div>
 
           <p class="audio-para" data-audio-sec="5.3" data-audio-idx="0">
-            En una guía cilíndrica hueca de radio $a$, trabajamos en coordenadas cilíndricas $(\rho, \phi, z)$. La dependencia radial de los campos longitudinales viene dada por las <strong>funciones de Bessel de primera especie</strong> $J_m(k_c \rho)$ (finitas en el eje $\rho = 0$), multiplicadas por $\cos(m\phi)$ o $\sin(m\phi)$ según la simetría azimutal de orden $m = 0, 1, 2, \dots$
+            En coordenadas cilíndricas $(r, \varphi, z)$ (o $(\rho, \phi, z)$), separando variables $\hat{e}_z(r,\varphi) = \hat{R}(r)\hat{F}(\varphi)$, la continuidad en $\varphi + 2\pi$ impone $\hat{F}(\varphi) = A_n e^{\pm jn\varphi}$ ($n$ entero) y la parte radial obedece la <strong>ecuación de Bessel de orden $n$</strong> en la variable $k_c r$. Se descartan las funciones de segunda especie $N_n(k_c r)$ por ser singulares en $r=0$, quedando solo las de primera especie $J_n(k_c r)$.
           </p>
 
           <p class="audio-para" data-audio-sec="5.3" data-audio-idx="1">
-            Para los modos <strong>$TM_{mn}$</strong>, el campo eléctrico longitudinal debe anularse en la pared conductora $\rho = a$: $E_z(a) = 0 \implies J_m(k_c a) = 0$. Llamando $p_{mn}$ a la $n$-ésima raíz de $J_m(x)$, obtenemos $k_c = p_{mn}/a$. Para los modos <strong>$TE_{mn}$</strong>, la componente tangencial $E_\phi \propto \frac{\partial H_z}{\partial \rho}$ debe anularse en $\rho = a$: $J'_m(k_c a) = 0$, siendo $p'_{mn}$ la $n$-ésima raíz de la derivada $J'_m(x)$.
+            En los modos <strong>$TM_{nm}$</strong> (índice $n$ en $\varphi$, $m$ en $r$), la condición $\hat{e}_z(r=a) = 0 \implies J_n(k_c a) = 0$, dando $k_c^{nm} = p_{nm}/a$ ($p_{nm}$: $m$-ésimo cero de $J_n$). En los modos <strong>$TE_{nm}$</strong>, $\left.\frac{\partial \hat{h}_z}{\partial r}\right|_{r=a} = 0 \implies J'_n(k_c a) = 0$, dando $k_c^{nm} = p'_{nm}/a$ ($p'_{nm}$: $m$-ésimo cero de $J'_n$).
           </p>
 
           <div class="formula-box">
-            <span class="formula-label">Condiciones de contorno y frecuencias de corte circulares</span>
-            $$\text{TM}_{mn}:\; J_m(p_{mn}) = 0 \implies k_c = \frac{p_{mn}}{a},\quad f_{c,mn}^{TM} = \frac{p_{mn}\,v}{2\pi a}$$
-            $$\text{TE}_{mn}:\; J'_m(p'_{mn}) = 0 \implies k_c = \frac{p'_{mn}}{a},\quad f_{c,mn}^{TE} = \frac{p'_{mn}\,v}{2\pi a}$$
+            <span class="formula-label">Campos y frecuencias de corte en guía circular</span>
+            $$\text{TM}_{nm}:\; k_c = \frac{p_{nm}}{a},\quad \hat{E}_r = -\frac{j\beta_g}{k_c}E_0 J'_n(k_c r)e^{jn\varphi}e^{-j\beta_g z},\quad \hat{E}_\varphi = \frac{n\beta_g}{k_c^2 r}E_0 J_n(k_c r)e^{jn\varphi}e^{-j\beta_g z},\quad \hat{H}_\varphi = \frac{\hat{E}_r}{Z_{TM}},\quad \hat{H}_r = -\frac{\hat{E}_\varphi}{Z_{TM}}$$
+            $$\text{TE}_{nm}:\; k_c = \frac{p'_{nm}}{a},\quad \hat{H}_r = -\frac{j\beta_g}{k_c}H_0 J'_n(k_c r)e^{jn\varphi}e^{-j\beta_g z},\quad \hat{H}_\varphi = \frac{n\beta_g}{k_c^2 r}H_0 J_n(k_c r)e^{jn\varphi}e^{-j\beta_g z},\quad \hat{E}_\varphi = -Z_{TE}\hat{H}_r,\quad \hat{E}_r = Z_{TE}\hat{H}_\varphi$$
           </div>
 
           <p class="audio-para" data-audio-sec="5.3" data-audio-idx="2">
-            Al ordenar las raíces de menor a mayor, la más pequeña es $p'_{11} = 1{,}841$, por lo que el <strong>modo dominante</strong> de la guía circular es el <strong>$TE_{11}$</strong>. Le siguen $TM_{01}$ ($p_{01} = 2{,}405$), $TE_{21}$ ($p'_{21} = 3{,}054$), y un par de modos degenerados con exactamente la misma frecuencia de corte: $TE_{01}$ y $TM_{11}$ ($p'_{01} = p_{11} = 3{,}832$). El modo $TE_{01}$ es famoso por tener pérdidas que disminuyen con la frecuencia.
+            El menor cero es $p'_{11} = 1{,}841$, por lo que el <strong>modo fundamental</strong> es el <strong>$TE_{11}$</strong>, seguido de $TM_{01}$ ($2{,}405$), $TE_{21}$ ($3{,}054$) y los degenerados $TE_{01} = TM_{11}$ ($3{,}832$). Aunque su banda monomodo es más estrecha que la rectangular, los modos <strong>$TE_{0m}$</strong> carecen de $H_\varphi$: las corrientes en las paredes son puramente circulares (permitiendo filtrar otros modos con aros o hélice) y sus pérdidas $\alpha_c$ <strong>disminuyen monótonamente</strong> con la frecuencia, siendo ideales para larga distancia.
           </p>
 
           <div class="formula-box amber">
@@ -914,22 +930,27 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr>
-                  <th>Modo</th>
-                  <th>Tipo de raíz</th>
-                  <th>Valor raíz ($p_{mn}$ o $p'_{mn}$)</th>
-                  <th>Orden</th>
-                </tr>
+                <tr><th>$m \backslash n$ (Ceros $J_n$, TM)</th><th>$n=0$</th><th>$n=1$</th><th>$n=2$</th><th>$n=3$</th></tr>
               </thead>
               <tbody>
-                <tr><td><strong>$TE_{11}$</strong></td><td>$J'_1(x)=0$</td><td><strong>1,841</strong></td><td>1º (Dominante)</td></tr>
-                <tr><td>$TM_{01}$</td><td>$J_0(x)=0$</td><td>2,405</td><td>2º</td></tr>
-                <tr><td>$TE_{21}$</td><td>$J'_2(x)=0$</td><td>3,054</td><td>3º</td></tr>
-                <tr><td>$TE_{01}$ / $TM_{11}$</td><td>$J'_0=J_1=0$</td><td>3,832</td><td>4º (Degenerados)</td></tr>
-                <tr><td>$TE_{31}$</td><td>$J'_3(x)=0$</td><td>4,201</td><td>5º</td></tr>
-                <tr><td>$TM_{21}$</td><td>$J_2(x)=0$</td><td>5,136</td><td>6º</td></tr>
-                <tr><td>$TE_{12}$</td><td>$J'_1(x)=0$</td><td>5,331</td><td>7º</td></tr>
-                <tr><td>$TM_{02}$</td><td>$J_0(x)=0$</td><td>5,520</td><td>8º</td></tr>
+                <tr><td><strong>$m=1$</strong></td><td>2,40483</td><td>3,83171</td><td>5,13562</td><td>6,38016</td></tr>
+                <tr><td><strong>$m=2$</strong></td><td>5,52008</td><td>7,01559</td><td>8,41724</td><td>9,76102</td></tr>
+                <tr><td><strong>$m=3$</strong></td><td>8,65373</td><td>10,17347</td><td>11,61984</td><td>13,01520</td></tr>
+                <tr><td><strong>$m=4$</strong></td><td>11,79153</td><td>13,32369</td><td>14,79595</td><td>16,22347</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>$m \backslash n$ (Ceros $J'_n$, TE)</th><th>$n=0$</th><th>$n=1$</th><th>$n=2$</th><th>$n=3$</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>$m=1$</strong></td><td>3,83171</td><td><strong>1,84118</strong></td><td>3,05424</td><td>4,20119</td></tr>
+                <tr><td><strong>$m=2$</strong></td><td>7,01559</td><td>5,33144</td><td>6,70613</td><td>8,01524</td></tr>
+                <tr><td><strong>$m=3$</strong></td><td>10,17347</td><td>8,53632</td><td>9,96947</td><td>11,34592</td></tr>
+                <tr><td><strong>$m=4$</strong></td><td>13,32369</td><td>11,70600</td><td>13,17037</td><td>14,58585</td></tr>
               </tbody>
             </table>
           </div>
@@ -955,31 +976,32 @@
           </div>
 
           <p class="audio-para" data-audio-sec="5.4" data-audio-idx="0">
-            La potencia electromagnética media que viaja por la guía hacia $+z$ se obtiene integrando la parte real del vector de Poynting complejo sobre toda la sección transversal $S$. Para el modo dominante $TE_{10}$ en guía rectangular, al integrar $\sin^2(\pi x/a)$ en el ancho $a$ aparece un factor $1/2$ adicional al de valor medio temporal, dando el clásico denominador $4 Z_{TE,10}$.
+            La potencia promedio transmitida $\langle P \rangle = \frac{1}{2}\operatorname{Re}\int_{S_T}(\hat{\mathbf{E}}\times\hat{\mathbf{H}}^*)\cdot d\mathbf{s}$ puede expresarse mediante el teorema de Green en función exclusiva de las componentes longitudinales. Además, las energías promedio eléctrica $\langle W'_E \rangle = \frac{1}{4}\int_{S_T}\varepsilon|\hat{\mathbf{E}}|^2 dS$ y magnética $\langle W'_H \rangle = \frac{1}{4}\int_{S_T}\mu|\hat{\mathbf{H}}|^2 dS$ por unidad de longitud son iguales en modos propagantes ($\langle W'\rangle = 2\langle W'_E\rangle = 2\langle W'_H\rangle$), verificándose $\langle P \rangle = \langle W' \rangle v_g$. En modos evanescentes no coinciden (predomina la magnética en TE y la eléctrica en TM).
           </p>
 
           <div class="formula-box">
-            <span class="formula-label">Flujo de potencia media y potencia en $TE_{10}$</span>
-            $$\langle P \rangle = \frac{1}{2}\operatorname{Re}\iint_S (\vec{E} \times \vec{H}^*) \cdot \hat{z}\, dS \qquad\Longrightarrow\qquad \langle P_{10} \rangle = \frac{|E_0|^2 \, a \, b}{4 \, Z_{TE,10}}$$
+            <span class="formula-label">Potencia en términos longitudinales y en guía rectangular TE</span>
+            $$\langle P_{TE} \rangle = \frac{1}{2}Z_{TE}\frac{\beta_g^2}{k_c^4}\int_{S_T} |H_z|^2\, dS, \qquad \langle P_{TM} \rangle = \frac{1}{2Z_{TM}}\frac{\beta_g^2}{k_c^4}\int_{S_T} |E_z|^2\, dS, \qquad \langle P \rangle = \langle W' \rangle v_g$$
+            $$\langle P_{TE}^{mn} \rangle = \frac{\omega\mu\beta_g a b}{8 k_c^2} H_0^2 \;\;(m,n\neq 0), \qquad \langle P_{TE}^{10} \rangle = \frac{\omega\mu\beta_g a b}{4 (k_c^{10})^2} H_0^2 = \frac{|E_0|^2 a b}{4 Z_{TE,10}} \;\;\left(E_0 = \frac{\mu\omega a}{\pi}H_0\right)$$
           </div>
 
           <p class="audio-para" data-audio-sec="5.4" data-audio-idx="1">
-            En guías reales existen pérdidas pequeñas que atenúan la potencia exponencialmente como $P(z) = P_0 e^{-2\alpha_g z}$, donde $\alpha_g = \alpha_c + \alpha_d$. La atenuación por dieléctrico $\alpha_d$ depende de $\tan\delta$, mientras que la atenuación por paredes conductoras $\alpha_c$ es proporcional a la resistencia superficial $R_s = \sqrt{\frac{\omega\mu_c}{2\sigma_c}}$ y crece drásticamente al acercarnos a $f_c$ (porque la onda rebota casi perpendicularmente contra las paredes y $v_g \to 0$). Si además la guía termina en una carga desadaptada con coeficiente de reflexión $\hat{\rho}$, la potencia entregada es $P_{\text{carga}} = P_{\text{inc}}(1 - |\hat{\rho}|^2)$.
+            En guías reales aparecen pérdidas en las paredes metálicas ($\alpha_c$, conductividad $\sigma$) y en el dieléctrico ($\alpha_d$). Si las pérdidas son pequeñas, usamos el <strong>método perturbativo</strong>: la potencia disipada por unidad de longitud $\langle P'_D \rangle = -\frac{d\langle P\rangle}{dz}$ da $\alpha_c = \frac{\langle P'_D \rangle}{2\langle P \rangle}$, usando la profundidad de penetración $\delta = \sqrt{2/(\omega\mu_0\sigma)}$. Para modos TM, $\alpha_c$ presenta un mínimo en $\omega/\omega_c = \sqrt{3}$; para modos TE existe además el término debido a $H_z$ (por eso en $TE_{0m}$ circular, donde $H_t=0$ en paredes, $\alpha_c$ decrece monótonamente).
           </p>
 
           <div class="formula-box">
-            <span class="formula-label">Pérdidas reales y desadaptación en carga</span>
-            $$\alpha_g = \alpha_c + \alpha_d \;\;(\text{Np/m}), \qquad P(z) = P_0 e^{-2\alpha_g z}, \qquad \text{Atenuación (dB)} = 8{,}686\,\alpha_g L$$
-            $$P_{\text{carga}} = P_{\text{inc}}\big(1 - |\hat{\rho}|^2\big)$$
+            <span class="formula-label">Atenuación por paredes conductoras ($\alpha_c$)</span>
+            $$\alpha_c = \frac{1}{2\sigma\delta Z_T}\frac{\int_L |\hat{\mathbf{H}}|^2\, dl}{\int_{S_T} |\hat{\mathbf{H}}_t|^2\, dS}, \qquad \alpha_c^{TE_{10}} = \frac{(2\omega\varepsilon/\sigma)^{1/2}}{2b\left[1 - (f_c/f)^2\right]^{1/2}}\left[1 + \frac{2b}{a}\left(\frac{f_c}{f}\right)^2\right]$$
+            $$\text{TM: } \alpha_c \propto \frac{(\omega/\omega_c)^{3/2}}{\sqrt{(\omega/\omega_c)^2 - 1}} \;\;(\text{mín. en } \omega = \sqrt{3}\,\omega_c)$$
           </div>
 
           <p class="audio-para" data-audio-sec="5.4" data-audio-idx="2">
-            Finalmente, la <strong>potencia máxima admisible</strong> está limitada por la rigidez dieléctrica del relleno ($E_{\text{ruptura}}$, unos $3\text{ MV/m}$ en aire seco). Como el campo máximo del $TE_{10}$ es $|E_0|$ en el centro $x=a/2$, basta sustituir $|E_0| = E_{\text{ruptura}}$ (aplicando el factor de seguridad requerido) en la fórmula de $\langle P_{10} \rangle$.
+            Si el dieléctrico es disipativo ($\varepsilon = \varepsilon' - j\varepsilon''$, $\tan\delta = \varepsilon''/\varepsilon'$), la constante de propagación es compleja $k = \beta - j\alpha$ y $\omega^2\mu_0(\varepsilon'-j\varepsilon'') = (\beta - j\alpha)^2 + k_c^2$. Para pérdidas pequeñas ($\alpha^2 \ll \beta^2$), $\alpha_d = \frac{\omega^2\mu_0\varepsilon''}{2\beta_g} = \frac{\beta_g^2+k_c^2}{2\beta_g}\tan\delta$. La potencia total decae como $P(z) = P_0 e^{-2\alpha_g z}$ ($\alpha_g = \alpha_c + \alpha_d$, $\text{dB} = 8{,}686\,\alpha_g L$). Ante una carga desadaptada con $\hat{\rho}$, $P_{\text{carga}} = P_{\text{inc}}(1 - |\hat{\rho}|^2)$, y la potencia máxima admisible viene limitada por la rigidez dieléctrica $E_{\text{ruptura}}$.
           </p>
 
           <div class="formula-box amber">
-            <span class="formula-label">Potencia máxima antes de ruptura dieléctrica</span>
-            $$P_{\max} = \frac{E_{\text{ruptura}}^2 \, a \, b}{4 \, Z_{TE,10}}$$
+            <span class="formula-label">Atenuación dieléctrica, potencia total y ruptura dieléctrica</span>
+            $$\alpha_d = \frac{\beta_g^2 + k_c^2}{2\beta_g}\tan\delta, \qquad P(z) = P_0 e^{-2(\alpha_c+\alpha_d)z}, \qquad P_{\text{carga}} = P_{\text{inc}}\big(1 - |\hat{\rho}|^2\big), \qquad P_{\max} = \frac{E_{\text{ruptura}}^2 \, a \, b}{4 \, Z_{TE,10}}$$
           </div>
         </div>
       </article>
@@ -1186,12 +1208,12 @@
       const lCount = Object.values(appState.lessonsDone).filter(Boolean).length;
       const pCount = Object.values(appState.problemsDone).filter(Boolean).length;
       const qCount = Object.keys(appState.quizAnswers).length;
-      const totalItems = 4 + 6 + 12;
+      const totalItems = 4 + 8 + 12;
       const doneItems = lCount + pCount + qCount;
       const pct = Math.round((doneItems / totalItems) * 100);
       document.getElementById('globalProgressFill').style.width = pct + '%';
       document.getElementById('globalProgressText').textContent =
-        `${lCount}/4 lecc · ${pCount}/6 prob · ${qCount}/12 test (${pct}%)`;
+        `${lCount}/4 lecc · ${pCount}/8 prob · ${qCount}/12 test (${pct}%)`;
 
       document.querySelectorAll('.card[data-section]').forEach(card => {
         const sec = card.getAttribute('data-section');
@@ -1249,27 +1271,27 @@
     // ==================== WEB SPEECH API (AUDIO PLAYER) ====================
     const AUDIO_SCRIPTS = {
       '5.1': [
-        'Apartado 5 punto 1: Modos de Transmisión TE y TM. En una línea bifilar o coaxial tenemos dos conductores y existe el modo TEM. Pero en una guía hueca de un solo conductor, el modo TEM es físicamente imposible: como toda la pared metálica está al mismo potencial, el teorema de unicidad de Laplace obliga a que el campo eléctrico transversal sea cero.',
-        'Por eso necesitamos que al menos un campo apunte en la dirección de propagación zeta. Si el campo eléctrico longitudinal es nulo y el magnético no, tenemos un modo Transversal Eléctrico o TE. Si es el campo magnético longitudinal el que se anula, tenemos un modo Transversal Magnético o TM.',
-        'Cada modo tiene una frecuencia de corte f sub c. Por debajo de esa frecuencia, la constante de propagación gamma sub g es real pura: la onda es evanescente, decae exponencialmente sin transportar potencia activa.',
-        'Por encima de la frecuencia de corte, el modo propaga. La longitud de onda guiada lambda sub g se estira, la velocidad de fase supera la velocidad de la luz en el medio, y la velocidad de grupo, que es la de la energía, siempre es menor, cumpliendo que su producto es v al cuadrado.',
-        'Por último, la impedancia de onda en modos TE es siempre mayor que la impedancia intrínseca eta del medio, mientras que en modos TM es siempre menor que eta.'
+        'Apartado 5 punto 1: Modos de Transmisión TE y TM. Una guía de ondas hueca de un solo conductor no puede propagar el modo TEM, porque toda la pared metálica está al mismo potencial y el teorema de unicidad de Laplace fuerza un campo eléctrico transversal nulo. La propagación ocurre por reflexión interna en zig-zag contra las paredes.',
+        'Suponiendo propagación en zeta, la ecuación de ondas se reduce a un problema bidimensional de autovalores k sub c para las componentes longitudinales e sub z y h sub z. De ellas nacen los modos TE o modos H, con E sub z nulo, y los modos TM o modos E, con H sub z nulo.',
+        'Cada autovalor k sub c fija la frecuencia de corte f sub c. Por debajo del corte, gamma sub g es real puro y el modo es evanescente, con atenuación reactiva sin transporte neto de potencia activa.',
+        'Por encima del corte el modo propaga. En el diagrama omega-beta, a frecuencias muy altas la curva tiende a la recta del medio libre, porque la señal ya no ve los contornos. La velocidad de fase supera a v y la de grupo es menor que v, cumpliendo que su producto es v al cuadrado.',
+        'Los campos transversales son perpendiculares entre sí y forman un triedro directo con la dirección zeta. La impedancia de onda TE es siempre mayor que eta, mientras que la impedancia TM es siempre menor que eta.'
       ],
       '5.2': [
-        'Apartado 5 punto 2: Guías de Ondas Rectangulares. Consideramos una sección rectangular de ancho a y alto b, cumpliendo siempre el convenio a mayor que b. Los índices m y n cuentan los medios ciclos del campo en anchura y altura.',
-        'En los modos TE se permite que m o n valgan cero, pero nunca ambos a la vez, porque TE cero cero no existe. En cambio, en los modos TM ambos índices deben ser al menos uno, por lo que el primer modo TM es el TM uno uno.',
-        'Como a es mayor que b, la menor frecuencia de corte corresponde siempre al modo TE uno cero, que es el modo dominante. Su frecuencia de corte es v partido por dos a, con un máximo de campo eléctrico vertical en el centro de la guía.',
-        'Para evitar que viajen varios modos a distintas velocidades, trabajamos en banda monomodo: por encima de la frecuencia de corte del TE uno cero y por debajo de la menor entre TE dos cero y TE cero uno. Si a es al menos el doble de b, logramos una octava completa de ancho de banda monomodo.'
+        'Apartado 5 punto 2: Guías de Ondas Rectangulares. Con dimensiones a mayor que b, aplicamos separación de variables. Para un mismo par m, n con ambos índices no nulos, los modos TE y TM son degenerados porque comparten la misma frecuencia de corte.',
+        'En modos TM, las funciones seno exigen que m y n sean al menos uno. En modos TE, las funciones coseno permiten que uno de ellos valga cero, pero nunca ambos a la vez. Además, los modos TE y TM forman un conjunto completo.',
+        'El modo fundamental es el TE uno cero. Al descomponer su seno en dos exponenciales complejas, se ve físicamente que equivale a dos ondas planas TEM rebotando en zig-zag con ángulo theta respecto al eje zeta.',
+        'En la práctica se escoge a igual a dos b para maximizar la banda monomodo sin disparar las pérdidas. Estas guías suelen fabricarse en latón, plateadas interiormente en alta frecuencia, y están normalizadas en bandas como la S, J, X, P, K y R.'
       ],
       '5.3': [
-        'Apartado 5 punto 3: Guías de Ondas de Sección Circular. En coordenadas cilíndricas, la variación radial de los campos viene descrita por las funciones de Bessel de primera especie J sub m.',
-        'En los modos TM, el campo eléctrico longitudinal se anula en el radio a, por lo que buscamos las raíces p sub mn de la función de Bessel. En los modos TE, lo que se anula en la pared es la derivada de la función de Bessel, usando las raíces p prima sub mn.',
-        'La raíz más pequeña de todas es p prima uno uno, igual a uno coma ochocientos cuarenta y uno. Por tanto, el modo dominante de una guía circular es el TE uno uno, seguido del TM cero uno con raíz dos coma cuatrocientos cinco, el TE dos uno con tres coma cero cincuenta y cuatro, y los modos degenerados TE cero uno y TM uno uno con tres coma ochocientos treinta y dos.'
+        'Apartado 5 punto 3: Guías de Ondas de Sección Circular. En coordenadas cilíndricas r, phi, z, la continuidad angular impone funciones exponenciales con índice entero n, y la parte radial sigue la ecuación de Bessel, descartando las funciones N sub n por ser singulares en el centro.',
+        'En los modos TM, el campo eléctrico longitudinal se anula en la pared r igual a, usando los ceros p sub nm de J sub n. En los modos TE se anula la derivada de H sub z, usando los ceros p prima sub nm de la derivada J prima sub n.',
+        'El modo fundamental es el TE uno uno, con raíz 1 coma 841. Aunque la guía circular tiene una banda monomodo estrecha, los modos TE cero m carecen de H sub phi: sus corrientes son puramente circulares, permiten filtrar otros modos con aros o hélice y sus pérdidas bajan monótonamente con la frecuencia.'
       ],
       '5.4': [
-        'Apartado 5 punto 4: Potencia y Atenuación en Guías. La potencia media transportada se calcula integrando el vector de Poynting sobre la sección transversal. Para el modo dominante TE uno cero, resulta proporcional al cuadrado del campo máximo y al área a por b, dividido entre cuatro veces la impedancia TE uno cero.',
-        'En una guía real, la potencia decae exponencialmente como e elevado a menos dos alfa sub g por zeta, sumando la atenuación por dieléctrico alfa sub d y por paredes conductoras alfa sub c, que se dispara al acercarnos a la frecuencia de corte. Si la carga final tiene un coeficiente de reflexión rho sombrero, parte de la potencia vuelve reflejada.',
-        'Finalmente, la potencia máxima admisible viene fijada por la rigidez dieléctrica del medio: si el campo supera el umbral de ruptura, salta un arco eléctrico en el centro de la guía.'
+        'Apartado 5 punto 4: Potencia y Atenuación en Guías. Usando el teorema de Green, la potencia media transmitida se expresa en función de las componentes longitudinales H sub z o E sub z. En modos propagantes las energías eléctrica y magnética por unidad de longitud son iguales y la potencia es la energía total por la velocidad de grupo.',
+        'En guías reales, las pérdidas en paredes conductoras se calculan por el método perturbativo mediante la profundidad de penetración delta. En modos TM la atenuación tiene un mínimo en omega igual a raíz de 3 por omega de corte, mientras que en modos TE aparece un término adicional por H sub z.',
+        'Si el dieléctrico es disipativo, el número de onda complejo k igual a beta menos j alfa introduce la atenuación alfa sub d proporcional a la tangente de pérdidas. La potencia decae como e elevado a menos dos alfa sub g por zeta, y en carga desadaptada se pierde la fracción módulo de rho al cuadrado.'
       ]
     };
 
@@ -1882,6 +1904,39 @@
           $P_{\\text{inc}} = 200 \\cdot e^{-2 \\cdot 0{,}023 \\cdot 15} = 200 \\cdot e^{-0{,}69} \\approx \\mathbf{100{,}3\\text{ W}}$.</p>
           <p><strong>3. Potencia absorbida por la carga:</strong><br>
           $P_{\\text{carga}} = 100{,}3 \\cdot (1 - 0{,}2^2) = 100{,}3 \\cdot 0{,}96 \\approx \\mathbf{96{,}3\\text{ W}}$.</p>
+        `
+      },
+      {
+        id: 'p7',
+        tag: 'Autoeval. 7.1 (Libro)',
+        title: 'Problema 7: Modo TM más bajo a f = 2f_c',
+        statement: 'En una guía rectangular con dieléctrico aire y dimensión mayor $a = 2{,}29\\text{ cm}$, se propaga el modo TM de orden más bajo ($TM_{11}$) con frecuencia de corte $f_c = 16{,}1\\text{ GHz}$. Determina la otra dimensión $b$, la constante $\\beta_g$, $\\lambda_g$, $v_p$ y $Z_{TM_{11}}$ cuando opera a $f = 2f_c = 32{,}2\\text{ GHz}$.',
+        hint: 'Despeja $b$ de $f_{c,11} = \\frac{c}{2}\\sqrt{(1/a)^2+(1/b)^2}$ y usa $f_c/f = 0{,}5$.',
+        formulas: '$$f_c = \\frac{c}{2}\\sqrt{\\left(\\frac{1}{a}\\right)^2+\\left(\\frac{1}{b}\\right)^2},\\quad \\beta_g = \\frac{\\omega}{c}\\sqrt{1-(f_c/f)^2},\\quad Z_{TM} = \\eta_0\\sqrt{1-(f_c/f)^2}$$',
+        solution: `
+          <p><strong>1. Dimensión $b$:</strong><br>
+          Despejando de $16{,}1\\times 10^9 = 1{,}5\\times 10^8\\sqrt{(1/0{,}0229)^2 + (1/b)^2}$ resulta $b \\approx \\mathbf{1{,}02\\text{ cm}}$.</p>
+          <p><strong>2. Propagación a $f = 32{,}2\\text{ GHz}$ ($\\omega = 202{,}32\\times 10^9\\text{ rad/s}$):</strong><br>
+          $\\beta_g = \\frac{\\omega}{c}\\sqrt{1 - 0{,}5^2} \\approx \\mathbf{584{,}03\\text{ m}^{-1}}$, &nbsp; $\\lambda_g = \\frac{2\\pi}{\\beta_g} \\approx \\mathbf{1{,}08\\text{ cm}}$.<br>
+          $v_p = \\frac{\\omega}{\\beta_g} \\approx \\mathbf{3{,}46\\times 10^8\\text{ m/s}}$, &nbsp; $Z_{TM_{11}} = 120\\pi\\sqrt{0{,}75} \\approx \\mathbf{103{,}9\\pi\\text{ }\\Omega}$.</p>
+        `
+      },
+      {
+        id: 'p8',
+        tag: 'Autoeval. 7.2 (Libro)',
+        title: 'Problema 8: Guía cilíndrica a 1,4·ω_c',
+        statement: 'Una guía cilíndrica llena de aire tiene un diámetro de $90\\text{ mm}$ ($a = 0{,}045\\text{ m}$) y opera a una frecuencia $\\omega = 1{,}4\\,\\omega_{TE_{11}}$. Encuentra qué modos TE y TM se transmiten, y determina $\\beta_g$, $\\lambda_g$ y $v_p$ de cada modo propagante.',
+        hint: 'Calcula $\\omega_{TE_{11}} = c\\cdot 1{,}841/a$, luego $\\omega_{TM_{01}} = c\\cdot 2{,}405/a$ y $\\omega_{TE_{21}} = c\\cdot 3{,}054/a$ para ver cuáles quedan por debajo de $\\omega = 1{,}4\\,\\omega_{TE_{11}}$.',
+        formulas: '$$\\omega_c = c\\frac{\\text{raíz}}{a},\\qquad \\beta_g = \\frac{\\omega}{c}\\sqrt{1 - \\left(\\frac{\\omega_c}{\\omega}\\right)^2},\\qquad \\lambda_g = \\frac{2\\pi}{\\beta_g},\\qquad v_p = \\frac{\\omega}{\\beta_g}$$',
+        solution: `
+          <p><strong>1. Frecuencias angulares de corte y operación:</strong><br>
+          $\\omega_{TE_{11}} = 3\\times 10^8 \\frac{1{,}841}{0{,}045} = 1{,}23\\times 10^{10}\\text{ rad/s} \\implies \\omega = 1{,}4\\,\\omega_{TE_{11}} = \\mathbf{1{,}72\\times 10^{10}\\text{ rad/s}}$.<br>
+          $\\omega_{TM_{01}} = 3\\times 10^8 \\frac{2{,}405}{0{,}045} = 1{,}60\\times 10^{10}\\text{ rad/s} < \\omega$ (Propaga).<br>
+          $\\omega_{TE_{21}} = 3\\times 10^8 \\frac{3{,}054}{0{,}045} = 2{,}03\\times 10^{10}\\text{ rad/s} > \\omega$ (No propaga).<br>
+          Se propagan <strong>$TE_{11}$ y $TM_{01}$</strong>.</p>
+          <p><strong>2. Parámetros de cada modo:</strong><br>
+          • $TE_{11}$: $\\beta_{11} = \\mathbf{40{,}1\\text{ m}^{-1}}$, &nbsp; $\\lambda_{g,11} = \\mathbf{15{,}67\\text{ cm}}$, &nbsp; $v_p^{11} = \\mathbf{4{,}29\\times 10^8\\text{ m/s}}$.<br>
+          • $TM_{01}$: $\\beta_{01} = \\mathbf{21{,}2\\text{ m}^{-1}}$, &nbsp; $\\lambda_{g,01} = \\mathbf{29{,}86\\text{ cm}}$, &nbsp; $v_p^{01} = \\mathbf{8{,}11\\times 10^8\\text{ m/s}}$.</p>
         `
       }
     ];
