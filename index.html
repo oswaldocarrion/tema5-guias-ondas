@@ -802,6 +802,47 @@
       flex-shrink: 0;
     }
     .ai-key-box.hidden { display: none; }
+    .ai-history-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      max-height: 44vh;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+    .ai-history-panel.open { display: block; }
+    .ai-hist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #131620;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+    .ai-hist-item:last-child { margin-bottom: 0; }
+    .ai-hist-item.active {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+    .ai-hist-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ai-hist-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
     .ai-key-row {
       display: flex;
       gap: 8px;
@@ -1377,15 +1418,17 @@
   <div class="ai-backdrop" id="aiBackdrop" onclick="toggleAiDrawer(false)"></div>
   <aside class="ai-drawer" id="aiDrawer" aria-label="Ventana contextual Tutor IA">
     <div class="ai-drawer-header">
-      <div style="font-weight:700; font-size:0.98rem;">🤖 Tutor IA · Tema 5</div>
-      <div style="display:flex; gap:6px; align-items:center;">
+      <div style="font-weight:700; font-size:0.95rem;">🤖 Tutor IA</div>
+      <div style="display:flex; gap:5px; align-items:center;">
         <button class="audio-btn" id="btnAiExpand" onclick="toggleAiExpand()" title="Expandir / Contraer">⤢</button>
-        <button class="audio-btn" onclick="toggleKeyBox()" title="Configurar API Key">🔑 Key</button>
-        <button class="audio-btn" onclick="clearAiChat()" title="Limpiar chat">Limpiar</button>
+        <button class="audio-btn" id="btnAiHist" onclick="toggleAiHistoryPanel()" title="Historial de conversaciones">📜 Historial</button>
+        <button class="audio-btn" onclick="newAiChat()" title="Nueva conversación">+ Nuevo</button>
+        <button class="audio-btn" onclick="toggleKeyBox()" title="Configurar API Key">🔑</button>
         <button class="audio-btn primary" onclick="toggleAiDrawer(false)" title="Cerrar">✕</button>
       </div>
     </div>
     <div class="ai-drawer-body">
+      <div class="ai-history-panel" id="aiHistoryPanel"></div>
       <div class="ai-key-box" id="aiKeyBox">
         <div style="font-size:0.8rem; color:var(--text-muted);">
           Pega tu clave gratuita de <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--cyan);">Google AI Studio</a> (se guarda solo en tu navegador).
@@ -2511,11 +2554,31 @@ Basa tus respuestas en el temario oficial completo (Electromagnetismo II, UNED):
 - 4 (5.4) Potencia y Atenuación (ecs. 7.35-7.49): Poynting y teorema de Green (7.36) para $\\langle P_{TE}\\rangle$ (7.37) y $\\langle P_{TM}\\rangle$ (7.38). Energías almacenadas $\\langle W'_H\\rangle$ (7.39) y $\\langle W'_E\\rangle$ (7.40), $\\langle P\\rangle = \\langle W'\\rangle v_g$ (7.41), desequilibrio en evanescentes. Potencia rectangular $TE_{mn}$ y $TE_{10}$ (7.42-7.44). Atenuación por paredes conductoras $\\alpha_c$ (7.45-7.49) por método perturbativo, profundidad $\\delta=\\sqrt{2/(\\omega\\mu_o\\sigma)}$, mínimo TM en $\\omega/\\omega_c=\\sqrt{3}$, términos $C_z$ y $C_t$ en TE. Dieléctrico disipativo $\\varepsilon=\\varepsilon'-j\\varepsilon''$, $k=\\beta_g-j\\alpha_d$, $\\alpha_d = \\frac{\\beta_g^2+k_c^2}{2\\beta_g}\\tan\\delta$. Potencia $P(z)=P_0 e^{-2(\\alpha_c+\\alpha_d)z}$, carga $P_{inc}(1-|\\hat{\\rho}|^2)$, ruptura dieléctrica.
 Cita siempre los apartados y ecuaciones correspondientes.`;
 
+    const AI_SESSIONS_KEY = 'tema5_ai_sessions_v1';
+    const AI_ACTIVE_KEY = 'tema5_ai_active_id';
+    let aiSessions = loadAiSessions();
+    let activeSessionId = localStorage.getItem(AI_ACTIVE_KEY) || '';
     let aiHistory = [];
     const geminiKeyInput = document.getElementById('geminiKeyInput');
     const geminiKeyStatus = document.getElementById('geminiKeyStatus');
     const aiChatList = document.getElementById('aiChatList');
     const aiQuestionInput = document.getElementById('aiQuestionInput');
+
+    function loadAiSessions() {
+      try {
+        const raw = localStorage.getItem(AI_SESSIONS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveAiSessions() {
+      try {
+        localStorage.setItem(AI_SESSIONS_KEY, JSON.stringify(aiSessions));
+        localStorage.setItem(AI_ACTIVE_KEY, activeSessionId);
+      } catch {}
+    }
 
     function toggleAiDrawer(force) {
       const drawer = document.getElementById('aiDrawer');
@@ -2539,9 +2602,77 @@ Cita siempre los apartados y ecuaciones correspondientes.`;
       document.getElementById('aiKeyBox').classList.toggle('hidden');
     }
 
-    function clearAiChat() {
+    function toggleAiHistoryPanel(force) {
+      const panel = document.getElementById('aiHistoryPanel');
+      const btn = document.getElementById('btnAiHist');
+      const open = typeof force === 'boolean' ? force : !panel.classList.contains('open');
+      if (open) renderAiHistoryList();
+      panel.classList.toggle('open', open);
+      btn.classList.toggle('active', open);
+    }
+
+    function renderAiHistoryList() {
+      const panel = document.getElementById('aiHistoryPanel');
+      if (!aiSessions.length) {
+        panel.innerHTML = '<div style="font-size:0.82rem;color:var(--text-muted);text-align:center;padding:8px;">Aún no hay conversaciones guardadas.</div>';
+        return;
+      }
+      panel.innerHTML = aiSessions.map(s => {
+        const isAct = s.id === activeSessionId;
+        const count = Math.floor(s.messages.length / 2) || s.messages.length;
+        return `<div class="ai-hist-item ${isAct ? 'active' : ''}" onclick="loadAiSession('${s.id}')">
+          <div style="min-width:0;flex:1;">
+            <div class="ai-hist-title">${escapeHtml(s.title)}</div>
+            <div class="ai-hist-meta">${s.updatedAt} · ${count} msg</div>
+          </div>
+          <button class="audio-btn" style="padding:3px 7px;" onclick="event.stopPropagation();deleteAiSession('${s.id}')" title="Borrar">🗑</button>
+        </div>`;
+      }).join('');
+    }
+
+    function loadAiSession(id) {
+      const sess = aiSessions.find(s => s.id === id);
+      if (!sess) return;
+      activeSessionId = sess.id;
+      saveAiSessions();
+      aiHistory = sess.messages.map(m => ({ role: m.role, parts: [{ text: m.text }] }));
+      aiChatList.innerHTML = '';
+      sess.messages.forEach(m => appendAiMsg(m.role === 'user' ? 'user' : 'bot', m.text));
+      toggleAiHistoryPanel(false);
+    }
+
+    function deleteAiSession(id) {
+      aiSessions = aiSessions.filter(s => s.id !== id);
+      if (activeSessionId === id) {
+        activeSessionId = '';
+        newAiChat();
+      } else {
+        saveAiSessions();
+      }
+      renderAiHistoryList();
+    }
+
+    function newAiChat() {
+      activeSessionId = 's_' + Date.now();
       aiHistory = [];
-      aiChatList.innerHTML = '<div class="ai-msg bot">Chat reiniciado. Pregúntame cualquier duda o pídeme un problema tipo del Tema 5.</div>';
+      aiChatList.innerHTML = '<div class="ai-msg bot">Nueva conversación lista. Pregúntame cualquier duda o pídeme un problema tipo del Tema 5.</div>';
+      toggleAiHistoryPanel(false);
+    }
+
+    function syncCurrentSession(userText, modelText) {
+      if (!activeSessionId) activeSessionId = 's_' + Date.now();
+      let sess = aiSessions.find(s => s.id === activeSessionId);
+      const now = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+      if (!sess) {
+        const title = userText.length > 44 ? userText.slice(0, 44) + '…' : userText;
+        sess = { id: activeSessionId, title, updatedAt: now, messages: [] };
+        aiSessions.unshift(sess);
+      }
+      sess.updatedAt = now;
+      sess.messages.push({ role: 'user', text: userText });
+      sess.messages.push({ role: 'model', text: modelText });
+      if (aiSessions.length > 25) aiSessions = aiSessions.slice(0, 25);
+      saveAiSessions();
     }
 
     function initGeminiUI() {
@@ -2553,6 +2684,9 @@ Cita siempre los apartados y ecuaciones correspondientes.`;
         document.getElementById('aiKeyBox').classList.add('hidden');
       } else {
         geminiKeyStatus.textContent = 'Sin clave guardada. Obtén una gratis en Google AI Studio.';
+      }
+      if (activeSessionId && aiSessions.some(s => s.id === activeSessionId)) {
+        loadAiSession(activeSessionId);
       }
     }
 
@@ -2648,6 +2782,7 @@ Cita siempre los apartados y ecuaciones correspondientes.`;
         const parts = data?.candidates?.[0]?.content?.parts || [];
         const reply = parts.map(p => p.text || '').join('\n').trim() || 'No se recibió respuesta.';
         aiHistory.push({ role: 'model', parts: [{ text: reply }] });
+        syncCurrentSession(q, reply);
         loadingDiv.innerHTML = formatAiText(reply);
         renderKaTeX(loadingDiv);
         aiChatList.scrollTop = aiChatList.scrollHeight;
