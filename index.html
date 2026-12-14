@@ -704,7 +704,7 @@
       border-top: 1px solid var(--border);
       z-index: 50;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
     }
     .nav-btn {
       background: transparent;
@@ -715,18 +715,90 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
-      padding: 6px 4px;
+      padding: 6px 2px;
     }
     .nav-btn .nav-ico {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       line-height: 1;
     }
     .nav-btn.active {
       color: var(--amber);
+    }
+
+    /* Tutor IA */
+    .ai-key-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .ai-input {
+      flex: 1;
+      min-width: 0;
+      background: #12151e;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    .ai-input:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+    .ai-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .ai-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .ai-chat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+      max-height: 52vh;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .ai-msg {
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+    .ai-msg.user {
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      align-self: flex-end;
+      max-width: 88%;
+    }
+    .ai-msg.bot {
+      background: #131620;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      align-self: flex-start;
+      max-width: 100%;
+    }
+    .ai-input-row {
+      display: flex;
+      gap: 8px;
     }
   </style>
 </head>
@@ -1136,6 +1208,40 @@
       </div>
       <div id="quizContainer"></div>
     </section>
+
+    <!-- ==================== TAB 5: TUTOR IA (GEMINI) ==================== -->
+    <section id="tab-ia" class="tab-panel">
+      <div class="card card-pad">
+        <div style="font-weight:700; font-size:1rem; margin-bottom:4px;">🤖 Tutor IA de Tema 5 (Gemini API gratuita)</div>
+        <div style="font-size:0.84rem; color:var(--text-muted);">
+          Pega tu clave gratuita de <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--cyan);">Google AI Studio</a>. Se guarda <strong>solo en tu móvil</strong> (<code>localStorage</code>), nunca en GitHub.
+        </div>
+        <div class="ai-key-row">
+          <input type="password" id="geminiKeyInput" class="ai-input" placeholder="AIza..." autocomplete="off" />
+          <button class="btn btn-cyan" id="btnSaveGeminiKey">Guardar</button>
+        </div>
+        <div id="geminiKeyStatus" style="font-size:0.78rem; color:var(--text-muted); margin-top:6px;"></div>
+      </div>
+
+      <div class="ai-chips">
+        <button class="ai-chip" onclick="askPreset('¿Por qué no existe el modo TEM en una guía hueca?')">¿Por qué no hay TEM?</button>
+        <button class="ai-chip" onclick="askPreset('Explica el modo TE10 como suma de ondas en zig-zag')">Zig-zag del TE₁₀</button>
+        <button class="ai-chip" onclick="askPreset('¿Qué ventaja tienen los modos TE0m en guía circular?')">Ventaja TE₀ₘ circular</button>
+        <button class="ai-chip" onclick="askPreset('¿Cuándo es mínima la atenuación en modos TM y qué pasa con alfa_d?')">Mínimo de α_c y α_d</button>
+      </div>
+
+      <div class="card card-pad">
+        <div class="ai-chat-list" id="aiChatList">
+          <div class="ai-msg bot">
+            Hola, soy tu profesor virtual de <strong>Ondas Electromagnéticas (Tema 5)</strong>. Pregúntame cualquier duda de teoría o ejercicios y te responderé usando el temario oficial y la notación $k = \beta - j\alpha$.
+          </div>
+        </div>
+        <div class="ai-input-row">
+          <input type="text" id="aiQuestionInput" class="ai-input" placeholder="Escribe tu duda del Tema 5..." />
+          <button class="btn btn-amber" id="btnAiSend">Enviar</button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Floating Audio Bar -->
@@ -1171,6 +1277,10 @@
     <button class="nav-btn" data-tab="test">
       <span class="nav-ico">⚡</span>
       <span>Test</span>
+    </button>
+    <button class="nav-btn" data-tab="ia">
+      <span class="nav-ico">🤖</span>
+      <span>Tutor IA</span>
     </button>
   </nav>
 
@@ -2145,6 +2255,131 @@
       renderQuiz();
     }
 
+    // ==================== TUTOR IA (GEMINI API GRATUITA) ====================
+    const GEMINI_KEY_STORAGE = 'tema5_gemini_api_key';
+    const SYSTEM_PROMPT_TEMA5 = `Eres un profesor universitario experto en Electromagnetismo II (Propagación Guiada: Guías de Ondas).
+Responde siempre en español claro, didáctico y conciso (pensado para leer en móvil).
+Usa LaTeX con $...$ para fórmulas en línea y $$...$$ para fórmulas centradas.
+RESPETA OBLIGATORIAMENTE esta notación:
+- Número de onda complejo: $k = \\beta - j\\alpha$ (propagación $+z$ como $e^{-jkz} = e^{-\\alpha z}e^{-j\\beta z}$).
+- Constante de propagación de la guía: $\\gamma_g = \\alpha_g + j\\beta_g = \\sqrt{k_c^2 - k^2}$.
+- Coeficiente de reflexión complejo: $\\hat{\\rho}$.
+- Número de onda de corte: $k_c$, frecuencia de corte $f_c = k_c/(2\\pi\\sqrt{\\mu\\varepsilon})$.
+
+Basa tus respuestas en el temario oficial del Tema 5:
+- 5.1 Modos TE/TM: Imposibilidad de TEM en guía hueca (Laplace, equipotencial). Problema de autovalores $[\\nabla_t^2 + k_c^2]\\hat{e}_z=0$. Contorno: $\\partial\\hat{H}_z/\\partial n=0$ (TE), $\\hat{E}_z=0$ (TM). Dispersión: $1/\\lambda_g^2 = 1/\\lambda^2 - 1/\\lambda_c^2$, $v_p \\cdot v_g = v^2$, diagrama $\\omega-\\beta_g$, $Z_{TE}=\\eta/\\sqrt{1-(f_c/f)^2}$, $Z_{TM}=\\eta\\sqrt{1-(f_c/f)^2}$.
+- 5.2 Guía Rectangular ($a>b$): $k_{c,mn}=\\sqrt{(m\\pi/a)^2+(n\\pi/b)^2}$. TM exige $m,n\\ge 1$; TE permite $m=0$ o $n=0$ (no ambos). Degeneración $TE_{mn}/TM_{mn}$. Dominante $TE_{10}$ ($f_{c,10}=v/(2a)$), descomposición en 2 ondas TEM en zig-zag ($v_g=v\\cos\\theta$, $v_p=v/\\cos\\theta$). Banda monomodo óptima $a=2b$. Bandas S, J, X (WR-90: 2.286x1.016 cm), P, K, R.
+- 5.3 Guía Circular: Cilíndricas $(r,\\varphi,z)$, descarte de $N_n$ (singular en $r=0$), funciones de Bessel $J_n(k_c r)$. TM: $J_n(p_{nm})=0$; TE: $J'_n(p'_{nm})=0$. Dominante $TE_{11}$ ($1.841$), luego $TM_{01}$ ($2.405$), $TE_{21}$ ($3.054$), $TE_{01}=TM_{11}$ ($3.832$). Modos $TE_{0m}$: sin $H_\\varphi$, corrientes circulares, pérdidas $\\alpha_c$ decrecientes con $f$.
+- 5.4 Potencia y Atenuación: $\\langle P_{TE}\\rangle = \\frac{1}{2}Z_{TE}(\\beta_g^2/k_c^4)\\int |H_z|^2 dS$, $\\langle P_{10}\\rangle = |E_0|^2 ab/(4Z_{TE,10})$. Energías $\\langle W'_E\\rangle = \\langle W'_H\\rangle$ en propagación y $\\langle P\\rangle = \\langle W'\\rangle v_g$. Método perturbativo para $\\alpha_c$ con $\\delta=\\sqrt{2/(\\omega\\mu_0\\sigma)}$, mínimo TM en $\\omega=\\sqrt{3}\\omega_c$. Dieléctrico disipativo $\\varepsilon=\\varepsilon'-j\\varepsilon''$, $\\alpha_d = \\frac{\\beta_g^2+k_c^2}{2\\beta_g}\\tan\\delta$. Potencia $P(z)=P_0 e^{-2\\alpha_g z}$, carga $P_{inc}(1-|\\hat{\\rho}|^2)$, ruptura dieléctrica.
+Cita siempre el apartado (5.1, 5.2, 5.3 o 5.4) relacionado.`;
+
+    let aiHistory = [];
+    const geminiKeyInput = document.getElementById('geminiKeyInput');
+    const geminiKeyStatus = document.getElementById('geminiKeyStatus');
+    const aiChatList = document.getElementById('aiChatList');
+    const aiQuestionInput = document.getElementById('aiQuestionInput');
+
+    function initGeminiUI() {
+      const saved = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
+      if (saved) {
+        geminiKeyInput.value = saved;
+        geminiKeyStatus.textContent = 'Clave guardada en este navegador ✓';
+        geminiKeyStatus.style.color = 'var(--green)';
+      } else {
+        geminiKeyStatus.textContent = 'Sin clave guardada. Obtén una gratis en Google AI Studio.';
+      }
+    }
+
+    document.getElementById('btnSaveGeminiKey').addEventListener('click', () => {
+      const val = geminiKeyInput.value.trim();
+      if (!val) {
+        localStorage.removeItem(GEMINI_KEY_STORAGE);
+        geminiKeyStatus.textContent = 'Clave eliminada.';
+        geminiKeyStatus.style.color = 'var(--text-muted)';
+        return;
+      }
+      localStorage.setItem(GEMINI_KEY_STORAGE, val);
+      geminiKeyStatus.textContent = 'Clave guardada en localStorage ✓';
+      geminiKeyStatus.style.color = 'var(--green)';
+    });
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function formatAiText(raw) {
+      let safe = escapeHtml(raw);
+      safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      safe = safe.replace(/\n/g, '<br>');
+      return safe;
+    }
+
+    function appendAiMsg(role, text, isRawHtml = false) {
+      const div = document.createElement('div');
+      div.className = 'ai-msg ' + role;
+      div.innerHTML = isRawHtml ? text : formatAiText(text);
+      aiChatList.appendChild(div);
+      renderKaTeX(div);
+      aiChatList.scrollTop = aiChatList.scrollHeight;
+      return div;
+    }
+
+    function askPreset(q) {
+      aiQuestionInput.value = q;
+      sendAiQuestion();
+    }
+
+    async function sendAiQuestion() {
+      const q = aiQuestionInput.value.trim();
+      if (!q) return;
+      const key = (localStorage.getItem(GEMINI_KEY_STORAGE) || geminiKeyInput.value || '').trim();
+      if (!key) {
+        appendAiMsg('bot', 'Primero introduce y guarda tu API key gratuita de Google AI Studio arriba.');
+        return;
+      }
+
+      aiQuestionInput.value = '';
+      appendAiMsg('user', q);
+      const loadingDiv = appendAiMsg('bot', 'Pensando con el temario del Tema 5...');
+
+      aiHistory.push({ role: 'user', parts: [{ text: q }] });
+      const recentHistory = aiHistory.slice(-8);
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: SYSTEM_PROMPT_TEMA5 }] },
+              contents: recentHistory
+            })
+          }
+        );
+        const data = await res.json();
+        if (!res.ok) {
+          const msg = data?.error?.message || `Error HTTP ${res.status}`;
+          loadingDiv.innerHTML = `<span style="color:var(--red);">Error de API: ${escapeHtml(msg)}</span>`;
+          aiHistory.pop();
+          return;
+        }
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'No se recibió respuesta.';
+        aiHistory.push({ role: 'model', parts: [{ text: reply }] });
+        loadingDiv.innerHTML = formatAiText(reply);
+        renderKaTeX(loadingDiv);
+        aiChatList.scrollTop = aiChatList.scrollHeight;
+      } catch (err) {
+        loadingDiv.innerHTML = `<span style="color:var(--red);">Error de conexión: ${escapeHtml(err.message)}</span>`;
+        aiHistory.pop();
+      }
+    }
+
+    document.getElementById('btnAiSend').addEventListener('click', sendAiQuestion);
+    aiQuestionInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter') sendAiQuestion();
+    });
+
     // ==================== INIT ====================
     window.addEventListener('DOMContentLoaded', () => {
       updateProgressUI();
@@ -2152,6 +2387,7 @@
       renderQuiz();
       updateRectSim();
       updateCircSim();
+      initGeminiUI();
       requestAnimationFrame(animateLongitudinal);
     });
 
