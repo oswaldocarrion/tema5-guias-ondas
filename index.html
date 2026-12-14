@@ -750,11 +750,14 @@
       display: flex;
       flex-direction: column;
       transform: translateX(100%);
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease, width 0.22s ease;
       box-shadow: -8px 0 32px rgba(0, 0, 0, 0.5);
     }
     .ai-drawer.open {
       transform: translateX(0);
+    }
+    .ai-drawer.expanded {
+      width: min(960px, 98vw);
     }
     @media (min-width: 960px) {
       .ai-backdrop.open { display: none; }
@@ -764,6 +767,13 @@
       body.ai-open .audio-bar,
       body.ai-open .bottom-nav {
         right: 460px;
+      }
+      body.ai-open.ai-expanded {
+        padding-right: min(960px, 98vw);
+      }
+      body.ai-open.ai-expanded .audio-bar,
+      body.ai-open.ai-expanded .bottom-nav {
+        right: min(960px, 98vw);
       }
     }
     .ai-drawer-header {
@@ -814,12 +824,15 @@
     }
     .ai-chips {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      overflow-x: auto;
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+      padding-bottom: 2px;
       flex-shrink: 0;
     }
     .ai-chip {
+      flex-shrink: 0;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--cyan);
@@ -1366,6 +1379,7 @@
     <div class="ai-drawer-header">
       <div style="font-weight:700; font-size:0.98rem;">🤖 Tutor IA · Tema 5</div>
       <div style="display:flex; gap:6px; align-items:center;">
+        <button class="audio-btn" id="btnAiExpand" onclick="toggleAiExpand()" title="Expandir / Contraer">⤢</button>
         <button class="audio-btn" onclick="toggleKeyBox()" title="Configurar API Key">🔑 Key</button>
         <button class="audio-btn" onclick="clearAiChat()" title="Limpiar chat">Limpiar</button>
         <button class="audio-btn primary" onclick="toggleAiDrawer(false)" title="Cerrar">✕</button>
@@ -2512,6 +2526,15 @@ Cita siempre los apartados y ecuaciones correspondientes.`;
       document.body.classList.toggle('ai-open', open);
     }
 
+    function toggleAiExpand() {
+      const drawer = document.getElementById('aiDrawer');
+      const btn = document.getElementById('btnAiExpand');
+      const expanded = drawer.classList.toggle('expanded');
+      document.body.classList.toggle('ai-expanded', expanded);
+      btn.textContent = expanded ? '⤡' : '⤢';
+      btn.classList.toggle('active', expanded);
+    }
+
     function toggleKeyBox() {
       document.getElementById('aiKeyBox').classList.toggle('hidden');
     }
@@ -2544,6 +2567,7 @@ Cita siempre los apartados y ecuaciones correspondientes.`;
       localStorage.setItem(GEMINI_KEY_STORAGE, val);
       geminiKeyStatus.textContent = 'Clave guardada en localStorage ✓';
       geminiKeyStatus.style.color = 'var(--green)';
+      document.getElementById('aiKeyBox').classList.add('hidden');
     });
 
     function escapeHtml(str) {
@@ -2559,6 +2583,7 @@ Cita siempre los apartados y ecuaciones correspondientes.`;
       });
       text = escapeHtml(text);
       text = text.replace(/^#{1,4}\s+(.+)$/gm, '<div style="font-weight:700;color:var(--cyan);margin:10px 0 4px;font-size:0.98rem;">$1</div>');
+      text = text.replace(/^---+$/gm, '<hr style="border:none;border-top:1px solid var(--border);margin:10px 0;">');
       text = text.replace(/^\s*[-*]\s+(.+)$/gm, '<div style="padding-left:14px;margin:3px 0;">• $1</div>');
       text = text.replace(/^\s*(\d+\.)\s+(.+)$/gm, '<div style="padding-left:10px;margin:4px 0;"><strong>$1</strong> $2</div>');
       text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
