@@ -827,9 +827,13 @@
       <div class="note-box">
         <strong>Temario oficial (Electromagnetismo II — UNED, Tema 7 / Tema 5):</strong> Propagación guiada: Guías de ondas. Convención de notación: $k = \beta - j\alpha$ (propagación $+z$ como $e^{-jkz} = e^{-\alpha z}e^{-j\beta z}$), $\gamma_g = \alpha_g + j\beta_g$, $k_c$ y $\hat{\rho} = |\hat{\rho}|e^{j\theta_L}$.
       </div>
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <button class="btn btn-cyan" style="flex:1;" onclick="document.querySelectorAll('#tab-teoria .card').forEach(c=>c.classList.add('open'))">Expandir todo</button>
+        <button class="btn" style="flex:1;" onclick="document.querySelectorAll('#tab-teoria .card').forEach(c=>c.classList.remove('open'))">Colapsar todo</button>
+      </div>
 
       <!-- RESUMEN E INTRODUCCIÓN -->
-      <article class="card">
+      <article class="card open">
         <button class="section-header" type="button">
           <div class="section-header-left">
             <span class="sec-num">Intro</span>
@@ -921,7 +925,7 @@
       </article>
 
       <!-- 5.2 / APARTADO 2 -->
-      <article class="card" data-section="5.2">
+      <article class="card open" data-section="5.2">
         <button class="section-header" type="button">
           <div class="section-header-left">
             <span class="sec-num">2 (5.2)</span>
@@ -988,7 +992,7 @@
       </article>
 
       <!-- 5.3 / APARTADO 3 -->
-      <article class="card" data-section="5.3">
+      <article class="card open" data-section="5.3">
         <button class="section-header" type="button">
           <div class="section-header-left">
             <span class="sec-num">3 (5.3)</span>
@@ -1057,7 +1061,7 @@
       </article>
 
       <!-- 5.4 / APARTADO 4 -->
-      <article class="card" data-section="5.4">
+      <article class="card open" data-section="5.4">
         <button class="section-header" type="button">
           <div class="section-header-left">
             <span class="sec-num">4 (5.4)</span>
@@ -1101,17 +1105,20 @@
             $$\alpha_c^{TE_{10}} = \frac{(2\omega\varepsilon/\sigma)^{1/2}}{2b\left[1 - (\omega_c/\omega)^2\right]^{1/2}}\left[1 + \frac{2b}{a}\left(\frac{\omega_c}{\omega}\right)^2\right] \quad (7.49)$$
           </div>
           <p>
-            Para cobre ($\sigma = 5{,}8\times 10^7\ (\Omega\text{m})^{-1}$) en banda X, $\alpha_c \approx 0{,}1\text{ dB/m}$. En general, para modos TM $\alpha_c = C\frac{(\omega/\omega_c)^{3/2}}{[(\omega/\omega_c)^2-1]^{1/2}}$ (mínimo en $\omega/\omega_c = \sqrt{3}$); para modos TE $\alpha_c = \frac{C_z(\omega/\omega_c)^{-1/2} + C_t(\omega/\omega_c)^{3/2}}{[(\omega/\omega_c)^2-1]^{1/2}}$ (si $H_t=0$ en paredes, como en $TE_{0m}$ circular, solo queda $C_z$ y $\alpha_c$ decrece monótonamente con $\omega$).
+            Para cobre ($\sigma = 5{,}8\times 10^7\ (\Omega\text{m})^{-1}$) en banda X, $\alpha_c \approx 0{,}1\text{ dB/m}$ (siendo los factores reales muy dependientes del estado superficial). La aproximación plana de pared exige que $\delta$ sea mucho menor que las distancias donde $H$ cambia apreciablemente; en guía rectangular, aunque hay esquinas, $\vec{H}$ es nulo en ellas y (7.48) sigue siendo válida. En general, para modos TM $\alpha_c = C\frac{(\omega/\omega_c)^{3/2}}{[(\omega/\omega_c)^2-1]^{1/2}}$ (mínimo en $\omega/\omega_c = \sqrt{3}$); para modos TE $\alpha_c = \frac{C_z(\omega/\omega_c)^{-1/2} + C_t(\omega/\omega_c)^{3/2}}{[(\omega/\omega_c)^2-1]^{1/2}}$ (si $H_t=0$ en paredes, como en $TE_{0m}$ circular, solo queda $C_z$ y $\alpha_c$ decrece monótonamente con $\omega$).
           </p>
 
           <p class="audio-para" data-audio-sec="5.4" data-audio-idx="2">
-            <strong>Por conductancia del dieléctrico ($\alpha_d$):</strong> Con permitividad compleja $\varepsilon = \varepsilon' - j\varepsilon''$ y tangente de pérdidas $\tan\delta = \varepsilon''/\varepsilon'$, la relación de dispersión $\omega^2\mu_o(\varepsilon'-j\varepsilon'') = k^2 + k_c^2$ con $k = \beta_g - j\alpha_d$ conduce (para $\alpha_d$ pequeña) a $\omega^2\mu_o\varepsilon' = \beta_g^2 + k_c^2$ y:
+            <strong>Por conductancia del dieléctrico ($\alpha_d$):</strong> Con permitividad compleja $\varepsilon = \varepsilon' - j\varepsilon''$ ($\varepsilon'_r = \varepsilon'/\varepsilon_o$) y tangente de pérdidas $\tan\delta = \varepsilon''/\varepsilon'$, la relación de dispersión $\omega^2\mu_o(\varepsilon'-j\varepsilon'') = k^2 + k_c^2$ con $k = \beta_g - j\alpha_d$ conduce (despreciando $\alpha_d^2$ para pérdidas pequeñas) a $\omega^2\mu_o\varepsilon' = \beta_g^2 + k_c^2$ (la longitud de onda prácticamente no varía) y:
           </p>
           <div class="formula-box amber">
             <span class="formula-label">Atenuación dieléctrica, potencia total y ruptura dieléctrica</span>
             $$\alpha_d = \frac{\omega^2\mu_o\varepsilon''}{2\beta_g} = \frac{\beta_g^2 + k_c^2}{2\beta_g}\tan\delta, \qquad P(z) = P_0 e^{-2(\alpha_c+\alpha_d)z}, \qquad \text{N}_{dB} = 8{,}69\,\text{N}_{neper}$$
             $$P_{\text{carga}} = P_{\text{inc}}\big(1 - |\hat{\rho}|^2\big), \qquad P_{\max} = \frac{E_{\text{ruptura}}^2 \, a \, b}{4 \, Z_{TE,10}}$$
           </div>
+          <p>
+            De la expresión de $\alpha_d$ se deduce su variación con la frecuencia: es muy elevada cerca de $f_c$, disminuye al aumentar la frecuencia hasta alcanzar un mínimo, y luego crece proporcionalmente a la frecuencia.
+          </p>
           <p style="font-size:0.88rem; color:var(--cyan);"><em>Nota: Consulta los <strong>Ejercicios de autoevaluación 7.3, 7.4, 7.5 y 7.6</strong> en la pestaña <strong>Ejercicios</strong>.</em></p>
         </div>
       </article>
