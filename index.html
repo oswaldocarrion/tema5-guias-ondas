@@ -842,19 +842,22 @@
           <div class="sec-meta"><span class="chevron">▼</span></div>
         </button>
         <div class="section-body">
-          <h3>Objetivos generales y específicos</h3>
-          <p>Estudiar los modos de propagación de alto orden, TE y TM en guías de ondas rectangulares y cilíndricas:</p>
+          <h3>Resumen · Objetivos generales</h3>
+          <p>Estudiar los modos de propagación de alto orden, TE y TM en guías de ondas rectangulares y cilíndricas. Estudiar las características más importantes de las cavidades resonantes.</p>
+
+          <h3>Objetivos específicos</h3>
           <ul>
             <li>Caracterización de los modos de transmisión TE y TM.</li>
             <li>Análisis de la propagación en una guía rectangular.</li>
             <li>Análisis de la propagación en una guía cilíndrica.</li>
             <li>Estudio de la transmisión y de la atenuación de potencia en una guía de ondas.</li>
+            <li>Análisis de una cavidad resonante rectangular (si entra en tu programa).</li>
           </ul>
-          <p><strong>Requisitos previos:</strong> Manejar los conceptos de campo vectorial y escalar, campo eléctrico y campo magnético. Dominar el cálculo vectorial integral y diferencial y la notación fasorial.</p>
+          <p><strong>Requisitos previos:</strong> Manejar los conceptos de campo vectorial y escalar, campo eléctrico, campo magnético. Dominar el cálculo vectorial integral y diferencial. Notación fasorial.</p>
 
           <h3>Introducción</h3>
           <p>
-            El propósito de este tema es estudiar las soluciones al problema de propagación en los sistemas de transmisión de alto orden, las guías de ondas. En el rango del espectro visible, la señal viaja a lo largo de una fibra óptica en zig-zag aprovechando el fenómeno de reflexión total interna en la frontera de la fibra. En la guía de ondas el mecanismo de propagación es el mismo: la reflexión interna que tiene lugar en las paredes metálicas de la misma y cuyo resultado es una propagación exitosa a lo largo del tubo que constituye la guía. Veremos que en estos sistemas pueden propagarse los modos de orden alto TE y TM (no existe TEM en guía hueca de un solo conductor, pues al ser equipotencial la pared metálica, $\nabla_t^2 \Phi = 0$ obliga a $\vec{E}_t = 0$). Inicialmente nos centraremos en guías sin pérdidas, considerando en la última parte las modificaciones necesarias cuando las paredes no son conductores perfectos o el medio dieléctrico no es perfecto.
+            El propósito de este tema es estudiar las soluciones al problema de propagación en los sistemas de transmisión de alto orden, las guías de ondas. En el rango del espectro visible, la señal viaja a lo largo de una fibra óptica en zig-zag aprovechando el fenómeno de reflexión total interna en la frontera de la fibra. En la guía de ondas el mecanismo de propagación es el mismo, la reflexión interna que tiene lugar en las paredes metálicas de la misma y cuyo resultado es una propagación exitosa a lo largo del tubo que constituye la guía. Veremos que en estos sistemas pueden propagarse los modos de orden alto TE y TM definidos en el tema anterior. Inicialmente nos centraremos en guías sin pérdidas, considerando en la última parte del tema las modificaciones necesarias cuando las paredes que conforman el sistema no son conductores perfectos o el medio con que se rellena la guía no es un dieléctrico perfecto.
           </p>
         </div>
       </article>
@@ -878,48 +881,69 @@
           </div>
 
           <p class="audio-para" data-audio-sec="5.1" data-audio-idx="0">
-            La componente longitudinal del campo eléctrico de una señal propagante en una guía de ondas según el eje $Z$, supuesto el medio que llena la guía sin pérdidas, es de la forma $\widehat{E}_z(x,y,z) = \widehat{e}_z(x,y)e^{-j\beta_g z}$ (7.1), reduciéndose la ecuación de ondas a una ecuación bidimensional:
-            $$[\nabla_t^2 + k_c^2]\,\widehat{e}_z(x,y) = 0 \quad (7.2), \qquad k_c^2 = \omega^2\mu\varepsilon - \beta_g^2 \quad (7.3)$$
-            donde $k_c$ es el <strong>número de onda de corte</strong>. Análogamente, para la componente longitudinal del campo magnético: $\widehat{H}_z(x,y,z) = \widehat{h}_z(x,y)e^{-j\beta_g z}$ (7.4) y $[\nabla_t^2 + k_c^2]\,\widehat{h}_z(x,y) = 0$ (7.5). Cada ecuación junto con las condiciones de contorno constituye un <strong>problema de autovalores</strong> $k_{c,n}$ y autofunciones ($\widehat{e}_z^n$ o $\widehat{h}_z^n$), determinando la constante de propagación $\beta_g^2 = \omega^2\mu\varepsilon - k_{c,n}^2$.
-          </p>
-
-          <h3>1.1. Modo Transversal Eléctrico TE (modos H)</h3>
-          <p class="audio-para" data-audio-sec="5.1" data-audio-idx="1">
-            Estos modos se caracterizan porque la componente longitudinal del campo eléctrico es nula ($\widehat{E}_z = 0$). Imponiendo esta condición en las ecuaciones que ligan las componentes transversales con las longitudinales, los modos TE quedan resueltos en cuanto obtenemos $\widehat{H}_z$:
+            Recordando los resultados genéricos obtenidos en el tema anterior, la componente longitudinal del campo eléctrico de una señal propagante en una guía de ondas según el eje $Z$, supuesto el medio que llena la guía sin pérdidas, es de la forma:
           </p>
           <div class="formula-box">
-            <span class="formula-label">Ecuaciones (7.6), (7.7) y (7.8) — Modos TE</span>
-            $$\widehat{\mathbf{H}}_t = -\frac{j\beta_g}{k_c^2}\nabla_t \widehat{H}_z, \qquad \widehat{\mathbf{E}}_t = -\left(\frac{\mu}{\varepsilon}\right)^{1/2}\frac{k}{\beta_g}\,\mathbf{u}_z \times \widehat{\mathbf{H}}_t \qquad (7.6)$$
-            $$Z_{TE} = \frac{\widehat{E}_t}{\widehat{H}_t} = \left(\frac{\mu}{\varepsilon}\right)^{1/2}\frac{k}{\beta_g} = \frac{\eta}{\sqrt{1 - (f_c/f)^2}} \qquad (7.7)$$
-            $$\widehat{\mathbf{H}}_t = -\frac{j\beta_g}{k_c^2}\left(\frac{\partial \widehat{H}_z}{\partial n}\mathbf{u}_n + \frac{\partial \widehat{H}_z}{\partial l}\mathbf{u}_l\right) \implies \left.\frac{\partial \widehat{H}_z}{\partial n}\right|_{\text{pared}} = 0 \qquad (7.8)$$
+            $$\widehat{E}_z(x,y,z) = \widehat{e}_z(x,y)e^{-j\beta z} \qquad (7.1)$$
+          </div>
+          <p>Y la ecuación de ondas se reduce a una ecuación de dos dimensiones que, para el campo eléctrico, viene dada por:</p>
+          <div class="formula-box">
+            $$[\nabla_t^2 + k_c^2]\,\widehat{e}_z(x,y) = 0 \qquad (7.2)$$
+          </div>
+          <p>donde $k_c$, denominado <strong>número de onda de corte</strong> por razones que más adelante serán evidentes, verifica la siguiente relación de dispersión:</p>
+          <div class="formula-box">
+            $$k_c^2 = \omega^2\mu\varepsilon - \beta^2 \qquad (7.3)$$
+          </div>
+          <p>Análogamente, la componente longitudinal del campo magnético viene dada por $\widehat{H}_z(x,y,z) = \widehat{h}_z(x,y)e^{-j\beta z}$ (7.4), por lo que la ecuación de ondas se reduce a una ecuación de dos dimensiones que para el campo magnético viene dada por $[\nabla_t^2 + k_c^2]\,\widehat{h}_z(x,y) = 0$ (7.5).</p>
+          <p>
+            Cada una de estas ecuaciones de ondas junto con las condiciones de contorno de nuestro sistema, constituyen un problema de autovalores. La presencia de contornos (los conductores que constituyen la línea de transmisión) da lugar a una discretización del espectro de autovalores $k_{c,n}$ y las autofunciones correspondientes son las distribuciones de campo para la componente longitudinal ($\widehat{e}_z^n$ o $\widehat{h}_z^n$) asociadas a cada autovalor. Los posibles valores de $k_c$ vendrán determinados por la geometría del sistema de transmisión (guía rectangular, cilíndrica, etc.). La obtención de los autovalores permite calcular a su vez la constante de propagación correspondiente a cada modo a través de la relación de dispersión dada por (7.3):
+            $$\beta^2 = \omega^2\mu\varepsilon - k_{c,n}^2$$
+            No podemos obtener expresiones concretas para las distribuciones de campo electromagnético de los diversos modos sin antes especificar la geometría del sistema de transmisión. Sin embargo, sí podemos encontrar algunas propiedades de índole general para los diferentes tipos de modos. A continuación vamos a particularizar las expresiones generales de los campos obtenidas en el tema anterior para los modos TE y TM.
+          </p>
+
+          <h3>1.1. Modo Transversal Eléctrico TE</h3>
+          <p class="audio-para" data-audio-sec="5.1" data-audio-idx="1">
+            Estos modos se caracterizan porque la componente longitudinal del campo eléctrico es nula ($\widehat{E}_z = 0$). También se denominan <strong>modos H</strong>. Si imponemos esta condición en las ecuaciones (6.11) y (6.12) que ligan las componentes transversales con las longitudinales, obtenemos:
+          </p>
+          <div class="formula-box">
+            $$\widehat{\mathbf{H}}_t = -\frac{j\beta}{k_c^2}\nabla_t\widehat{H}_z, \qquad \widehat{\mathbf{E}}_t = -\left(\frac{\mu}{\varepsilon}\right)^{1/2}\frac{k}{\beta}\,\mathbf{u}_z \times \widehat{\mathbf{H}}_t \qquad (7.6)$$
           </div>
           <p>
-            Las componentes transversales $\widehat{\mathbf{E}}_t$ y $\widehat{\mathbf{H}}_t$ son siempre perpendiculares entre sí y forman con $\mathbf{u}_z$ un triedro directo. La condición (7.8) asegura que $\vec{H}$ es tangencial y $\vec{E}$ es perpendicular al contorno metálico.
-          </p>
-
-          <h3>1.2. Modo Transversal Magnético TM (modos E)</h3>
-          <p class="audio-para" data-audio-sec="5.1" data-audio-idx="2">
-            Se caracterizan porque la componente longitudinal del campo magnético es nula ($\widehat{H}_z = 0$). La determinación completa del campo se efectúa en términos de $\widehat{E}_z$, que debe verificar la condición de contorno $\widehat{E}_z = 0$ sobre las paredes metálicas:
+            De esta forma, los modos TE estarán resueltos en cuanto obtengamos la componente $H_z$ ya que a partir de dicha componente y mediante las expresiones (7.6) podemos obtener primero la componente transversal del campo magnético $\widehat{\mathbf{H}}_t$ y a partir de ésta, la componente transversal del campo eléctrico $\widehat{\mathbf{E}}_t$.
+            Además, de las expresiones (7.6) se deduce que las componentes transversales de los campos eléctrico y magnético son siempre perpendiculares entre sí y forman con $\mathbf{u}_z$ un triedro directo tal como corresponde al sentido de propagación de la energía. Las amplitudes de los campos transversales están relacionadas entre sí por la <strong>impedancia de onda TE</strong>:
           </p>
           <div class="formula-box">
-            <span class="formula-label">Ecuaciones (7.9), (7.10) y (7.11) — Modos TM</span>
-            $$\widehat{\mathbf{E}}_t = -\frac{j\beta_g}{k_c^2}\nabla_t \widehat{E}_z, \qquad \widehat{\mathbf{H}}_t = -\frac{j\omega\varepsilon}{k_c^2}\mathbf{u}_z \times \nabla_t \widehat{E}_z = \left(\frac{\varepsilon}{\mu}\right)^{1/2}\frac{k}{\beta_g}\,\mathbf{u}_z \times \widehat{\mathbf{E}}_t \qquad (7.9)$$
-            $$Z_{TM} = \frac{\widehat{E}_t}{\widehat{H}_t} = \left(\frac{\mu}{\varepsilon}\right)^{1/2}\frac{\beta_g}{k} = \eta\sqrt{1 - (f_c/f)^2} \qquad (7.10)$$
-            $$\left.\widehat{E}_z\right|_{\text{pared}} = 0 \implies \widehat{\mathbf{E}}_t = -\frac{j\beta_g}{k_c^2}\frac{\partial \widehat{E}_z}{\partial n}\mathbf{u}_n \qquad (7.11)$$
+            $$Z_{TE} = \frac{\widehat{E}_t}{\widehat{H}_t} = \left(\frac{\mu}{\varepsilon}\right)^{1/2}\frac{k}{\beta} \qquad (7.7)$$
           </div>
+          <p>
+            Por otro lado, sabemos que en los contornos metálicos de la guía, el campo magnético ha de ser tangencial. Si consideramos una geometría genérica vemos que $\widehat{H}_z$ es de por sí tangencial al contorno metálico, por lo que la condición expuesta afectará básicamente a la componente transversal, $\widehat{\mathbf{H}}_t$:
+            $$\widehat{\mathbf{H}}_t = -\frac{j\beta}{k_c^2}\left(\frac{\partial \widehat{H}_z}{\partial n}\mathbf{u}_n + \frac{\partial \widehat{H}_z}{\partial l}\mathbf{u}_l\right) \implies \frac{\partial \widehat{H}_z}{\partial n} = 0 \qquad (7.8)$$
+            donde $\mathbf{u}_n$ indica la dirección normal al contorno y $\mathbf{u}_l$ la dirección sobre el contorno. De la relación entre el campo eléctrico y el campo magnético transversal, se verifica automáticamente que el campo eléctrico es perpendicular al contorno.
+          </p>
 
-          <h3>1.3. Relación de dispersión. Diagrama $\omega - \beta$</h3>
+          <h3>1.2. Modo Transversal Magnético TM</h3>
+          <p class="audio-para" data-audio-sec="5.1" data-audio-idx="2">
+            Estos modos se caracterizan porque la componente longitudinal del campo magnético es nula ($\widehat{H}_z = 0$). También se denominan <strong>modos E</strong>. Imponiendo esta condición en las ecuaciones (6.11) y (6.12), obtenemos:
+          </p>
+          <div class="formula-box">
+            $$\widehat{\mathbf{E}}_t = -\frac{j\beta}{k_c^2}\nabla_t\widehat{E}_z, \qquad \widehat{\mathbf{H}}_t = -\frac{j\omega\varepsilon}{k_c^2}\mathbf{u}_z \times \nabla_t\widehat{E}_z = \left(\frac{\varepsilon}{\mu}\right)^{1/2}\frac{k}{\beta}\,\mathbf{u}_z \times \widehat{\mathbf{E}}_t \qquad (7.9)$$
+            $$Z_{TM} = \frac{\widehat{E}_t}{\widehat{H}_t} = \left(\frac{\mu}{\varepsilon}\right)^{1/2}\frac{\beta}{k} \quad (7.10), \qquad\qquad \widehat{E}_z = 0 \quad (7.11)$$
+          </div>
+          <p>
+            sobre las paredes metálicas del sistema. Al imponer (7.11), $\partial \widehat{E}_z / \partial l = 0$, por lo que sobre el contorno resultará $\widehat{\mathbf{E}}_t = -\frac{j\beta}{k_c^2}\frac{\partial \widehat{E}_z}{\partial n}\mathbf{u}_n$, siendo por tanto perpendicular a la pared, y el campo magnético tangencial a la pared.
+          </p>
+
+          <h3>1.3. Relación de dispersión. Diagrama $\omega - \beta$ para los modos de transmisión</h3>
           <p class="audio-para" data-audio-sec="5.1" data-audio-idx="3">
-            Para un modo determinado, $\beta_g^2 = \omega^2\mu\varepsilon - k_c^2$ ($\gamma_g = \alpha_g + j\beta_g = \sqrt{k_c^2 - k^2}$). La <strong>frecuencia de corte</strong> viene determinada por $\beta_g = 0$:
+            Para un modo determinado, tendremos $\beta^2 = \omega^2\mu\varepsilon - k_c^2$, donde $\beta$ es la constante de propagación en la estructura y $k_c$ el autovalor correspondiente. Considerando que la propagación se efectúa en un sistema homogéneo y sin pérdidas, lo primero que observamos para modos TE y TM es la existencia de una <strong>frecuencia de corte</strong> determinada por la condición $\beta = 0$:
           </p>
           <div class="formula-box amber">
-            <span class="formula-label">Ecuaciones (7.12) a (7.17) — Dispersión, $\lambda_g$, $v_{ph}$ y $v_g$</span>
             $$\omega_c = \frac{1}{\sqrt{\mu\varepsilon}}k_c \quad (7.12), \qquad f_c = \frac{1}{2\pi\sqrt{\mu\varepsilon}}k_c \quad (7.13)$$
-            $$\beta_g = \frac{1}{v_{pho}}\sqrt{\omega^2 - \omega_c^2} = \frac{\omega}{v_{pho}}\sqrt{1 - \left(\frac{\omega_c}{\omega}\right)^2}, \qquad \lambda_g (\lambda') = \frac{2\pi}{\beta_g} \quad (7.14), \qquad \frac{1}{\lambda_g^2} = \frac{1}{\lambda^2} - \frac{1}{\lambda_c^2} \quad (7.15)$$
-            $$v_{ph} = \frac{\omega}{\beta_g} = \frac{v_{pho}}{\sqrt{1 - \left(\frac{\omega_c}{\omega}\right)^2}} \quad (7.16), \qquad v_g = \frac{d\omega}{d\beta_g} = v_{pho}\sqrt{1 - \left(\frac{\omega_c}{\omega}\right)^2} \quad (7.17) \implies v_{ph}\cdot v_g = v_{pho}^2$$
+            $$\beta = \frac{1}{v_{pho}}\sqrt{\omega^2 - \omega_c^2} = \frac{\omega}{v_{pho}}\sqrt{1 - \left(\frac{\omega_c}{\omega}\right)^2}, \qquad \lambda' = \frac{2\pi}{\beta} \quad (7.14), \qquad \frac{1}{\lambda'^2} = \frac{1}{\lambda^2} - \frac{1}{\lambda_c^2} \quad (7.15)$$
+            $$v_{ph} = \frac{\omega}{\beta} = \frac{v_{pho}}{\sqrt{1 - \left(\frac{\omega_c}{\omega}\right)^2}} \quad (7.16), \qquad v_g = \frac{d\omega}{d\beta} = v_{pho}\sqrt{1 - \left(\frac{\omega_c}{\omega}\right)^2} \quad (7.17) \implies v_{ph}\cdot v_g = v_{pho}^2$$
           </div>
           <p class="audio-para" data-audio-sec="5.1" data-audio-idx="4">
-            Por encima de $f_c$, $\beta_g$ es real y el modo propaga sin atenuación; por debajo ($f < f_c$), $\gamma_g = \alpha_g$ es real puro y el modo se atenúa exponencialmente (<strong>modo evanescente</strong>, sin transporte de potencia activa). En el <strong>diagrama $\omega - \beta$</strong> (Figura 7.1), la recta de pendiente $v_{pho} = (\mu\varepsilon)^{-1/2}$ corresponde a propagación libre o TEM; para $\omega \gg \omega_c$ la curva de dispersión tiende asintóticamente a ella (la onda <em>no ve</em> los contornos). Para $\omega \to \omega_c$, $v_g \to 0$ y $v_{ph} \to \infty$.
+            Para valores por encima de esta frecuencia, la constante de propagación es real y el modo se propaga sin atenuación. Para valores por debajo, la constante de propagación es imaginaria pura ($\gamma_g = \alpha_g = \sqrt{k_c^2 - k^2}$) y el modo se atenúa (<strong>evanescente</strong>). En el <strong>diagrama $\omega - \beta$</strong> (Figura 7.1), la recta de pendiente $v_{pho} = (\mu\varepsilon)^{-1/2}$ corresponde a propagación libre o TEM y a ella tiende asintóticamente la curva para $\omega \gg \omega_c$ (cuando la longitud de onda es muy inferior a las dimensiones de la guía, la señal electromagnética <em>no ve</em> los contornos). Para una frecuencia $\omega_1$ y $\beta_1$, $v_{ph} = \omega_1/\beta_1 \ge v_{pho}$ y $v_g = d\omega/d\beta \le v_{pho}$ (pendiente de la curva). Para $\omega \to \omega_c$, $v_g \to 0$ y $v_{ph} \to \infty$.
           </p>
         </div>
       </article>
@@ -943,43 +967,49 @@
           </div>
 
           <p class="audio-para" data-audio-sec="5.2" data-audio-idx="0">
-            En coordenadas cartesianas (sección $a \times b$, Figura 7.2, con $a > b$), las ecuaciones de ondas son:
-            $$\left(\frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + k_c^2\right)\widehat{e}_z = 0 \quad (7.18), \qquad \left(\frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + k_c^2\right)\widehat{h}_z = 0 \quad (7.19)$$
-            Aplicando <strong>separación de variables</strong> $\widehat{e}_z(x,y) = \widehat{X}(x)\widehat{Y}(y)$ se obtiene $\frac{1}{\widehat{X}}\frac{d^2\widehat{X}}{dx^2} = -k_x^2$ y $\frac{1}{\widehat{Y}}\frac{d^2\widehat{Y}}{dy^2} = -k_y^2$ con $k_x^2 + k_y^2 = k_c^2$, integrándose como $\widehat{e}_z = (Ae^{jk_x x} + Be^{-jk_x x})(Ce^{jk_y y} + De^{-jk_y y})$.
+            En primer lugar escogemos un sistema de coordenadas apropiado, que en este caso es el cartesiano (guía de ancho $a$ según $X$ y alto $b$ según $Y$, propagación según $Z$, Figura 7.2). En coordenadas rectangulares las ecuaciones de ondas que tenemos que resolver son:
+          </p>
+          <div class="formula-box">
+            $$\left(\frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + k_c^2\right)\widehat{e}_z = 0 \quad (7.18), \qquad\qquad \left(\frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + k_c^2\right)\widehat{h}_z = 0 \quad (7.19)$$
+          </div>
+          <p>
+            para las componentes longitudinales de los campos eléctrico y magnético respectivamente. Aplicamos el método de separación de variables, $\widehat{e}_z(x,y) = \widehat{X}(x)\widehat{Y}(y)$. Sustituyendo esta expresión y dividiendo por $\widehat{e}_z$ resulta:
+            $$\frac{1}{\widehat{X}}\frac{d^2\widehat{X}}{dx^2} + \frac{1}{\widehat{Y}}\frac{d^2\widehat{Y}}{dy^2} + k_c^2 = 0$$
+            Al integrar respecto de $x$, fijamos $\frac{1}{\widehat{Y}}\frac{d^2\widehat{Y}}{dy^2}$ constante, sea $-k_y^2$, resultando $\frac{1}{\widehat{X}}\frac{d^2\widehat{X}}{dx^2} = k_y^2 - k_c^2 = -k_x^2$, siendo $k_x$ y $k_y$ constantes de separación. De la misma forma se obtiene $\frac{1}{\widehat{Y}}\frac{d^2\widehat{Y}}{dy^2} = k_x^2 - k_c^2 = -k_y^2$. La integración de estas ecuaciones es inmediata:
+            $$\widehat{e}_z = \left(Ae^{jk_x x} + Be^{-jk_x x}\right)\left(Ce^{jk_y y} + De^{-jk_y y}\right), \qquad \widehat{h}_z = \left(A'e^{jk_x x} + B'e^{-jk_x x}\right)\left(C'e^{jk_y y} + D'e^{-jk_y y}\right)$$
+            Multiplicando por $e^{-j\beta z}$ obtenemos los fasores $\widehat{E}_z$ y $\widehat{H}_z$ para ondas propagándose según las $z$ crecientes.
           </p>
 
-          <h3>Modos TM y TE en guía rectangular</h3>
+          <h3>Modos TM y Modos TE</h3>
           <p class="audio-para" data-audio-sec="5.2" data-audio-idx="1">
-            • <strong>Modos TM:</strong> Imponiendo $\widehat{e}_z = 0$ en $x=0,a$ e $y=0,b$ resulta $A=-B$, $C=-D$, $k_x = m\pi/a$ y $k_y = n\pi/b$:
-            $$\widehat{e}_z^{m,n} = E_o \sin\!\left(\frac{m\pi}{a}x\right)\sin\!\left(\frac{n\pi}{b}y\right) \quad (7.20), \qquad k_c^{mn} = \sqrt{\left(\frac{m\pi}{a}\right)^2 + \left(\frac{n\pi}{b}\right)^2} \quad (7.21), \qquad \widehat{E}_z^{m,n} = \widehat{e}_z^{m,n}e^{-j\beta_g z} \quad (7.22)$$
-            • <strong>Modos TE:</strong> Imponiendo $\frac{\partial \widehat{h}_z}{\partial x} = 0$ en $x=0,a$ y $\frac{\partial \widehat{h}_z}{\partial y} = 0$ en $y=0,b$ resulta:
-            $$\widehat{h}_z^{mn} = H_o \cos\!\left(\frac{m\pi}{a}x\right)\cos\!\left(\frac{n\pi}{b}y\right) \quad (7.23), \qquad \widehat{H}_z^{m,n} = \widehat{h}_z^{m,n}e^{-j\beta_g z} \quad (7.24)$$
-            Los modos $TE_{mn}$ y $TM_{mn}$ comparten los mismos autovalores (7.21) y son <strong>degenerados</strong> con $\beta_g^2 = \omega^2\mu\varepsilon - [(m\pi/a)^2 + (n\pi/b)^2]$ (7.25). En TM ni $m$ ni $n$ pueden ser nulos ($m,n \ge 1$); en TE no pueden ser nulos simultáneamente ($TE_{00}$ no existe). Además, los modos TE y TM forman un <strong>conjunto completo</strong>.
+            • <strong>Modos TM:</strong> En las paredes la componente longitudinal del campo eléctrico es nula. Para $x=0 \implies A=-B$ y para $y=0 \implies C=-D$, de donde $\widehat{e}_z = A(e^{jk_x x}-e^{-jk_x x})C(e^{jk_y y}-e^{-jk_y y}) = E_o\sin(k_x x)\sin(k_y y)$. Para $x=a \implies k_x = m\pi/a$ y para $y=b \implies k_y = n\pi/b$:
+            $$\widehat{e}_z^{m,n} = E_o\sin\!\left(\frac{m\pi}{a}x\right)\sin\!\left(\frac{n\pi}{b}y\right) \quad (7.20), \qquad k_c^{mn} = \sqrt{\left(\frac{m\pi}{a}\right)^2 + \left(\frac{n\pi}{b}\right)^2} \quad (7.21), \qquad \widehat{E}_z^{m,n} = \widehat{e}_z^{m,n}e^{-j\beta z} \quad (7.22)$$
+            • <strong>Modos TE:</strong> Aplicando $\frac{\partial\widehat{h}_z}{\partial x}=0$ en $x=0,a$ y $\frac{\partial\widehat{h}_z}{\partial y}=0$ en $y=0,b$:
+            $$\widehat{h}_z^{mn} = H_o\cos\!\left(\frac{m\pi}{a}x\right)\cos\!\left(\frac{n\pi}{b}y\right) \quad (7.23), \qquad \widehat{H}_z^{m,n} = \widehat{h}_z^{m,n}e^{-j\beta z} \quad (7.24), \qquad \beta^2 = \omega^2\mu\varepsilon - \left[\left(\frac{m\pi}{a}\right)^2 + \left(\frac{n\pi}{b}\right)^2\right] \quad (7.25)$$
+            Los modos $\text{TE}_{mn}$ y $\text{TM}_{mn}$ son <strong>degenerados</strong>. Los subíndices $m$ y $n$ no pueden ser nulos para TM, mientras que en TE no pueden ser nulos simultáneamente. Además, los modos TE y TM forman un <strong>conjunto completo</strong>.
           </p>
 
           <div class="formula-box">
             <span class="formula-label">Ecuaciones (7.26), (7.27) y (7.28) — Campos transversales y frecuencia de corte</span>
-            $$\textbf{TM (7.26): } \widehat{E}_x^{mn} = -j\frac{\beta_g}{(k_c^{mn})^2}\left(\frac{m\pi}{a}\right)E_o\cos\!\left(\frac{m\pi}{a}x\right)\sin\!\left(\frac{n\pi}{b}y\right)e^{-j\beta_g z}, \quad \widehat{E}_y^{mn} = -j\frac{\beta_g}{(k_c^{mn})^2}\left(\frac{n\pi}{b}\right)E_o\sin\!\left(\frac{m\pi}{a}x\right)\cos\!\left(\frac{n\pi}{b}y\right)e^{-j\beta_g z}$$
-            $$\widehat{H}_x^{mn} = \frac{j\omega\varepsilon}{(k_c^{mn})^2}\left(\frac{n\pi}{b}\right)E_o\sin\!\left(\frac{m\pi}{a}x\right)\cos\!\left(\frac{n\pi}{b}y\right)e^{-j\beta_g z}, \quad \widehat{H}_y^{mn} = -\frac{j\omega\varepsilon}{(k_c^{mn})^2}\left(\frac{m\pi}{a}\right)E_o\cos\!\left(\frac{m\pi}{a}x\right)\sin\!\left(\frac{n\pi}{b}y\right)e^{-j\beta_g z}$$
-            $$\textbf{TE (7.27): } \widehat{H}_x^{mn} = j\frac{\beta_g}{(k_c^{mn})^2}\left(\frac{m\pi}{a}\right)H_o\sin\!\left(\frac{m\pi}{a}x\right)\cos\!\left(\frac{n\pi}{b}y\right)e^{-j\beta_g z}, \quad \widehat{H}_y^{mn} = j\frac{\beta_g}{(k_c^{mn})^2}\left(\frac{n\pi}{b}\right)H_o\cos\!\left(\frac{m\pi}{a}x\right)\sin\!\left(\frac{n\pi}{b}y\right)e^{-j\beta_g z}$$
-            $$\widehat{E}_x^{mn} = \frac{j\omega\mu}{(k_c^{mn})^2}\left(\frac{n\pi}{b}\right)H_o\cos\!\left(\frac{m\pi}{a}x\right)\sin\!\left(\frac{n\pi}{b}y\right)e^{-j\beta_g z}, \quad \widehat{E}_y^{mn} = -\frac{j\omega\mu}{(k_c^{mn})^2}\left(\frac{m\pi}{a}\right)H_o\sin\!\left(\frac{m\pi}{a}x\right)\cos\!\left(\frac{n\pi}{b}y\right)e^{-j\beta_g z}$$
+            $$\textbf{TM (7.26): } \widehat{E}_x^{mn} = -j\frac{\beta}{(k_c^{mn})^2}\left(\frac{m\pi}{a}\right)E_o\cos\!\left(\frac{m\pi}{a}x\right)\sin\!\left(\frac{n\pi}{b}y\right)e^{-j\beta z}, \quad \widehat{E}_y^{mn} = -j\frac{\beta}{(k_c^{mn})^2}\left(\frac{n\pi}{b}\right)E_o\sin\!\left(\frac{m\pi}{a}x\right)\cos\!\left(\frac{n\pi}{b}y\right)e^{-j\beta z}$$
+            $$\widehat{H}_x^{mn} = \frac{j\omega\varepsilon}{(k_c^{mn})^2}\left(\frac{n\pi}{b}\right)E_o\sin\!\left(\frac{m\pi}{a}x\right)\cos\!\left(\frac{n\pi}{b}y\right)e^{-j\beta z}, \quad \widehat{H}_y^{mn} = -\frac{j\omega\varepsilon}{(k_c^{mn})^2}\left(\frac{m\pi}{a}\right)E_o\cos\!\left(\frac{m\pi}{a}x\right)\sin\!\left(\frac{n\pi}{b}y\right)e^{-j\beta z}$$
+            $$\textbf{TE (7.27): } \widehat{H}_x^{mn} = j\frac{\beta}{(k_c^{mn})^2}\left(\frac{m\pi}{a}\right)H_o\sin\!\left(\frac{m\pi}{a}x\right)\cos\!\left(\frac{n\pi}{b}y\right)e^{-j\beta z}, \quad \widehat{H}_y^{mn} = j\frac{\beta}{(k_c^{mn})^2}\left(\frac{n\pi}{b}\right)H_o\cos\!\left(\frac{m\pi}{a}x\right)\sin\!\left(\frac{n\pi}{b}y\right)e^{-j\beta z}$$
+            $$\widehat{E}_x^{mn} = \frac{j\omega\mu}{(k_c^{mn})^2}\left(\frac{n\pi}{b}\right)H_o\cos\!\left(\frac{m\pi}{a}x\right)\sin\!\left(\frac{n\pi}{b}y\right)e^{-j\beta z}, \quad \widehat{E}_y^{mn} = -\frac{j\omega\mu}{(k_c^{mn})^2}\left(\frac{m\pi}{a}\right)H_o\sin\!\left(\frac{m\pi}{a}x\right)\cos\!\left(\frac{n\pi}{b}y\right)e^{-j\beta z}$$
             $$f_c^{mn} = \frac{v_{pho}}{2\pi}\sqrt{\left(\frac{m\pi}{a}\right)^2 + \left(\frac{n\pi}{b}\right)^2} \qquad (7.28)$$
           </div>
 
           <h3>2.1. Análisis del modo fundamental</h3>
           <p class="audio-para" data-audio-sec="5.2" data-audio-idx="2">
-            El modo con frecuencia de corte más baja es el <strong>modo fundamental o dominante</strong>. En guía cuadrada ($a=b$), $TE_{10}$ y $TE_{01}$ serían degenerados; por ello se usan guías rectangulares ($a > b$), donde el fundamental es el <strong>$TE_{10}$</strong>:
-            $$(\omega_c)_{10} = v_{pho}k_c^{10} = v_{pho}\frac{\pi}{a} \quad (7.29), \qquad (\omega_c)_{20} = 2(\omega_c)_{10}$$
-            Si $b < a/2$, los modos restantes quedan por encima de $TE_{20}$; pero reducir mucho $b$ aumenta las pérdidas, por lo que en la práctica se escoge <strong>$a = 2b$</strong> (banda monomodo de $(\omega_c)_{10}$ a $2(\omega_c)_{10}$). Particularizando $m=1, n=0$:
+            El modo con la frecuencia de corte más baja se denomina <strong>modo fundamental o dominante</strong>. En guía cuadrada ($a=b$), $\text{TE}_{10}$ y $\text{TE}_{01}$ serían degenerados; por ello se utilizan guías rectangulares ($a > b$), siendo el fundamental el $\text{TE}_{10}$: $(\omega_c)_{10} = v_{pho}k_c^{10} = v_{pho}\frac{\pi}{a}$ (7.29) y $(\omega_c)_{20} = 2(\omega_c)_{10}$. Si reducimos mucho $b$ aumentan las pérdidas, por lo que en la práctica se escoge $a = 2b$. Particularizando $m=1, n=0$:
           </p>
           <div class="formula-box amber">
-            <span class="formula-label">Ecuaciones (7.30) — Campos del $TE_{10}$ y descomposición TEM en zig-zag</span>
-            $$\widehat{H}_z^{10} = H_o\cos\!\left(\frac{\pi}{a}x\right)e^{-j\beta_g z}, \quad \widehat{H}_x^{10} = j\frac{\beta_g}{\pi/a}H_o\sin\!\left(\frac{\pi}{a}x\right)e^{-j\beta_g z}, \quad \widehat{E}_y^{10} = -j\frac{\omega\mu}{\pi/a}H_o\sin\!\left(\frac{\pi}{a}x\right)e^{-j\beta_g z} \quad (7.30)$$
-            $$\widehat{E}_y^{10} = \frac{\omega\mu a}{2\pi}H_o\left(e^{-j\beta_g z'} - e^{-j\beta_g z''}\right), \qquad z' = z + \frac{\pi x}{\beta_g a}, \quad z'' = z - \frac{\pi x}{\beta_g a}$$
+            <span class="formula-label">Ecuaciones (7.30) — Campos del $\text{TE}_{10}$ y descomposición TEM en zig-zag</span>
+            $$\widehat{H}_z^{10} = H_o\cos\!\left(\frac{\pi}{a}x\right)e^{-j\beta z}, \quad \widehat{H}_x^{10} = j\frac{\beta}{\pi/a}H_o\sin\!\left(\frac{\pi}{a}x\right)e^{-j\beta z}, \quad \widehat{E}_y^{10} = -j\frac{\omega\mu}{\pi/a}H_o\sin\!\left(\frac{\pi}{a}x\right)e^{-j\beta z} \quad (7.30)$$
+            $$\widehat{E}_y^{10} = \frac{\omega\mu a}{2\pi}H_o\left(e^{-j\beta z'} - e^{-j\beta z''}\right), \qquad z' = z + \frac{\pi x}{\beta a}, \quad z'' = z - \frac{\pi x}{\beta a}$$
             $$v_g = v_{pho}\cos\theta, \qquad v_{ph} = \frac{v_{pho}}{\cos\theta}$$
           </div>
           <p class="audio-para" data-audio-sec="5.2" data-audio-idx="3">
-            Esta descomposición demuestra que el modo $TE_{10}$ está formado por la combinación de <strong>dos ondas planas TEM</strong> que viajan en zig-zag en direcciones $\mathbf{u}_{z'}$ y $\mathbf{u}_{z''}$ (Figuras 7.4 y 7.5). En la práctica las guías se construyen normalmente de latón (plateadas interiormente en alta frecuencia para reducir pérdidas) y se normalizan por bandas (para banda X, $a = 2{,}286\text{ cm}$ y $b = 1{,}016\text{ cm}$):
+            Expresando $\sin(\frac{\pi}{a}x) = \frac{e^{j\frac{\pi}{a}x}-e^{-j\frac{\pi}{a}x}}{2j}$, el modo $\text{TE}_{10}$ está formado por la combinación de <strong>dos ondas planas TEM</strong> que se propagan en direcciones $\mathbf{u}_{z'}$ y $\mathbf{u}_{z''}$ zigzagueando entre las paredes opuestas (Figuras 7.4 y 7.5). Las dimensiones comerciales están normalizadas por bandas (para la banda X, $a = 2{,}286\text{ cm}$, $b = 1{,}016\text{ cm}$), construyéndose normalmente de latón (y plateadas interiormente en frecuencias altas para disminuir pérdidas):
           </p>
           <div class="table-wrap">
             <table>
@@ -1079,30 +1109,34 @@
           </div>
 
           <p class="audio-para" data-audio-sec="5.4" data-audio-idx="0">
-            La potencia promedio transmitida a través de la sección transversal viene dada por:
-            $$\langle P \rangle = \frac{1}{2}\Re\left\{\int_{S_T}(\widehat{\mathbf{E}}\times\widehat{\mathbf{H}}^*)\cdot d\mathbf{s}\right\} = \frac{1}{2}\Re\left\{\int_{S_T}(\widehat{\mathbf{E}}_t\times\widehat{\mathbf{H}}_t^*)\cdot d\mathbf{s}\right\} \qquad (7.35)$$
-            Aplicando el teorema de Green $\int_{S_T}(\Psi\nabla_t^2\Phi + \nabla_t\Psi\cdot\nabla_t\Phi)\,ds = \int_L \Psi\frac{\partial\Phi}{\partial n}dl$ (7.36) con $\Psi=\Phi=H_z$ y la condición de contorno, resulta:
+            Una vez obtenida la distribución del campo electromagnético en una guía, el estudio de la potencia transmitida y la energía almacenada en el sistema se realiza en función de dicho campo. El doble objetivo de este apartado es, primero, expresar la potencia transmitida y la energía almacenada por la guía en términos de las componentes longitudinales del campo. Segundo, considerar guías reales, esto es, con paredes metálicas que no son conductores perfectos y rellenas con medios dieléctricos disipativos, y calcular la atenuación de la señal que se propaga. La potencia promedio transmitida a través de la sección transversal viene dada por:
           </p>
           <div class="formula-box">
-            <span class="formula-label">Ecuaciones (7.37) a (7.41) — Potencia y energía almacenada</span>
-            $$\langle P_{TE} \rangle = \frac{1}{2}Z_{TE}\frac{\beta_g^2}{k_c^4}\int_{S_T} H_z H_z^*\,ds \quad (7.37), \qquad \langle P_{TM} \rangle = \frac{1}{2Z_{TM}}\frac{\beta_g^2}{k_c^4}\int_{S_T} E_z E_z^*\,ds \quad (7.38)$$
-            $$\langle W'_H \rangle = \frac{1}{4}\int_{S_T}\mu(\widehat{\mathbf{H}}\cdot\widehat{\mathbf{H}}^*)\,ds \quad (7.39), \qquad \langle W'_E \rangle = \frac{1}{4}\int_{S_T}\varepsilon(\widehat{\mathbf{E}}\cdot\widehat{\mathbf{E}}^*)\,ds \quad (7.40)$$
-            $$\langle W' \rangle = 2\langle W'_E \rangle = 2\langle W'_H \rangle \implies \langle P \rangle = \langle W' \rangle v_g \qquad (7.41)$$
+            $$\langle P \rangle = \frac{1}{2}\Re\left\{\int_{S_T}(\widehat{\mathbf{E}}\times\widehat{\mathbf{H}}^*)\cdot d\mathbf{s}\right\} = \frac{1}{2}\Re\left\{\int_{S_T}(\widehat{\mathbf{E}}_t\times\widehat{\mathbf{H}}_t^*)\cdot d\mathbf{s}\right\} \qquad (7.35)$$
           </div>
           <p>
-            Para modos evanescentes ($f < f_c$), $\langle W'_E \rangle \neq \langle W'_H \rangle$, siendo mayor la magnética en TE y la eléctrica en TM. En guía rectangular (Ej. 7.3): $\langle P_{TE}\rangle = \frac{\omega\mu\beta_g ab}{8k_c^2}H_o^2$ (7.42) para $m,n\neq 0$, y $\langle P_{TE}^{10}\rangle = \frac{\omega\mu\beta_g ab}{4k_c^2}H_o^2$ (7.43) (o con $E_o = \frac{\mu\omega a}{\pi}H_o$: $\langle P_{TE_{10}}\rangle = \frac{|E_o|^2 ab}{4Z_{TE,10}}$).
+            Si particularizamos para los modos TE, $\langle P \rangle = \frac{1}{2}\Re\left\{\int_{S_T} Z_{TE}[(\widehat{\mathbf{H}}_t\times\mathbf{u}_z)\times(\widehat{\mathbf{H}}_t)^*]\cdot\mathbf{u}_z ds\right\} = \frac{1}{2}\int_{S_T} Z_{TE}[\widehat{\mathbf{H}}_t\cdot(\widehat{\mathbf{H}}_t)^*]ds$ (aplicando $\mathbf{A}\times\mathbf{B}\times\mathbf{C} = \mathbf{B}(\mathbf{A}\cdot\mathbf{C}) - \mathbf{C}(\mathbf{A}\cdot\mathbf{B})$). Haciendo uso de (7.6), $\langle P \rangle = \frac{1}{2}Z_{TE}\frac{\beta^2}{k_c^4}\int_{S_T}[\nabla_t H_z\cdot\nabla_t(H_z)^*]ds$. Aplicando el teorema de Green:
+            $$\int_{S_T}\left(\Psi\nabla_t^2\Phi + \nabla_t\Psi\cdot\nabla_t\Phi\right)ds = \int_L \Psi\frac{\partial\Phi}{\partial n}dl \qquad (7.36)$$
+            Tomando $\Psi = \Phi = H_z$ obtenemos $\langle P \rangle = \frac{1}{2}Z_{TE}\frac{\beta^2}{k_c^4}\left\{\int_L H_z\frac{\partial H_z^*}{\partial n}dl - \int_{S_T} H_z\nabla_t^2 H_z^* ds\right\}$. Teniendo en cuenta la condición de contorno para $\widehat{H}_z$, el primer término se anula; considerando (7.5), resulta:
+          </p>
+          <div class="formula-box">
+            $$\langle P \rangle = \frac{1}{2}Z_{TE}\frac{\beta^2}{k_c^2}\int_{S_T} H_z H_z^* ds \quad (7.37), \qquad\qquad \langle P \rangle = \frac{1}{2Z_{TM}}\frac{\beta^2}{k_c^2}\int_{S_T} E_z E_z^* ds \quad (7.38)$$
+            $$\langle W'_H \rangle = \frac{1}{4}\int_{S_T}\mu(\widehat{\mathbf{H}}\cdot\widehat{\mathbf{H}}^*)ds \quad (7.39), \qquad \langle W'_E \rangle = \frac{1}{4}\int_{S_T}\varepsilon(\widehat{\mathbf{E}}\cdot\widehat{\mathbf{E}}^*)ds \quad (7.40), \qquad \langle P \rangle = \langle W' \rangle v_g \quad (7.41)$$
+          </div>
+          <p>
+            Las energías (7.39) y (7.40) resultan iguales en modos propagantes ($\langle W' \rangle = 2\langle W'_E \rangle = 2\langle W'_H \rangle$), verificándose (7.41) tal como corresponde a la interpretación de $v_g$ como velocidad de transporte de la energía. Para modos evanescentes ($f < f_c$), $\langle W'_E \rangle \neq \langle W'_H \rangle$, siendo mayor la magnética para los modos TE y la eléctrica para los modos TM. En guía rectangular (Ej. 7.3): $\langle P_{TE}\rangle = \frac{\omega\mu\beta ab}{8k_c^2}H_o^2$ (7.42) para $m,n\neq 0$, y $\langle P_{TE}^{10}\rangle = \frac{\omega\mu\beta ab}{4k_c^2}H_o^2$ (7.43) (o con $E_o = \frac{\mu\omega a}{\pi}H_o$: $\langle P_{TE_{10}}\rangle = \frac{|E_o|^2 ab}{4Z_{TE,10}}$).
           </p>
 
           <h3>4.1. Cálculo de la atenuación en guías</h3>
           <p class="audio-para" data-audio-sec="5.4" data-audio-idx="1">
-            <strong>Por conductividad finita de las paredes ($\alpha_c$):</strong> La potencia disipada por unidad de longitud es $\langle P'_D \rangle = -\frac{d\langle P\rangle}{dz}$. Como la potencia decae como $e^{-2\alpha_c z}$:
-            $$\alpha_c = -\frac{1}{2}\left(\frac{d\langle P\rangle}{dz}\right)\frac{1}{\langle P\rangle} = \frac{1}{2}\frac{\langle P'_D\rangle}{\langle P\rangle} \quad (7.45), \qquad \langle P'_D\rangle = \frac{1}{2}\Re\left\{\int_L (\widehat{\mathbf{E}}\times\widehat{\mathbf{H}}^*)\cdot\mathbf{u}_n dl\right\} \quad (7.46)$$
-            Por el método perturbativo (aproximando la pared por onda plana normal con profundidad de penetración $\delta = \left(\frac{2}{\omega\mu_o\sigma}\right)^{1/2}$ e impedancia $\frac{\widehat{E}}{\widehat{H}} = \left(\frac{\mu_o\omega}{\sigma}\right)^{1/2}e^{j\pi/4}$, usando $\sigma$ para conductividad):
+            Igual que en una línea de transmisión, en una guía de ondas se producen pérdidas debido a la conductancia del material dieléctrico y a la conductividad finita de las paredes metálicas. Las pérdidas en las paredes dan lugar a un factor de atenuación pero mantienen las distribuciones transversales ideales. Las pérdidas en el dieléctrico conllevan además un cambio en las condiciones de contorno provocando acoplamiento entre modos (despreciable si las pérdidas son pequeñas).<br><br>
+            <strong>Cálculo de la atenuación debido a la conductividad de las paredes:</strong> Si $\langle P'_D \rangle = -\frac{d\langle P \rangle}{dz}$ es la potencia disipada por unidad de longitud y la potencia decae según $e^{-2\alpha z}$:
+            $$\alpha = -\frac{1}{2}\left(\frac{d\langle P \rangle}{dz}\right)\frac{1}{\langle P \rangle} = \frac{1}{2}\frac{\langle P'_D \rangle}{\langle P \rangle} \quad (7.45), \qquad \langle P'_D \rangle = \frac{1}{2}\Re\left\{\int_L (\widehat{\mathbf{E}}\times\widehat{\mathbf{H}}^*)\cdot\mathbf{u}_n dl\right\} \quad (7.46)$$
+            Por el <strong>método perturbativo</strong>: 1) suponemos la distribución de campo de la guía sin pérdidas; 2) $\widehat{\mathbf{H}}$ tangencial induce corrientes y un $\widehat{\mathbf{E}}$ tangencial, generando flujo de Poynting hacia el interior de la pared (triedro directo $\mathbf{u}_1\times\mathbf{u}_2=\mathbf{u}_n$, Figura 7.8). En el conductor no magnético (conductividad $\sigma$), el campo cae a $1/e$ en la profundidad de penetración $\delta = \left(\frac{2}{\omega\mu_o\sigma}\right)^{1/2}$ y los campos están relacionados por $\frac{\widehat{E}}{\widehat{H}} = \left(\frac{\mu_o\omega}{\sigma}\right)^{1/2}e^{j\pi/4}$. De aquí:
           </p>
           <div class="formula-box">
-            <span class="formula-label">Ecuaciones (7.47), (7.48) y (7.49) — Atenuación en paredes conductoras</span>
-            $$\langle P'_D\rangle = \frac{1}{2\sigma\delta}\int_L \widehat{\mathbf{H}}\cdot\widehat{\mathbf{H}}^*\,dl \quad (7.47), \qquad \alpha_c = \frac{1}{2\sigma\delta Z_T}\frac{\int_L \widehat{\mathbf{H}}\cdot\widehat{\mathbf{H}}^*\,dl}{\int_{S_T}\widehat{\mathbf{H}}_t\cdot\widehat{\mathbf{H}}_t^*\,ds} \quad (7.48)$$
-            $$\alpha_c^{TE_{10}} = \frac{(2\omega\varepsilon/\sigma)^{1/2}}{2b\left[1 - (\omega_c/\omega)^2\right]^{1/2}}\left[1 + \frac{2b}{a}\left(\frac{\omega_c}{\omega}\right)^2\right] \quad (7.49)$$
+            $$\langle P'_D \rangle = \frac{1}{2}\left(\frac{\mu_o\omega}{\sigma}\right)^{1/2}\Re\left\{e^{j\pi/4}\int_L \widehat{\mathbf{H}}\cdot\widehat{\mathbf{H}}^* dl\right\} = \frac{1}{2\sigma\delta}\int_L \widehat{\mathbf{H}}\cdot\widehat{\mathbf{H}}^* dl \qquad (7.47)$$
+            $$\alpha_c = \frac{1}{2\sigma\delta Z_T}\frac{\int_L \widehat{\mathbf{H}}\cdot\widehat{\mathbf{H}}^* dl}{\int_{S_T}\widehat{\mathbf{H}}_t\cdot\widehat{\mathbf{H}}_t^* ds} \quad (7.48), \qquad \alpha_c^{TE_{10}} = \frac{(2\omega\varepsilon/\sigma)^{1/2}}{2b\left[1 - (\omega_c/\omega)^2\right]^{1/2}}\left[1 + \frac{2b}{a}\left(\frac{\omega_c}{\omega}\right)^2\right] \quad (7.49)$$
           </div>
           <p>
             Para cobre ($\sigma = 5{,}8\times 10^7\ (\Omega\text{m})^{-1}$) en banda X, $\alpha_c \approx 0{,}1\text{ dB/m}$ (siendo los factores reales muy dependientes del estado superficial). La aproximación plana de pared exige que $\delta$ sea mucho menor que las distancias donde $H$ cambia apreciablemente; en guía rectangular, aunque hay esquinas, $\vec{H}$ es nulo en ellas y (7.48) sigue siendo válida. En general, para modos TM $\alpha_c = C\frac{(\omega/\omega_c)^{3/2}}{[(\omega/\omega_c)^2-1]^{1/2}}$ (mínimo en $\omega/\omega_c = \sqrt{3}$); para modos TE $\alpha_c = \frac{C_z(\omega/\omega_c)^{-1/2} + C_t(\omega/\omega_c)^{3/2}}{[(\omega/\omega_c)^2-1]^{1/2}}$ (si $H_t=0$ en paredes, como en $TE_{0m}$ circular, solo queda $C_z$ y $\alpha_c$ decrece monótonamente con $\omega$).
