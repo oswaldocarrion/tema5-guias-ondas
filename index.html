@@ -729,7 +729,69 @@
       color: var(--amber);
     }
 
-    /* Tutor IA */
+    /* Tutor IA — Ventana contextual a la derecha */
+    .ai-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 65;
+    }
+    .ai-backdrop.open { display: block; }
+    .ai-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(460px, 95vw);
+      background: #141720;
+      border-left: 1px solid var(--border);
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      box-shadow: -8px 0 32px rgba(0, 0, 0, 0.5);
+    }
+    .ai-drawer.open {
+      transform: translateX(0);
+    }
+    @media (min-width: 960px) {
+      .ai-backdrop.open { display: none; }
+      body.ai-open {
+        padding-right: 460px;
+      }
+      body.ai-open .audio-bar,
+      body.ai-open .bottom-nav {
+        right: 460px;
+      }
+    }
+    .ai-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: #181b24;
+      flex-shrink: 0;
+    }
+    .ai-drawer-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding: 12px 14px;
+    }
+    .ai-key-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+    .ai-key-box.hidden { display: none; }
     .ai-key-row {
       display: flex;
       gap: 8px;
@@ -738,7 +800,7 @@
     .ai-input {
       flex: 1;
       min-width: 0;
-      background: #12151e;
+      background: #0f1117;
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 10px;
@@ -754,30 +816,35 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
     }
     .ai-chip {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--cyan);
       border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 0.78rem;
+      padding: 5px 10px;
+      font-size: 0.76rem;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
     }
     .ai-chat-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
+      padding-right: 4px;
     }
     .ai-msg {
       flex-shrink: 0;
       padding: 13px 15px;
       border-radius: 12px;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       line-height: 1.6;
       overflow-x: auto;
       overflow-y: visible;
@@ -790,7 +857,7 @@
       max-width: 88%;
     }
     .ai-msg.bot {
-      background: #131620;
+      background: #181b24;
       border: 1px solid var(--border);
       border-left: 3px solid var(--cyan);
       align-self: flex-start;
@@ -799,6 +866,9 @@
     .ai-input-row {
       display: flex;
       gap: 8px;
+      flex-shrink: 0;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
     }
   </style>
 </head>
@@ -1288,40 +1358,50 @@
       <div id="quizContainer"></div>
     </section>
 
-    <!-- ==================== TAB 5: TUTOR IA (GEMINI) ==================== -->
-    <section id="tab-ia" class="tab-panel">
-      <div class="card card-pad">
-        <div style="font-weight:700; font-size:1rem; margin-bottom:4px;">🤖 Tutor IA de Tema 5 (Gemini API gratuita)</div>
-        <div style="font-size:0.84rem; color:var(--text-muted);">
-          Pega tu clave gratuita de <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--cyan);">Google AI Studio</a>. Se guarda <strong>solo en tu móvil</strong> (<code>localStorage</code>), nunca en GitHub.
+  </main>
+
+  <!-- ==================== VENTANA CONTEXTUAL DERECHA: TUTOR IA ==================== -->
+  <div class="ai-backdrop" id="aiBackdrop" onclick="toggleAiDrawer(false)"></div>
+  <aside class="ai-drawer" id="aiDrawer" aria-label="Ventana contextual Tutor IA">
+    <div class="ai-drawer-header">
+      <div style="font-weight:700; font-size:0.98rem;">🤖 Tutor IA · Tema 5</div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <button class="audio-btn" onclick="toggleKeyBox()" title="Configurar API Key">🔑 Key</button>
+        <button class="audio-btn" onclick="clearAiChat()" title="Limpiar chat">Limpiar</button>
+        <button class="audio-btn primary" onclick="toggleAiDrawer(false)" title="Cerrar">✕</button>
+      </div>
+    </div>
+    <div class="ai-drawer-body">
+      <div class="ai-key-box" id="aiKeyBox">
+        <div style="font-size:0.8rem; color:var(--text-muted);">
+          Pega tu clave gratuita de <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--cyan);">Google AI Studio</a> (se guarda solo en tu navegador).
         </div>
         <div class="ai-key-row">
           <input type="password" id="geminiKeyInput" class="ai-input" placeholder="AIza..." autocomplete="off" />
           <button class="btn btn-cyan" id="btnSaveGeminiKey">Guardar</button>
         </div>
-        <div id="geminiKeyStatus" style="font-size:0.78rem; color:var(--text-muted); margin-top:6px;"></div>
+        <div id="geminiKeyStatus" style="font-size:0.76rem; color:var(--text-muted); margin-top:5px;"></div>
       </div>
 
       <div class="ai-chips">
+        <button class="ai-chip" onclick="askPreset('Dame un problema tipo de guías rectangulares con solución paso a paso')">Problema guía rect.</button>
         <button class="ai-chip" onclick="askPreset('¿Por qué no existe el modo TEM en una guía hueca?')">¿Por qué no hay TEM?</button>
-        <button class="ai-chip" onclick="askPreset('Explica el modo TE10 como suma de ondas en zig-zag')">Zig-zag del TE₁₀</button>
-        <button class="ai-chip" onclick="askPreset('¿Qué ventaja tienen los modos TE0m en guía circular?')">Ventaja TE₀ₘ circular</button>
-        <button class="ai-chip" onclick="askPreset('¿Cuándo es mínima la atenuación en modos TM y qué pasa con alfa_d?')">Mínimo de α_c y α_d</button>
+        <button class="ai-chip" onclick="askPreset('Explica el modo TE10 como suma de ondas en zig-zag')">Zig-zag TE₁₀</button>
+        <button class="ai-chip" onclick="askPreset('¿Qué ventaja tienen los modos TE0m en guía circular?')">Ventaja TE₀ₘ</button>
       </div>
 
-      <div class="card card-pad">
-        <div class="ai-chat-list" id="aiChatList">
-          <div class="ai-msg bot">
-            Hola, soy tu profesor virtual de <strong>Ondas Electromagnéticas (Tema 5)</strong>. Pregúntame cualquier duda de teoría o ejercicios y te responderé usando el temario oficial y la notación $k = \beta - j\alpha$.
-          </div>
-        </div>
-        <div class="ai-input-row">
-          <input type="text" id="aiQuestionInput" class="ai-input" placeholder="Escribe tu duda del Tema 5..." />
-          <button class="btn btn-amber" id="btnAiSend">Enviar</button>
+      <div class="ai-chat-list" id="aiChatList">
+        <div class="ai-msg bot">
+          Hola, soy tu profesor virtual de <strong>Ondas Electromagnéticas (Tema 5)</strong>. Pregúntame cualquier duda o pídeme un problema tipo y te responderé aquí a la derecha usando tu temario y la notación $k = \beta - j\alpha$.
         </div>
       </div>
-    </section>
-  </main>
+
+      <div class="ai-input-row">
+        <input type="text" id="aiQuestionInput" class="ai-input" placeholder="Escribe tu duda del Tema 5..." />
+        <button class="btn btn-amber" id="btnAiSend">Enviar</button>
+      </div>
+    </div>
+  </aside>
 
   <!-- Floating Audio Bar -->
   <div class="audio-bar" id="audioBar">
@@ -1426,6 +1506,10 @@
     navBtns.forEach(btn => {
       btn.addEventListener('click', () => {
         const target = btn.getAttribute('data-tab');
+        if (target === 'ia') {
+          toggleAiDrawer(true);
+          return;
+        }
         navBtns.forEach(b => b.classList.toggle('active', b === btn));
         tabPanels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + target));
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2398,7 +2482,7 @@
     // ==================== TUTOR IA (GEMINI API GRATUITA) ====================
     const GEMINI_KEY_STORAGE = 'tema5_gemini_api_key';
     const SYSTEM_PROMPT_TEMA5 = `Eres un profesor universitario experto en Electromagnetismo II (Propagación Guiada: Guías de Ondas).
-Responde siempre en español claro, didáctico, RIGUROSO y BIEN DESARROLLADO (no te quedes corto ni des respuestas telegráficas: explica el porqué físico, el desarrollo matemático paso a paso y las consecuencias prácticas, salvo que el alumno pida explícitamente un resumen de dos líneas).
+REGLA CRÍTICA: NUNCA respondas solo con un saludo o una frase introductoria vacía. Ve directo a desarrollar la respuesta COMPLETA y RIGUROSA en el mismo mensaje (si el alumno pide un problema tipo, redacta el enunciado completo con datos numéricos, las fórmulas aplicables, la resolución paso a paso y el resultado final).
 Usa LaTeX con $...$ para fórmulas en línea y $$...$$ para fórmulas centradas.
 RESPETA OBLIGATORIAMENTE esta notación:
 - Número de onda complejo: $k = \\beta - j\\alpha$ (propagación $+z$ como $e^{-jkz} = e^{-\\alpha z}e^{-j\\beta z}$).
@@ -2419,12 +2503,31 @@ Cita siempre los apartados y ecuaciones correspondientes.`;
     const aiChatList = document.getElementById('aiChatList');
     const aiQuestionInput = document.getElementById('aiQuestionInput');
 
+    function toggleAiDrawer(force) {
+      const drawer = document.getElementById('aiDrawer');
+      const backdrop = document.getElementById('aiBackdrop');
+      const open = typeof force === 'boolean' ? force : !drawer.classList.contains('open');
+      drawer.classList.toggle('open', open);
+      backdrop.classList.toggle('open', open);
+      document.body.classList.toggle('ai-open', open);
+    }
+
+    function toggleKeyBox() {
+      document.getElementById('aiKeyBox').classList.toggle('hidden');
+    }
+
+    function clearAiChat() {
+      aiHistory = [];
+      aiChatList.innerHTML = '<div class="ai-msg bot">Chat reiniciado. Pregúntame cualquier duda o pídeme un problema tipo del Tema 5.</div>';
+    }
+
     function initGeminiUI() {
       const saved = localStorage.getItem(GEMINI_KEY_STORAGE) || '';
       if (saved) {
         geminiKeyInput.value = saved;
         geminiKeyStatus.textContent = 'Clave guardada en este navegador ✓';
         geminiKeyStatus.style.color = 'var(--green)';
+        document.getElementById('aiKeyBox').classList.add('hidden');
       } else {
         geminiKeyStatus.textContent = 'Sin clave guardada. Obtén una gratis en Google AI Studio.';
       }
@@ -2505,7 +2608,8 @@ Cita siempre los apartados y ecuaciones correspondientes.`;
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               systemInstruction: { parts: [{ text: SYSTEM_PROMPT_TEMA5 }] },
-              contents: recentHistory
+              contents: recentHistory,
+              generationConfig: { maxOutputTokens: 4096, temperature: 0.4 }
             })
           }
         );
@@ -2516,7 +2620,8 @@ Cita siempre los apartados y ecuaciones correspondientes.`;
           aiHistory.pop();
           return;
         }
-        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'No se recibió respuesta.';
+        const parts = data?.candidates?.[0]?.content?.parts || [];
+        const reply = parts.map(p => p.text || '').join('\n').trim() || 'No se recibió respuesta.';
         aiHistory.push({ role: 'model', parts: [{ text: reply }] });
         loadingDiv.innerHTML = formatAiText(reply);
         renderKaTeX(loadingDiv);
